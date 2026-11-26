@@ -386,6 +386,7 @@ std::expected<ItemSpecialEffect, std::string> ParseItemSpecialEffect(std::string
 	if (value == "LightningDamage") return ItemSpecialEffect::LightningDamage;
 	if (value == "DrainLife") return ItemSpecialEffect::DrainLife;
 	if (value == "MultipleArrows") return ItemSpecialEffect::MultipleArrows;
+	if (value == "Infravision") return ItemSpecialEffect::Infravision;
 	if (value == "Knockback") return ItemSpecialEffect::Knockback;
 	if (value == "NoHealOnMonsters") return ItemSpecialEffect::NoHealOnMonsters;
 	if (value == "StealMana3") return ItemSpecialEffect::StealMana3;
@@ -543,6 +544,7 @@ std::expected<item_effect_type, std::string> ParseItemEffectType(std::string_vie
 	if (value == "ACUNDEAD") return IPL_ACUNDEAD;
 	if (value == "MANATOLIFE") return IPL_MANATOLIFE;
 	if (value == "LIFETOMANA") return IPL_LIFETOMANA;
+	if (value == "INFRAVISION") return IPL_INFRAVISION;
 	return std::unexpected("Unknown enum value");
 }
 

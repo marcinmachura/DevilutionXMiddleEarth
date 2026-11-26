@@ -386,6 +386,7 @@ enum unique_base_item : int8_t {
 enum class ItemSpecialEffect : uint32_t {
 	// clang-format off
 	None                   = 0,
+	Infravision            = 1 << 0,
 	RandomStealLife        = 1 << 1,
 	RandomArrowVelocity    = 1 << 2,
 	FireArrows             = 1 << 3,
@@ -608,6 +609,8 @@ enum item_effect_type : int8_t {
 	IPL_ACUNDEAD,
 	IPL_MANATOLIFE,
 	IPL_LIFETOMANA,
+	/** Equipped item grants infravision (unused by vanilla tables). */
+	IPL_INFRAVISION,
 	IPL_INVALID = -1,
 };
 

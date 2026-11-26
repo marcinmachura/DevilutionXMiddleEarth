@@ -1033,6 +1033,9 @@ int SaveItemPower(const Player &player, Item &item, ItemPower &power)
 		item._iPLHP -= portion;
 		item._iPLMana += portion;
 	} break;
+	case IPL_INFRAVISION:
+		item._iFlags |= ItemSpecialEffect::Infravision;
+		break;
 	default:
 		break;
 	}
@@ -2926,6 +2929,7 @@ void CalcPlrItemVals(Player &player, bool loadgfx)
 	player._pIBonusToHit = toHit;
 	player._pIBonusAC = bonusAc;
 	player._pIFlags = flags;
+	player._pItemInfraFlag = HasAnyOf(flags, ItemSpecialEffect::Infravision);
 	player.pDamAcFlags = damAcFlags;
 	player._pIBonusDamMod = damMod;
 	player._pIGetHit = getHit;
@@ -4148,6 +4152,8 @@ bool DoOil(Player &player, int cii)
 		return _("50% Mana moved to Health");
 	case IPL_LIFETOMANA:
 		return _("40% Health moved to Mana");
+	case IPL_INFRAVISION:
+		return _("see with infravision");
 	default:
 		return _("Another ability (NW)");
 	}

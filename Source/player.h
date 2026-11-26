@@ -347,6 +347,8 @@ public:
 	int8_t _pFireResist;
 	int8_t _pLghtResist;
 	bool _pInfraFlag;
+	/** Infravision from equipped items; recalculated with the item values, not saved. */
+	bool _pItemInfraFlag = false;
 	/** Player's direction when ending movement. Also used for casting direction of SpellID::FireWall. */
 	Direction tempDirection;
 

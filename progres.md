@@ -34,10 +34,13 @@ are listed at the end. Numbers identify checklist items in this version.
 16. [ ] **Monsters and progression:** Integrate monster information using current combat and experience mechanics.
 17. [ ] **Items and combat:** Validate mod item and character statistics under current hit, block, armor, and resistance calculations. **After:** #16.
 18. [ ] **Items and combat:** Port inherent equipment effects and item graphics. **After:** #7.
-19. [ ] **Items and combat:** Port base, unique, and affix data and powers. **After:** #15, #18.
+   - Item graphics done (see #7). The fork's `ItemPanelList` (extra description lines such as \"Grants Haste & Harmony\" for some base items) is not ported yet.
+19. [x] **Items and combat:** Port base, unique, and affix data and powers. **After:** #15, #18.
    - Base items done. Affixes and unique items next.
-20. [ ] **Content and assets:** Translate base items, prefixes, suffixes, and unique items. **After:** #19.
+   - Done: 83 prefixes, 95 suffixes, 89 unique items (`tools/middleearth/convert_affixes.py`). The fork's `IPL_INVCURS` became the unique `cursorGraphic` column (22 items); `IPL_INFRAVISION` is a new power. Unique items keep the engine's `UITEM_*` slots (e.g. the Optic Amulet reward is the Phial of Galadriel).
+20. [x] **Content and assets:** Translate base items, prefixes, suffixes, and unique items. **After:** #19.
    - Base table done: `mods/middleearth/txtdata/items/itemdat.tsv` (fork row i -> slot `RemapItemIdxFromDiablo(i)`; 12 unused slots keep vanilla rows). Prefixes, suffixes, uniques open.
+   - All four item tables are generated and loaded by the engine in `middleearth_test`.
 21. [ ] **Items and combat:** Integrate mod item availability and drop data using current drop-generation rules. **After:** #20.
    - Decision (user, 2026-11-26): keep the fork's unique-monster-only drops. New optional `uniqueDropRate` column weights unique-monster and \"good item\" drops; new optional `diabloAvailable` column lets the mod use Hellfire-only slots in Diablo. Both empty in vanilla.
 22. [ ] **Items and combat:** Integrate mod items into current stores and inventory. **After:** #20.
@@ -123,8 +126,8 @@ after it is redone and committed.
    - Redone via `convert_items.py`.
 81. [x] **Content and assets:** Add and test optional per-item Diablo availability overrides, preserving vanilla, Hellfire, and spawn behavior.
    - Redone as the `diabloAvailable` column.
-82. [ ] (lost) **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
-83. [ ] (lost) **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
+82. [x] **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
+83. [x] **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
 84. [ ] (lost) **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
 85. [ ] (lost) **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
 86. [x] **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
@@ -149,7 +152,8 @@ after it is redone and committed.
 98. [ ] (lost) **Monsters and progression:** Remove the fork-specific health-scaling override and use current-engine calculations for staged monster HP.
 99. [ ] (lost) **Items and combat:** Remove fork-specific weighted unique-monster drops and book rules; retain the weights in reference data.
    - Reversed by user decision: unique-monster drop weights are kept (see #21).
-100. [ ] (lost) **Items and combat:** Add and test the infravision item power and equipment activation.
+100. [x] **Items and combat:** Add and test the infravision item power and equipment activation.
+   - Redone: separate `_pItemInfraFlag`, recalculated with item values and not saved; spell infravision is unchanged.
 101. [ ] (lost) **Items and combat:** Stage an opt-in Diablo stack limit and test inventory splitting, validation, and packed-item round trips; retain vanilla and Hellfire defaults. (Subsequently removed after audit #61.)
 102. [ ] (lost) **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
 103. [ ] (lost) **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.

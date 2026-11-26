@@ -46,5 +46,7 @@ eval "g++ $ITEM_FLAGS -w \"$HERE/dump_items.cpp\" \"$FORK/Source/itemdat.cpp\" -
 ITEMS="$ROOT/mods/middleearth/txtdata/items"
 mkdir -p "$ITEMS"
 python3 "$HERE/convert_items.py" "$WORK/items.tsv" "$FORK/Source" "$ROOT" "$ITEMS/itemdat.tsv"
+for kind in prefix suffix unique; do "$WORK/dump_items" "$kind" > "$WORK/$kind.tsv"; done
+(cd "$HERE" && python3 convert_affixes.py "$WORK/prefix.tsv" "$WORK/suffix.tsv" "$WORK/unique.tsv" "$FORK/Source" "$ITEMS")
 python3 "$HERE/convert_drop_animations.py" "$FORK/Source" "$ROOT" "$ITEMS/cursor_drop_animations.tsv"
 echo "Regenerated tables in $OUT and $ITEMS"

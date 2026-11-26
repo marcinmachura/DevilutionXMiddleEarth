@@ -6,6 +6,7 @@
  */
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <string>
 #include <string_view>
 
@@ -202,6 +203,38 @@ TEST_F(MiddleEarthTest, NoHealWeaponsCarryTheirPower)
 	EXPECT_EQ(noHeal, 2); // +Morgul Knife+ and Elven Blade
 }
 
+TEST_F(MiddleEarthTest, LoadsAffixesAndUniqueItems)
+{
+	EXPECT_EQ(ItemPrefixes.size(), 83u);
+	EXPECT_EQ(ItemSuffixes.size(), 95u);
+	ASSERT_EQ(UniqueItems.size(), 89u);
+	// Quest uniques keep their engine slots but carry Middle-earth items.
+	EXPECT_EQ(UniqueItems[UITEM_OPTAMULET].UIName, "Phial of Galadriel");
+	EXPECT_EQ(UniqueItems[UITEM_CLEAVER].UIName, "Tuor's Mail of Vinyamar");
+
+	int withCursor = 0;
+	int infravision = 0;
+	for (const UniqueItem &unique : UniqueItems) {
+		if (unique.UICurs != ICURS_DEFAULT)
+			++withCursor;
+		for (int i = 0; i < unique.UINumPL; ++i) {
+			if (unique.powers[i].type == IPL_INFRAVISION)
+				++infravision;
+		}
+	}
+	EXPECT_EQ(withCursor, 22); // the fork's IPL_INVCURS powers
+	EXPECT_GT(infravision, 0);
+}
+
+TEST_F(MiddleEarthTest, EveryUniqueItemHasABaseItem)
+{
+	for (const UniqueItem &unique : UniqueItems) {
+		const bool found = std::any_of(AllItemsList.begin(), AllItemsList.end(),
+		    [&unique](const ItemData &item) { return item.iItemId == unique.UIItemId; });
+		EXPECT_TRUE(found) << unique.UIName;
+	}
+}
+
 TEST_F(MiddleEarthTest, DropAnimationsAreOverridden)
 {
 	EXPECT_EQ(ItemCAnimTbl[22], 0); // armor2 in the fork, a potion animation in vanilla
@@ -224,6 +257,11 @@ TEST_F(MiddleEarthTest, ItemCursorsExistInTheModCursorSheet)
 		const ClxSprite sprite = GetInvItemSprite(item.iCurs + CURSOR_FIRSTITEM);
 		EXPECT_GT(sprite.width(), 0) << item.iName;
 		EXPECT_GT(sprite.height(), 0) << item.iName;
+	}
+	for (const UniqueItem &unique : UniqueItems) {
+		if (unique.UICurs == ICURS_DEFAULT)
+			continue;
+		EXPECT_GT(GetInvItemSprite(unique.UICurs + CURSOR_FIRSTITEM).width(), 0) << unique.UIName;
 	}
 	EXPECT_EQ(GetInvItemSprite(238 + 1).width(), 56); // frames the fork listed with width 0
 	FreeCursor();
