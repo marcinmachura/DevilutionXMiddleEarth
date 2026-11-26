@@ -28,6 +28,7 @@ are listed at the end. Numbers identify checklist items in this version.
 11. [ ] **Foundation and restrictions:** Determine supported modes from the migrated content and modern engine; enforce only necessary limitations, including loopback. **After:** #10.
 12. [ ] **Foundation and restrictions:** Integrate the mod's character classes using current character selection, restricting unsupported classes only if necessary. **After:** #10, #11.
    - Class data done: Warrior/Rogue/Sorcerer `attributes.tsv` overrides (only base/max stats differ from vanilla; the fork's life/mana formulas are Diablo's and match the current parameters). Starting gear uses the same slots, which now hold Middle-earth items. Menu restrictions not addressed yet.
+   - Class display names done: Dunadan, Noldo, Istar (mod `classdat.tsv`; art folders unchanged).
 13. [ ] **Foundation and restrictions:** Cover desktop, controller, and menu paths while preserving vanilla and Hellfire behavior. **After:** #11, #12.
 14. [ ] **Monsters and progression:** Map remaining monster resistance data to current-engine mechanics; retain current regeneration. **After:** #3.
 15. [x] **Items and combat:** Represent the mod's holiness item power using current mechanisms or minimal content-specific support. **After:** #14.
@@ -64,6 +65,7 @@ are listed at the end. Numbers identify checklist items in this version.
 31. [ ] **Spells, world, and presentation:** Port spell hotkeys and controller behavior. **After:** #28, #29, #30.
 32. [x] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
    - Done: Adria, Gillian and Wirt moved via mod `towners.tsv`; town portal positions and the three town warp labels (\"To the Paths of the Dead\", \"To the Bowels of the Earth\", \"To the Pits of Angband\") via new optional `txtdata/towners/tristram.tsv`. Walkability and NPC interaction not checked in-game.
+   - NPC names done from the fork's towners.cpp (Celebrimbor of Eregion, Barliman Butterbur, Gandalf the Grey, Galadriel, Rosie Cotton, Gollum the Wicked, Herb-Master, Grima son of Galmod, Wounded Knight). Shop menu short names also use Middle-earth names (Celebrimbor, Barliman...), at the owner's request; the fork had kept the vanilla short names there.
 33. [x] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
    - Done: 9 object graphic swaps (book2->book1, bcase->bshelf, barrel->urn) and the \"Urn\" label via new optional objdat `name` column.
 34. [x] **Spells, world, and presentation:** Port boss death and end-game behavior. **After:** #23.

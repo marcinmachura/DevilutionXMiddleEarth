@@ -21,6 +21,7 @@
 #include "levels/town_data.h"
 #include "monster.h"
 #include "objects.h"
+#include "towners.h"
 #include "panels/spell_book.hpp"
 #include "panels/spell_icons.hpp"
 #include "tables/itemdat.h"
@@ -351,6 +352,23 @@ TEST_F(MiddleEarthTest, BarrelsAreUrns)
 	EXPECT_EQ(bookcase.name().str(), "Bookcase"); // built-in name, new graphics
 }
 
+TEST_F(MiddleEarthTest, CharactersUseMiddleEarthNames)
+{
+	EXPECT_EQ(GetPlayerDataForClass(HeroClass::Warrior).className, "Dunadan");
+	EXPECT_EQ(GetPlayerDataForClass(HeroClass::Rogue).className, "Noldo");
+	EXPECT_EQ(GetPlayerDataForClass(HeroClass::Sorcerer).className, "Istar");
+
+	const auto find = [](_talker_id type) {
+		return *std::find_if(TownersDataEntries.begin(), TownersDataEntries.end(),
+		    [type](const TownerDataEntry &entry) { return entry.type == type; });
+	};
+	EXPECT_EQ(find(TOWN_SMITH).name, "Celebrimbor of Eregion");
+	EXPECT_EQ(find(TOWN_STORY).name, "Gandalf the Grey");
+	EXPECT_EQ(find(TOWN_WITCH).name, "Galadriel");
+	EXPECT_EQ(GetTownerShortName(TOWN_SMITH), "Celebrimbor");
+	EXPECT_EQ(GetTownerShortName(TOWN_PEGBOY), "Gollum");
+}
+
 TEST_F(MiddleEarthTest, TristramUsesMiddleEarthLayout)
 {
 	const auto witch = std::find_if(TownersDataEntries.begin(), TownersDataEntries.end(),
@@ -409,6 +427,7 @@ TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 	LoadPlayerDataFiles();
 	EXPECT_EQ(GetClassAttributes(HeroClass::Warrior).baseMag, 10);
 	EXPECT_EQ(GetClassAttributes(HeroClass::Sorcerer).baseStr, 15);
+	EXPECT_EQ(GetPlayerDataForClass(HeroClass::Warrior).className, "Warrior");
 	LoadSpellData();
 	LoadSpellBookLayout();
 	EXPECT_EQ(GetSpellData(SpellID::Rage).sNameText, "Rage");

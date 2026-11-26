@@ -106,6 +106,7 @@ mkdir -p "$MOD/text" "$MOD/sound" "$MOD/objects" "$MOD/towners"
 (cd "$HERE" && python3 convert_text.py "$WORK/text.tsv" "$WORK/text_ancestor.tsv" "$FORK/Source" "$ROOT/assets/txtdata/text/textdat.tsv" "$MOD/text/textdat.tsv")
 python3 "$HERE/convert_effects.py" "$FORK" "$ROOT/assets/txtdata/sound/effects.tsv" "$MOD/sound/effects.tsv"
 python3 "$HERE/convert_objects.py" "$ROOT/assets/txtdata/objects/objdat.tsv" "$MOD/objects/objdat.tsv"
-python3 "$HERE/convert_town.py" "$ROOT/assets/txtdata/towners/towners.tsv" "$MOD/towners"
+mkdir -p "$MOD/classes"
+python3 "$HERE/convert_town.py" "$ROOT/assets/txtdata/towners/towners.tsv" "$ROOT/assets/txtdata/classes/classdat.tsv" "$MOD"
 python3 "$HERE/convert_drop_animations.py" "$FORK/Source" "$ROOT" "$ITEMS/cursor_drop_animations.tsv"
 echo "Regenerated tables in $OUT and $ITEMS"
