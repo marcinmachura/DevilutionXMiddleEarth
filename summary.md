@@ -38,10 +38,9 @@ How to work on it:
   `ASAN_OPTIONS=detect_leaks=0 ./devilutionx --diablo --save-dir /home/mmachura/src/me-testrun/save --config-dir /home/mmachura/src/me-testrun/config`
   from the build dir. `me-testrun/save/mods/middleearth` links to the built mod.
 
-Open decisions for the owner: bow attack speed (#17), supported game modes
-(#11), asset rights (#5), whether to rewrite boss/lore dialogue. Remaining
-work: in-game testing, multiplayer identity (#38/#39), item panel texts
-(#18), Thunder damage text, Escape cast sound, UNPACKED_MPQS, packaging.
+Open decisions for the owner and remaining work are listed in
+[progres.md](progres.md) (rewritten 2026-11-26 as a shorter checklist by game
+area; the old numbered items are in git history). Next: in-game testing.
 
 Side effect to keep in mind: builds without `smpq` ship Hellfire as a loose
 `mods/hf/` folder, which used to save as `.sv`; it now uses `.hsv` like
@@ -140,8 +139,8 @@ the menu manifest lookup.
 
 **Activation is unsafe until missing, empty, unreadable, or malformed
 Middle-earth manifests fail safely:** the current loader can otherwise fall
-back to a shared namespace. Keep checklist item #9 open until this and
-active-mod save round trips are verified. The guard does not establish
+back to a shared namespace. (Since fixed in `1218dae1f`; the save/reload round trip is
+still in the in-game checks.) The guard does not establish
 multiplayer identity or compatibility. Source inspection also found that the
 old fork stores item indices without the modern Diablo/spawn remapping and
 uses a now-reserved player field for Etherealize. No representative legacy
