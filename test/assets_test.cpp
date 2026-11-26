@@ -1,10 +1,13 @@
 #include <gtest/gtest.h>
 
 #include <cstdio>
+#include <cstring>
+#include <string_view>
 #include <string>
 #include <vector>
 
 #include "engine/assets.hpp"
+#include "mods/mod_identity.h"
 #include "utils/file_util.h"
 #include "utils/paths.h"
 
@@ -130,6 +133,85 @@ TEST_F(HasLooseLogicAssetsTest, InactiveLooseModsAreInert)
 	CreateFile("mods" DIRECTORY_SEPARATOR_STR "inactive" DIRECTORY_SEPARATOR_STR "lua" DIRECTORY_SEPARATOR_STR "mods" DIRECTORY_SEPARATOR_STR "inactive" DIRECTORY_SEPARATOR_STR "init.lua");
 	OverridePaths.push_back(root_);
 	EXPECT_FALSE(HasLooseLogicAssets());
+}
+
+// Loads a single loose-directory-only mod from a temporary base/pref path and returns the
+// resulting save extension. `manifest` is written as the mod's manifest.ini unless nullptr.
+class LooseModSaveNamespaceTest : public ::testing::Test {
+protected:
+	void SetUp() override
+	{
+		savedOverridePaths_ = OverridePaths;
+		savedBasePath_ = paths::BasePath();
+		savedPrefPath_ = paths::PrefPath();
+		const auto *testInfo = ::testing::UnitTest::GetInstance()->current_test_info();
+		root_ = std::string("Test_") + testInfo->test_suite_name() + "_" + testInfo->name() + DIRECTORY_SEPARATOR_STR;
+		modDir_ = root_ + "mods" DIRECTORY_SEPARATOR_STR "melooseprobe" DIRECTORY_SEPARATOR_STR;
+		RecursivelyCreateDir(modDir_.c_str());
+		paths::SetBasePath(root_);
+		paths::SetPrefPath(root_);
+	}
+
+	void TearDown() override
+	{
+		UnloadModArchives();
+		ClearModIdentifiers();
+		RemoveFile(manifestPath().c_str());
+		OverridePaths = savedOverridePaths_;
+		paths::SetBasePath(savedBasePath_);
+		paths::SetPrefPath(savedPrefPath_);
+	}
+
+	std::string manifestPath() const { return modDir_ + "manifest.ini"; }
+
+	std::string LoadWithManifest(const char *manifest)
+	{
+		if (manifest != nullptr) {
+			FILE *file = OpenFile(manifestPath().c_str(), "wb");
+			EXPECT_NE(file, nullptr);
+			if (file != nullptr) {
+				std::fwrite(manifest, 1, std::strlen(manifest), file);
+				std::fclose(file);
+			}
+		}
+		const std::string_view mods[] = { "melooseprobe" };
+		LoadModArchives(mods);
+		return std::string(GetActiveModSaveExtension());
+	}
+
+private:
+	std::string root_;
+	std::string modDir_;
+	std::vector<std::string> savedOverridePaths_;
+	std::string savedBasePath_;
+	std::string savedPrefPath_;
+};
+
+TEST_F(LooseModSaveNamespaceTest, DeclaredExtensionIsUsed)
+{
+	EXPECT_EQ(LoadWithManifest("[mod]\nname=Probe\nsaveExtension=mesv\n"), "mesv");
+	ASSERT_EQ(ActiveLooseMods.size(), 1u);
+	EXPECT_EQ(ActiveLooseMods[0].name, "melooseprobe");
+}
+
+TEST_F(LooseModSaveNamespaceTest, MissingManifestUsesModNamespace)
+{
+	EXPECT_EQ(LoadWithManifest(nullptr), "msv");
+}
+
+TEST_F(LooseModSaveNamespaceTest, EmptyManifestUsesModNamespace)
+{
+	EXPECT_EQ(LoadWithManifest(""), "msv");
+}
+
+TEST_F(LooseModSaveNamespaceTest, MalformedManifestUsesModNamespace)
+{
+	EXPECT_EQ(LoadWithManifest("\x01\x02 not an ini [[[\nsaveExtension\n"), "msv");
+}
+
+TEST_F(LooseModSaveNamespaceTest, VanillaExtensionCannotBeClaimed)
+{
+	EXPECT_EQ(LoadWithManifest("[mod]\nsaveExtension=sv\n"), "msv");
 }
 #endif // !UNPACKED_MPQS
 

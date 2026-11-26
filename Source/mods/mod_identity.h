@@ -82,7 +82,26 @@ struct ModIdentifier {
  */
 extern DVL_API_FOR_TEST std::vector<ModIdentifier> ActiveModIdentifiers;
 
-/** @brief Empties `ActiveModIdentifiers`. Called at the start of every mod reload. */
+/**
+ * @brief An active mod that is only present as a loose directory (no packed archive).
+ *
+ * Loose mods carry no identifier, but they can still change game data, so they must never
+ * share the vanilla save namespace. Only the save extension from their manifest is kept.
+ */
+struct LooseModSaveNamespace {
+	/** Mod name as listed in the active mod list. */
+	std::string name;
+	/** `saveExtension` from the mod directory's `manifest.ini`; empty when absent or unreadable. */
+	std::string saveExtension;
+};
+
+/** @brief Active loose-directory-only mods, in mod load order. */
+extern DVL_API_FOR_TEST std::vector<LooseModSaveNamespace> ActiveLooseMods;
+
+/** @brief Records an active loose-directory-only mod and its declared save extension. */
+void RegisterLooseMod(std::string_view name, std::string_view saveExtension);
+
+/** @brief Empties `ActiveModIdentifiers` and `ActiveLooseMods`. Called at the start of every mod reload. */
 void ClearModIdentifiers();
 
 /**
@@ -140,9 +159,12 @@ void RegisterBuiltinModIdentifier(std::string_view name);
 [[nodiscard]] bool IsHashWhitelisted(std::span<const uint8_t, 32> hash);
 
 /**
- * @brief Save-file extension declared by the active mods, or empty if mods are active.
+ * @brief Save-file extension declared by the active mods, or empty if no mod changes it.
  *
- * The last active mod (in load order) that sets `saveExtension` wins.
+ * Any active non-whitelisted packed mod or loose mod forces at least the sandboxed "msv"
+ * namespace, so a mod whose manifest is missing or unreadable never uses vanilla saves.
+ * The last active mod that sets `saveExtension` wins; loose mods are considered after packed
+ * ones, matching their higher asset-lookup precedence. "sv" can never be claimed.
  * The returned view points into `ActiveModIdentifiers` and is valid until the next
  * mod reload.
  */

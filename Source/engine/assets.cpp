@@ -679,17 +679,20 @@ std::vector<std::string> ReadPackedModRequiredMods(std::span<const std::string> 
 } // namespace
 #endif
 
-ModManifest ReadModManifestByName(std::string_view name)
+namespace {
+
+// Reads `manifest.ini` from the mod's loose directory, searching the same roots, in the same
+// order, as the OverridePaths registered per mod by LoadModArchives(). An empty or unreadable
+// manifest is logged and skipped. Returns nullopt when no usable loose manifest exists.
+std::optional<ModManifest> ReadLooseModManifest(std::string_view name)
 {
 	constexpr std::string_view ManifestName = "manifest.ini";
 
-	// Matches the OverridePaths registered per mod by LoadModArchives()
 	const std::array<std::string, 2> unpackedSearchPaths {
 		paths::PrefPath(),
 		paths::BasePath(),
 	};
 
-	// Loose mod directory (also how UNPACKED_MPQS builds ship their mods).
 	for (const std::string &path : unpackedSearchPaths) {
 		const std::string manifestPath = StrCat(path, "mods" DIRECTORY_SEPARATOR_STR, name, DIRECTORY_SEPARATOR_STR, ManifestName);
 		FILE *file = OpenFile(manifestPath.c_str(), "rb");
@@ -705,7 +708,18 @@ ModManifest ReadModManifestByName(std::string_view name)
 		std::fclose(file);
 		if (!contents.empty())
 			return ParseModManifest(contents);
+		LogError("Ignoring empty or unreadable manifest: {}", manifestPath);
 	}
+	return std::nullopt;
+}
+
+} // namespace
+
+ModManifest ReadModManifestByName(std::string_view name)
+{
+	// Loose mod directory (also how UNPACKED_MPQS builds ship their mods).
+	if (std::optional<ModManifest> loose = ReadLooseModManifest(name); loose.has_value())
+		return std::move(*loose);
 
 #ifndef UNPACKED_MPQS
 	// Packed mod archive.
@@ -787,6 +801,13 @@ void LoadModArchives(std::span<const std::string_view> modnames)
 			// Neither a packed MPQ nor a loose override directory: this mod resolves purely
 			// from core archives (a built-in), so it is provenance-whitelisted.
 			RegisterBuiltinModIdentifier(modname);
+		} else {
+			// Loose-directory-only mod: no identifier, but it must still get its own save
+			// namespace (at least "msv"), even if its manifest is missing or broken.
+			std::optional<ModManifest> manifest = ReadLooseModManifest(modname);
+			if (!manifest.has_value() || manifest->saveExtension.empty())
+				LogWarn("Mod {} declares no saveExtension; using the shared mod save namespace", modname);
+			RegisterLooseMod(modname, manifest.has_value() ? std::string_view(manifest->saveExtension) : std::string_view());
 		}
 #endif
 		priority++;

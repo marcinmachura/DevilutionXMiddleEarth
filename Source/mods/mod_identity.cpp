@@ -30,6 +30,7 @@
 namespace devilution {
 
 std::vector<ModIdentifier> ActiveModIdentifiers;
+std::vector<LooseModSaveNamespace> ActiveLooseMods;
 
 namespace {
 
@@ -43,6 +44,12 @@ constexpr std::array<std::array<uint8_t, 32>, 0> ApprovedModHashes = {};
 void ClearModIdentifiers()
 {
 	ActiveModIdentifiers.clear();
+	ActiveLooseMods.clear();
+}
+
+void RegisterLooseMod(std::string_view name, std::string_view saveExtension)
+{
+	ActiveLooseMods.push_back(LooseModSaveNamespace { std::string(name), std::string(saveExtension) });
 }
 
 bool ComputeFileSha256(const char *path, std::array<uint8_t, 32> &hashOut)
@@ -177,23 +184,27 @@ bool IsHashWhitelisted(std::span<const uint8_t, 32> hash)
 std::string_view GetActiveModSaveExtension()
 {
 	std::string_view result;
+	if (!ActiveLooseMods.empty())
+		result = "msv";
 	for (const ModIdentifier &mod : ActiveModIdentifiers) {
 		if (!mod.whitelisted) {
 			result = "msv";
 			break;
 		}
 	}
-	for (const ModIdentifier &mod : ActiveModIdentifiers) {
-		std::string_view ext = mod.manifest.saveExtension;
+	const auto apply = [&result](std::string_view ext) {
 		if (ext.empty())
-			continue;
+			return;
 		if (ext.front() == '.')
 			ext.remove_prefix(1);
-		if (ext == "sv")
-			continue;
-		if (!ext.empty())
-			result = ext; // last active mod that declares one wins
-	}
+		if (ext.empty() || ext == "sv")
+			return;
+		result = ext; // last active mod that declares one wins
+	};
+	for (const ModIdentifier &mod : ActiveModIdentifiers)
+		apply(mod.manifest.saveExtension);
+	for (const LooseModSaveNamespace &mod : ActiveLooseMods)
+		apply(mod.saveExtension);
 	return result;
 }
 

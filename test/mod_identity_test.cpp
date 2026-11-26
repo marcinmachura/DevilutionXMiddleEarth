@@ -265,6 +265,38 @@ TEST(ModIdentity, ActiveModSaveExtensionOptInLastWins)
 	ClearModIdentifiers();
 }
 
+TEST(ModIdentity, LooseModsNeverUseVanillaSaveNamespace)
+{
+	ClearModIdentifiers();
+
+	// A loose mod with no usable manifest still forces the sandboxed namespace.
+	RegisterLooseMod("broken", "");
+	EXPECT_EQ(GetActiveModSaveExtension(), "msv");
+
+	// A loose mod cannot claim the vanilla namespace.
+	ClearModIdentifiers();
+	RegisterLooseMod("sneaky", ".sv");
+	EXPECT_EQ(GetActiveModSaveExtension(), "msv");
+
+	// A declared extension is used, with any leading dot stripped.
+	ClearModIdentifiers();
+	RegisterLooseMod("middleearth", ".mesv");
+	EXPECT_EQ(GetActiveModSaveExtension(), "mesv");
+
+	// Loose mods are applied after packed ones.
+	ModIdentifier packed;
+	packed.name = "hf";
+	packed.whitelisted = true;
+	packed.manifest.saveExtension = "hsv";
+	ActiveModIdentifiers.push_back(packed);
+	EXPECT_EQ(GetActiveModSaveExtension(), "mesv");
+
+	// Clearing removes loose mods too.
+	ClearModIdentifiers();
+	EXPECT_TRUE(ActiveLooseMods.empty());
+	EXPECT_TRUE(GetActiveModSaveExtension().empty());
+}
+
 TEST(ModIdentity, OrderModsDependenciesFirst)
 {
 	const std::vector<ModDependency> mods = {
