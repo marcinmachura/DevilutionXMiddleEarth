@@ -74,6 +74,9 @@ enum class SpellIcon : uint8_t {
  * @param position Buffer coordinates (bottom-left).
  * @param spell Spell ID.
  */
+/** @brief spelicon frame for a spell; spell data may override the built-in icon. */
+uint8_t GetSpellIconFrame(SpellID spell);
+
 void DrawLargeSpellIcon(const Surface &out, Point position, SpellID spell);
 
 /**

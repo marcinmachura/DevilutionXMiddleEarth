@@ -17,9 +17,12 @@
 #include "items.h"
 #include "mods/mod_identity.h"
 #include "monster.h"
+#include "panels/spell_book.hpp"
+#include "panels/spell_icons.hpp"
 #include "tables/itemdat.h"
 #include "tables/monstdat.h"
 #include "tables/playerdat.hpp"
+#include "tables/spelldat.h"
 #include "utils/str_cat.hpp"
 
 using namespace devilution;
@@ -36,6 +39,8 @@ protected:
 		LoadItemData();
 		LoadItemDropAnimations();
 		LoadPlayerDataFiles();
+		LoadSpellData();
+		LoadSpellBookLayout();
 	}
 
 	void TearDown() override
@@ -46,6 +51,8 @@ protected:
 		LoadItemData();
 		LoadItemDropAnimations();
 		LoadPlayerDataFiles();
+		LoadSpellData();
+		LoadSpellBookLayout();
 	}
 };
 
@@ -287,6 +294,24 @@ TEST_F(MiddleEarthTest, ClassesUseMiddleEarthAttributes)
 	EXPECT_EQ(sorcerer.maxStr, 5);
 }
 
+TEST_F(MiddleEarthTest, ThunderAndEscapeSpells)
+{
+	ASSERT_EQ(SpellsData.size(), 37u);
+	const SpellData &thunder = GetSpellData(SpellID::Rage);
+	EXPECT_EQ(thunder.sNameText, "Thunder");
+	EXPECT_EQ(thunder.type(), MagicType::Lightning);
+	for (const MissileID missile : thunder.sMissiles)
+		EXPECT_EQ(missile, MissileID::LightningControl);
+	EXPECT_EQ(GetSpellIconFrame(SpellID::Rage), 18);
+	EXPECT_EQ(GetSpellFromSpellPage(2, 4), SpellID::Rage); // where Flame Wave was
+
+	const SpellData &escape = GetSpellData(SpellID::Phasing);
+	EXPECT_EQ(escape.sNameText, "Escape");
+	EXPECT_EQ(escape.staffCost(), 3000); // needs more than 8 bits of tens
+	EXPECT_EQ(escape.sMissiles[0], MissileID::TownPortal);
+	EXPECT_EQ(escape.sMissiles[1], MissileID::Teleport);
+}
+
 TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 {
 	UnloadModArchives();
@@ -298,6 +323,13 @@ TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 	LoadPlayerDataFiles();
 	EXPECT_EQ(GetClassAttributes(HeroClass::Warrior).baseMag, 10);
 	EXPECT_EQ(GetClassAttributes(HeroClass::Sorcerer).baseStr, 15);
+	LoadSpellData();
+	LoadSpellBookLayout();
+	EXPECT_EQ(GetSpellData(SpellID::Rage).sNameText, "Rage");
+	EXPECT_EQ(GetSpellData(SpellID::Phasing).sMissiles[2], MissileID::Null);
+	EXPECT_EQ(GetSpellFromSpellPage(2, 4), SpellID::FlameWave);
+	for (const SpellData &spell : SpellsData)
+		EXPECT_EQ(spell.iconFrame, -1) << spell.sNameText;
 	for (const ItemData &item : AllItemsList) {
 		EXPECT_EQ(item.uniqueDropRate, -1) << item.iName;
 		EXPECT_FALSE(item.diabloAvailable.has_value()) << item.iName;

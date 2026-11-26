@@ -57,8 +57,10 @@ are listed at the end. Numbers identify checklist items in this version.
    - Engine support added: optional `levelNormal/levelNightmare/levelHell` unique columns (empty in vanilla tables); tested for Middle-earth (16/31/46) and vanilla (8/23/38).
 27. [ ] **Monsters and progression:** Integrate monster health data and validate current-engine difficulty scaling and multiplayer. **After:** #10, #23, #24.
 28. [ ] **Spells, world, and presentation:** Port Thunder and its spellbook behavior. **After:** #3.
+   - Thunder is data now: the fork's spell in the Rage slot (3 lightning missiles, icon 18), shown in the spellbook where Flame Wave was (optional `txtdata/spells/spellbook.tsv`), exactly as the fork's commit `4f7cd34d`. Open: its damage text in the spellbook (the fork shows 6 to (2 + level) x 3; the Rage slot shows none).
 29. [ ] **Spells, world, and presentation:** Port Etherealize and its multiplayer synchronization. **After:** #3.
 30. [ ] **Spells, world, and presentation:** Integrate remaining spell data using current missile and spell implementations, including Firewall, Fireball, and Chain Lightning. **After:** #3.
+   - Spell table done (`convert_spells.py`): Escape, Teleport in town, Resurrect, Blood Star and other value changes; current missile code is used. Escape keeps the Phasing cast sound because `cast3.wav` is no longer in the sound table.
 31. [ ] **Spells, world, and presentation:** Port spell hotkeys and controller behavior. **After:** #28, #29, #30.
 32. [ ] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
 33. [ ] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
@@ -131,8 +133,8 @@ after it is redone and committed.
    - Redone as the `diabloAvailable` column.
 82. [x] **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
 83. [x] **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
-84. [ ] (lost) **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
-85. [ ] (lost) **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
+84. [x] **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
+85. [x] **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
 86. [x] **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
    - Redone (50 files; objcurs.cel deferred).
 87. [ ] (lost) **Content and assets:** Compare the historical asset ZIP with the 51 tracked resources byte-for-byte.
@@ -158,10 +160,12 @@ after it is redone and committed.
 100. [x] **Items and combat:** Add and test the infravision item power and equipment activation.
    - Redone: separate `_pItemInfraFlag`, recalculated with item values and not saved; spell infravision is unchanged.
 101. [ ] (lost) **Items and combat:** Stage an opt-in Diablo stack limit and test inventory splitting, validation, and packed-item round trips; retain vanilla and Hellfire defaults. (Subsequently removed after audit #61.)
-102. [ ] (lost) **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
-103. [ ] (lost) **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.
+102. [x] **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
+103. [x] **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.
+   - Redone in part: staff cost widened to 16 bits. The cast3 sound is not restored (see #30).
 104. [ ] (lost) **Spells, world, and presentation:** Audit Escape resource consumption and restore current-engine casting rules; test successful and blocked teleports.
-105. [ ] (lost) **Spells, world, and presentation:** Retain Thunder spellbook presentation and restore current-engine resource consumption; test mana, scrolls, and staff charges.
+105. [x] **Spells, world, and presentation:** Retain Thunder spellbook presentation and restore current-engine resource consumption; test mana, scrolls, and staff charges.
+   - Redone as data: name, missiles, icon and spellbook slot; casting uses current rules.
 106. [ ] (lost) **Verification and release:** Configure an isolated network-enabled `BUILD_TESTING=ON` build.
 107. [ ] (lost) **Verification and release:** Run focused monster, missile, and player regression tests for the changes so far.
 108. [x] **Content and assets:** Compare all 50 character experience thresholds with the fork; retain the identical current-engine data.

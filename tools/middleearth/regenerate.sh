@@ -48,5 +48,30 @@ mkdir -p "$ITEMS"
 python3 "$HERE/convert_items.py" "$WORK/items.tsv" "$FORK/Source" "$ROOT" "$ITEMS/itemdat.tsv"
 for kind in prefix suffix unique; do "$WORK/dump_items" "$kind" > "$WORK/$kind.tsv"; done
 (cd "$HERE" && python3 convert_affixes.py "$WORK/prefix.tsv" "$WORK/suffix.tsv" "$WORK/unique.tsv" "$FORK/Source" "$ITEMS")
+SPELL_FLAGS=$(python3 - "$FORK" <<'PY'
+import json, shlex, sys
+cc = json.load(open(sys.argv[1] + '/compile_commands.json'))
+entry = next(e for e in cc if e['file'].endswith('Source/spelldat.cpp'))
+args = shlex.split(entry['command'])
+out, i = [], 1
+while i < len(args):
+    a = args[i]
+    if a in ('-o', '-c'):
+        i += 2
+        continue
+    if a == '-isystem':
+        out += [a, args[i + 1]]
+        i += 2
+        continue
+    if a.startswith(('-I', '-D', '-std')):
+        out.append(a)
+    i += 1
+print(shlex.join(out))
+PY
+)
+eval "g++ $SPELL_FLAGS -w \"$HERE/dump_spells.cpp\" \"$FORK/Source/spelldat.cpp\" -o \"$WORK/dump_spells\""
+"$WORK/dump_spells" > "$WORK/spells.tsv"
+mkdir -p "$ROOT/mods/middleearth/txtdata/spells"
+(cd "$HERE" && python3 convert_spells.py "$WORK/spells.tsv" "$FORK/Source" "$ROOT" "$ROOT/mods/middleearth/txtdata/spells/spelldat.tsv")
 python3 "$HERE/convert_drop_animations.py" "$FORK/Source" "$ROOT" "$ITEMS/cursor_drop_animations.tsv"
 echo "Regenerated tables in $OUT and $ITEMS"

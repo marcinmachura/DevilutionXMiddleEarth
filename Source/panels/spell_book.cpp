@@ -1,11 +1,17 @@
 #include "panels/spell_book.hpp"
 
+#include <algorithm>
+#include <array>
 #include <cstdint>
 #include <expected>
 #include <optional>
 #include <string>
 
+#include "appfat.h"
 #include "control/control.hpp"
+#include "data/file.hpp"
+#include "data/record_reader.hpp"
+#include "engine/assets.hpp"
 #include "engine/backbuffer_state.hpp"
 #include "engine/clx_sprite.hpp"
 #include "engine/load_cel.hpp"
@@ -22,6 +28,7 @@
 #include "utils/format.hpp"
 #include "utils/language.h"
 #include "utils/status_macros.hpp"
+#include "utils/str_cat.hpp"
 
 namespace devilution {
 
@@ -30,8 +37,8 @@ namespace {
 OptionalOwnedClxSpriteList spellBookButtons;
 OptionalOwnedClxSpriteList spellBookBackground;
 
-const size_t SpellBookPages = 6;
-const size_t SpellBookPageEntries = 7;
+constexpr size_t SpellBookPages = 6;
+constexpr size_t SpellBookPageEntries = 7;
 
 constexpr uint16_t SpellBookButtonWidthDiablo = 76;
 constexpr uint16_t SpellBookButtonWidthHellfire = 61;
@@ -42,14 +49,20 @@ uint16_t SpellBookButtonWidth()
 }
 
 /** Maps from spellbook page number and position to SpellID. */
-const SpellID SpellPages[SpellBookPages][SpellBookPageEntries] = {
+using SpellBookLayout = std::array<std::array<SpellID, SpellBookPageEntries>, SpellBookPages>;
+
+constexpr SpellBookLayout DefaultSpellPages = { {
 	{ SpellID::Null, SpellID::Firebolt, SpellID::ChargedBolt, SpellID::HolyBolt, SpellID::Healing, SpellID::HealOther, SpellID::Inferno },
 	{ SpellID::Resurrect, SpellID::FireWall, SpellID::Telekinesis, SpellID::Lightning, SpellID::TownPortal, SpellID::Flash, SpellID::StoneCurse },
 	{ SpellID::Phasing, SpellID::ManaShield, SpellID::Elemental, SpellID::Fireball, SpellID::FlameWave, SpellID::ChainLightning, SpellID::Guardian },
 	{ SpellID::Nova, SpellID::Golem, SpellID::Teleport, SpellID::Apocalypse, SpellID::BoneSpirit, SpellID::BloodStar, SpellID::Etherealize },
 	{ SpellID::LightningWall, SpellID::Immolation, SpellID::Warp, SpellID::Reflect, SpellID::Berserk, SpellID::RingOfFire, SpellID::Search },
-	{ SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid }
+	{ SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid, SpellID::Invalid } }
 };
+
+SpellBookLayout SpellPages = DefaultSpellPages;
+
+} // namespace
 
 SpellID GetSpellFromSpellPage(size_t page, size_t entry)
 {
@@ -58,6 +71,30 @@ SpellID GetSpellFromSpellPage(size_t page, size_t entry)
 		return GetPlayerStartingLoadoutForClass(InspectPlayer->_pClass).skill;
 	return SpellPages[page][entry];
 }
+
+/** Applies txtdata\\spells\\spellbook.tsv (page, entry, spell) over the built-in layout. */
+void LoadSpellBookLayout()
+{
+	SpellPages = DefaultSpellPages;
+
+	constexpr std::string_view Filename = "txtdata\\spells\\spellbook.tsv";
+	if (!FindAsset(Filename).ok())
+		return;
+	DataFile dataFile = DataFile::loadOrDie(Filename);
+	dataFile.skipHeaderOrDie(Filename);
+	for (DataFileRecord record : dataFile) {
+		RecordReader reader { record, Filename };
+		uint8_t page;
+		uint8_t entry;
+		reader.readInt("page", page);
+		reader.readInt("entry", entry);
+		reader.read("spell", SpellPages[std::min<size_t>(page, SpellBookPages - 1)][std::min<size_t>(entry, SpellBookPageEntries - 1)], ParseSpellId);
+		if (page >= SpellBookPages || entry >= SpellBookPageEntries)
+			DisplayFatalErrorAndExit("Loading Spell Data Failed", StrCat(Filename, ": page or entry out of range"));
+	}
+}
+
+namespace {
 
 constexpr Size SpellBookDescription { 250, 43 };
 constexpr int SpellBookDescriptionPaddingHorizontal = 2;
@@ -120,6 +157,7 @@ StringOrView GetSpellPowerText(SpellID spell, int spellLevel)
 
 std::expected<void, std::string> InitSpellBook()
 {
+	LoadSpellBookLayout();
 	ASSIGN_OR_RETURN(spellBookBackground, LoadCelWithStatus("data\\spellbk", static_cast<uint16_t>(SidePanelSize.width)));
 	ASSIGN_OR_RETURN(spellBookButtons, LoadCelWithStatus("data\\spellbkb", SpellBookButtonWidth()));
 	return LoadSmallSpellIcons();

@@ -132,6 +132,9 @@ void FreeSmallSpellIcons()
 
 uint8_t GetSpellIconFrame(SpellID spell)
 {
+	const auto index = static_cast<size_t>(static_cast<int8_t>(spell));
+	if (spell != SpellID::Invalid && index < SpellsData.size() && SpellsData[index].iconFrame >= 0)
+		return static_cast<uint8_t>(SpellsData[index].iconFrame);
 	return static_cast<uint8_t>(SpellITbl[static_cast<int8_t>(spell)]);
 }
 

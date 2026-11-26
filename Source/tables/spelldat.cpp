@@ -25,7 +25,7 @@ void AddNullSpell()
 	null.flags = SpellDataFlags::Fire;
 	null.sBookLvl = null.sStaffLvl = 0;
 	null.minInt = 0;
-	null.sMissiles[0] = null.sMissiles[1] = MissileID::Null;
+	null.sMissiles[0] = null.sMissiles[1] = null.sMissiles[2] = MissileID::Null;
 	null.sManaAdj = null.sMinMana = 0;
 	null.sStaffMin = 40;
 	null.sStaffMax = 80;
@@ -252,6 +252,7 @@ void LoadSpellData()
 		reader.readInt("minMana", item.sMinMana);
 		reader.readInt("staffMin", item.sStaffMin);
 		reader.readInt("staffMax", item.sStaffMax);
+		reader.readOptionalInt("iconFrame", item.iconFrame);
 	}
 	SpellsData.shrink_to_fit();
 }
