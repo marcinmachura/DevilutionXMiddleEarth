@@ -8,13 +8,41 @@ was never committed. Work now continues on branch `middleearth` in
 `/home/mmachura/src/build-middleearth`. Commit after every checklist item.
 Sections below describe the lost state and are kept for its findings.
 
-Rebuilt so far on `middleearth`: loose-directory mods get their own save
-namespace (`1218dae1f`), and a `mods/middleearth/` skeleton (manifest with
-`saveExtension=mesv`, empty Lua entry point, CMake copy step) exists. Side
-effect to keep in mind: builds without `smpq` ship Hellfire as a loose
+### Paused 2026-11-26 — where to resume
+
+The mod content is ported and loads; it has only been smoke-tested to the
+main menu, not played. Done (see `git log master..middleearth` and the notes
+under each item in [progres.md](progres.md)):
+
+- Save namespace (`.mesv`, safe with a missing/broken manifest), mod skeleton.
+- All monsters and unique monsters, items, affixes, unique items, cursor sheet
+  and floor graphics, class stats, spells (Thunder, Escape), dialogue and
+  sound changes, object graphics, Tristram layout, Morgoth not ending the game.
+- Middle-earth NPC and class names, also in dialogue/quest/item text (owner's
+  request, beyond the fork). Boss names in lore text are unchanged.
+- Engine additions are all optional data columns/files/flags, empty or unused
+  in vanilla tables; vanilla behavior is checked in `middleearth_test`.
+
+How to work on it:
+
+- Regenerate all mod tables from the fork:
+  `tools/middleearth/regenerate.sh ../DevilutionX-MiddleEarthMod`
+  (reproducible; see `tools/middleearth/README.md`).
+- Build: `cmake --build /home/mmachura/src/build-middleearth --target middleearth_test devilutionx -j 4`
+  (Debug + ASan; `diabdat.mpq` is symlinked into the build dir for tests).
+  The VM disk is nearly full (~1.4 GB free): build single targets only.
+- Run with the mod in a separate test folder (does not touch real saves):
+  `ASAN_OPTIONS=detect_leaks=0 ./devilutionx --diablo --save-dir /home/mmachura/src/me-testrun/save --config-dir /home/mmachura/src/me-testrun/config`
+  from the build dir. `me-testrun/save/mods/middleearth` links to the built mod.
+
+Open decisions for the owner: bow attack speed (#17), supported game modes
+(#11), asset rights (#5), whether to rewrite boss/lore dialogue. Remaining
+work: in-game testing, multiplayer identity (#38/#39), item panel texts
+(#18), Thunder damage text, Escape cast sound, UNPACKED_MPQS, packaging.
+
+Side effect to keep in mind: builds without `smpq` ship Hellfire as a loose
 `mods/hf/` folder, which used to save as `.sv`; it now uses `.hsv` like
-release builds. The VM disk is nearly full (about 1.4 GB free); build single
-targets, e.g. `cmake --build ../build-middleearth --target assets_test`.
+release builds.
 
 Previous status (2026-11-25): **the mod is not playable or ready to activate**.
 This handoff records where the work is and how to resume it. See
