@@ -3835,6 +3835,9 @@ void SyncObjectAnim(Object &object)
 
 StringOrView Object::name() const
 {
+	if (const std::string &dataName = AllObjects[_otype].name; !dataName.empty())
+		return LanguageTranslate(dataName);
+
 	switch (_otype) {
 	case OBJ_CRUX1:
 	case OBJ_CRUX2:

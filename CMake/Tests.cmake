@@ -202,6 +202,7 @@ target_link_dependencies(clx_render_benchmark
 target_link_dependencies(crawl_test PRIVATE libdevilutionx_crawl)
 target_link_dependencies(crawl_benchmark PRIVATE libdevilutionx_crawl)
 target_link_dependencies(data_file_test PRIVATE libdevilutionx_txtdata app_fatal_for_testing language_for_testing)
+target_link_libraries(middleearth_test PRIVATE tl)
 target_link_dependencies(dun_render_benchmark
   PRIVATE
   libdevilutionx_assets

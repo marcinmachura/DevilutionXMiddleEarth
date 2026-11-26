@@ -11,18 +11,25 @@
 #include <string_view>
 
 #include "cursor.h"
+#include "data/file.hpp"
+#include "data/record_reader.hpp"
 #include "engine/assets.hpp"
 #include "cursor_defs.hpp"
 #include "game_mode.hpp"
 #include "items.h"
 #include "mods/mod_identity.h"
+#include "levels/town_data.h"
 #include "monster.h"
+#include "objects.h"
 #include "panels/spell_book.hpp"
 #include "panels/spell_icons.hpp"
 #include "tables/itemdat.h"
 #include "tables/monstdat.h"
 #include "tables/playerdat.hpp"
+#include "tables/objdat.h"
 #include "tables/spelldat.h"
+#include "tables/textdat.h"
+#include "tables/townerdat.hpp"
 #include "utils/str_cat.hpp"
 
 using namespace devilution;
@@ -41,6 +48,10 @@ protected:
 		LoadPlayerDataFiles();
 		LoadSpellData();
 		LoadSpellBookLayout();
+		LoadTextData();
+		LoadObjectData();
+		LoadTownerData();
+		InitializeTristram();
 	}
 
 	void TearDown() override
@@ -53,6 +64,10 @@ protected:
 		LoadPlayerDataFiles();
 		LoadSpellData();
 		LoadSpellBookLayout();
+		LoadTextData();
+		LoadObjectData();
+		LoadTownerData();
+		InitializeTristram();
 	}
 };
 
@@ -312,6 +327,70 @@ TEST_F(MiddleEarthTest, ThunderAndEscapeSpells)
 	EXPECT_EQ(escape.sMissiles[1], MissileID::Teleport);
 }
 
+TEST_F(MiddleEarthTest, DialogueUsesMiddleEarthNames)
+{
+	EXPECT_EQ(Speeches[TEXT_VILE4].txtstr, "Sauron the Abhorred");
+	EXPECT_EQ(Speeches[TEXT_VILE1].txtstr, "Morgoth Bauglir and his servant Sauron the Abhorred");
+	EXPECT_EQ(Speeches[TEXT_STORY10].txtstr, "Azmodan and Belial");
+}
+
+TEST_F(MiddleEarthTest, BarrelsAreUrns)
+{
+	Object barrel {};
+	barrel._otype = OBJ_BARREL;
+	EXPECT_EQ(barrel.name().str(), "Urn");
+	Object bookcase {};
+	bookcase._otype = OBJ_BOOKCASEL;
+	EXPECT_EQ(bookcase.name().str(), "Bookcase"); // built-in name, new graphics
+}
+
+TEST_F(MiddleEarthTest, TristramUsesMiddleEarthLayout)
+{
+	const auto witch = std::find_if(TownersDataEntries.begin(), TownersDataEntries.end(),
+	    [](const TownerDataEntry &entry) { return entry.type == TOWN_WITCH; });
+	ASSERT_NE(witch, TownersDataEntries.end());
+	EXPECT_EQ(witch->position, Point(43, 66));
+
+	GetTownRegistry().SetCurrentTown(TristramTownId);
+	EXPECT_EQ(GetPortalTownPosition(0), Point(57, 67));
+	EXPECT_EQ(GetPortalTownPosition(3), Point(64, 74));
+	const std::string *hell = GetTownWarpLabel(DTYPE_HELL);
+	ASSERT_NE(hell, nullptr);
+	EXPECT_EQ(*hell, "To the Pits of Angband");
+}
+
+TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
+{
+	LoadCoreArchives();
+	LoadGameArchives();
+	if (!HaveMainData())
+		GTEST_SKIP() << "MPQ assets (spawn.mpq or DIABDAT.MPQ) not found";
+	const std::string_view mods[] = { "middleearth" };
+	LoadModArchives(mods);
+
+	for (const char *file : { "objects\\book1.cel", "objects\\bshelf.cel", "objects\\urn.cel", "objects\\barrelex.cel" })
+		EXPECT_TRUE(FindAsset(file).ok()) << file;
+
+	constexpr std::string_view Filename = "txtdata\\sound\\effects.tsv";
+	DataFile dataFile = DataFile::loadOrDie(Filename);
+	dataFile.skipHeaderOrDie(Filename);
+	int checked = 0;
+	for (DataFileRecord record : dataFile) {
+		RecordReader reader { record, Filename };
+		std::string id;
+		std::string flags;
+		std::string path;
+		reader.readString("id", id);
+		reader.readString("flags", flags);
+		reader.readString("path", path);
+		if (id.starts_with("Accessibility"))
+			continue; // DevilutionX's own sounds, shipped in devilutionx.mpq
+		EXPECT_TRUE(FindAsset(path).ok()) << id << ": " << path;
+		++checked;
+	}
+	EXPECT_GT(checked, 800);
+}
+
 TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 {
 	UnloadModArchives();
@@ -330,6 +409,15 @@ TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 	EXPECT_EQ(GetSpellFromSpellPage(2, 4), SpellID::FlameWave);
 	for (const SpellData &spell : SpellsData)
 		EXPECT_EQ(spell.iconFrame, -1) << spell.sNameText;
+	LoadTextData();
+	LoadObjectData();
+	InitializeTristram();
+	EXPECT_NE(Speeches[TEXT_VILE4].txtstr, "Sauron the Abhorred");
+	for (const ObjectData &object : AllObjects)
+		EXPECT_TRUE(object.name.empty());
+	GetTownRegistry().SetCurrentTown(TristramTownId);
+	EXPECT_EQ(GetPortalTownPosition(0), Point(57, 40));
+	EXPECT_EQ(GetTownWarpLabel(DTYPE_HELL), nullptr);
 	for (const ItemData &item : AllItemsList) {
 		EXPECT_EQ(item.uniqueDropRate, -1) << item.iName;
 		EXPECT_FALSE(item.diabloAvailable.has_value()) << item.iName;

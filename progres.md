@@ -62,10 +62,13 @@ are listed at the end. Numbers identify checklist items in this version.
 30. [ ] **Spells, world, and presentation:** Integrate remaining spell data using current missile and spell implementations, including Firewall, Fireball, and Chain Lightning. **After:** #3.
    - Spell table done (`convert_spells.py`): Escape, Teleport in town, Resurrect, Blood Star and other value changes; current missile code is used. Escape keeps the Phasing cast sound because `cast3.wav` is no longer in the sound table.
 31. [ ] **Spells, world, and presentation:** Port spell hotkeys and controller behavior. **After:** #28, #29, #30.
-32. [ ] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
-33. [ ] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
+32. [x] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
+   - Done: Adria, Gillian and Wirt moved via mod `towners.tsv`; town portal positions and the three town warp labels (\"To the Paths of the Dead\", \"To the Bowels of the Earth\", \"To the Pits of Angband\") via new optional `txtdata/towners/tristram.tsv`. Walkability and NPC interaction not checked in-game.
+33. [x] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
+   - Done: 9 object graphic swaps (book2->book1, bcase->bshelf, barrel->urn) and the \"Urn\" label via new optional objdat `name` column.
 34. [ ] **Spells, world, and presentation:** Port boss death and end-game behavior. **After:** #23.
-35. [ ] **Spells, world, and presentation:** Port sounds, text, and mod-specific presentation. **After:** #6.
+35. [x] **Spells, world, and presentation:** Port sounds, text, and mod-specific presentation. **After:** #6.
+   - Done: 13 changed speeches (only rows the fork changed vs the ancestor; upstream text fixes kept) and 22 sound path changes. All sound files exist in the game data; playback not checked.
 36. [ ] **Content and assets:** Translate spells, missiles, sounds, text, objects, and town data. **After:** #28, #29, #30, #32, #33, #35.
 37. [ ] **Content and assets:** Validate every translated field, difficulty rule, animation, and resource reference. **After:** #6, #20, #24, #25, #26, #27, #36.
 38. [ ] **Multiplayer and saves:** Use current multiplayer protocol and mod identity/integrity checks without weakening mismatch protection. **After:** #10.
@@ -169,9 +172,10 @@ after it is redone and committed.
 106. [ ] (lost) **Verification and release:** Configure an isolated network-enabled `BUILD_TESTING=ON` build.
 107. [ ] (lost) **Verification and release:** Run focused monster, missile, and player regression tests for the changes so far.
 108. [x] **Content and assets:** Compare all 50 character experience thresholds with the fork; retain the identical current-engine data.
-109. [ ] (lost) **Content and assets:** Stage 13 changed fork speeches and 22 voice/effect mappings; check referenced WAV metadata, representative entries, and vanilla restoration.
-110. [ ] (lost) **Content and assets:** Stage nine object graphic substitutions and urn labels; check table and urn CEL loading, frame headers, and vanilla restoration.
-111. [ ] (lost) **Content and assets:** Stage and test the three relocated town NPC positions, preserving vanilla data when disabled.
-112. [ ] (lost) **Content and assets:** Stage four Tristram portal positions and test current town-registry loading, invalid input, and vanilla restoration.
+109. [x] **Content and assets:** Stage 13 changed fork speeches and 22 voice/effect mappings; check referenced WAV metadata, representative entries, and vanilla restoration.
+110. [x] **Content and assets:** Stage nine object graphic substitutions and urn labels; check table and urn CEL loading, frame headers, and vanilla restoration.
+111. [x] **Content and assets:** Stage and test the three relocated town NPC positions, preserving vanilla data when disabled.
+112. [x] **Content and assets:** Stage four Tristram portal positions and test current town-registry loading, invalid input, and vanilla restoration.
+   - Redone as `tristram.tsv` (also carries the warp labels).
 113. [ ] (lost) **Multiplayer and saves:** Stage a required distinct save extension; test conflicting mod rejection, loose and packed manifest loading, hero reads/deletion, and hero and stash write/reload with current-engine data.
 114. [x] **Content and assets:** Compare all 24 fork quest records with the current quest table; no data override is needed.

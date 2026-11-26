@@ -405,6 +405,7 @@ add_devilutionx_object_library(libdevilutionx_town_data
 )
 target_link_dependencies(libdevilutionx_town_data PUBLIC
   libdevilutionx_log
+  libdevilutionx_txtdata
 )
 
 add_devilutionx_object_library(libdevilutionx_dun_tile_data

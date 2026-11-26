@@ -177,6 +177,8 @@ struct ObjectData {
 	uint8_t animLen;   // Number of frames in current animation
 	uint8_t animWidth;
 	SelectionRegion selectionRegion;
+	/** @brief Optional display name replacing the built-in one (translated at display time). */
+	std::string name;
 
 	[[nodiscard]] bool isAnimated() const
 	{

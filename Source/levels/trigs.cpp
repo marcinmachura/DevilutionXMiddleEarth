@@ -332,6 +332,17 @@ void InitVPTriggers()
 	trigs[0]._tmsg = WM_DIABRTNLVL;
 }
 
+namespace {
+
+/** Town warp hover text: the current town's label if it sets one, else the built-in text. */
+std::string_view TownWarpLabel(dungeon_type type, std::string_view builtin)
+{
+	const std::string *label = GetTownWarpLabel(type);
+	return label != nullptr ? LanguageTranslate(*label) : builtin;
+}
+
+} // namespace
+
 bool ForceTownTrig()
 {
 	for (const uint16_t tileId : TownDownList) {
@@ -345,7 +356,7 @@ bool ForceTownTrig()
 	if (IsWarpOpen(DTYPE_CATACOMBS)) {
 		for (const uint16_t tileId : TownWarp1List) {
 			if (dPiece[cursPosition.x][cursPosition.y] == tileId) {
-				InfoString = _("Down to catacombs");
+				InfoString = TownWarpLabel(DTYPE_CATACOMBS, _("Down to catacombs"));
 				cursPosition = { 49, 21 };
 				return true;
 			}
@@ -355,7 +366,7 @@ bool ForceTownTrig()
 	if (IsWarpOpen(DTYPE_CAVES)) {
 		for (uint16_t i = 1198; i <= 1219; ++i) {
 			if (dPiece[cursPosition.x][cursPosition.y] == i) {
-				InfoString = _("Down to caves");
+				InfoString = TownWarpLabel(DTYPE_CAVES, _("Down to caves"));
 				cursPosition = { 17, 69 };
 				return true;
 			}
@@ -365,7 +376,7 @@ bool ForceTownTrig()
 	if (IsWarpOpen(DTYPE_HELL)) {
 		for (uint16_t i = 1239; i <= 1254; ++i) {
 			if (dPiece[cursPosition.x][cursPosition.y] == i) {
-				InfoString = _("Down to hell");
+				InfoString = TownWarpLabel(DTYPE_HELL, _("Down to hell"));
 				cursPosition = { 41, 80 };
 				return true;
 			}

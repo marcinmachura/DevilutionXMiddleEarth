@@ -1,6 +1,18 @@
 #include "levels/town_data.h"
 
+#include <algorithm>
+#include <expected>
+#include <string_view>
+#include <utility>
+
+#include "appfat.h"
+#include "data/file.hpp"
+#include "data/record_reader.hpp"
+#include "engine/assets.hpp"
+
 #include "utils/log.hpp"
+#include "utils/parse_int.hpp"
+#include "utils/str_cat.hpp"
 
 namespace devilution {
 
@@ -79,6 +91,64 @@ Point GetPortalTownPosition(size_t portalIndex)
 	return DefaultTristramPortalPositions[portalIndex];
 }
 
+const std::string *GetTownWarpLabel(dungeon_type type)
+{
+	const TownConfig *config = GetCurrentTownConfig();
+	if (config == nullptr)
+		return nullptr;
+	const auto it = config->warpLabels.find(type);
+	return it != config->warpLabels.end() ? &it->second : nullptr;
+}
+
+namespace {
+
+/**
+ * @brief Applies the optional txtdata\\towners\\tristram.tsv (key, value) to Tristram.
+ *
+ * Keys: portal0-portal3 ("x,y"), warpLabel.catacombs, warpLabel.caves, warpLabel.hell,
+ * warpLabel.nest, warpLabel.crypt.
+ */
+void ApplyTristramOverrides(TownConfig &tristram)
+{
+	constexpr std::string_view Filename = "txtdata\\towners\\tristram.tsv";
+	if (!FindAsset(Filename).ok())
+		return;
+	DataFile dataFile = DataFile::loadOrDie(Filename);
+	dataFile.skipHeaderOrDie(Filename);
+	constexpr std::pair<std::string_view, dungeon_type> WarpKeys[] = {
+		{ "warpLabel.catacombs", DTYPE_CATACOMBS },
+		{ "warpLabel.caves", DTYPE_CAVES },
+		{ "warpLabel.hell", DTYPE_HELL },
+		{ "warpLabel.nest", DTYPE_NEST },
+		{ "warpLabel.crypt", DTYPE_CRYPT },
+	};
+	for (DataFileRecord record : dataFile) {
+		RecordReader reader { record, Filename };
+		std::string key;
+		std::string value;
+		reader.readString("key", key);
+		reader.readString("value", value);
+		if (key.size() == 7 && key.starts_with("portal") && key[6] >= '0' && key[6] < static_cast<char>('0' + NumTownPortalSlots)) {
+			const std::string_view text = value;
+			const size_t comma = text.find(',');
+			if (comma == std::string_view::npos)
+				DisplayFatalErrorAndExit("Loading Town Data Failed", StrCat(Filename, ": expected \"x,y\" for ", key));
+			const auto x = ParseInt<int>(text.substr(0, comma));
+			const auto y = ParseInt<int>(text.substr(comma + 1));
+			if (!x.has_value() || !y.has_value())
+				DisplayFatalErrorAndExit("Loading Town Data Failed", StrCat(Filename, ": expected \"x,y\" for ", key));
+			tristram.portalPositions[key[6] - '0'] = { *x, *y };
+			continue;
+		}
+		const auto *warp = std::find_if(std::begin(WarpKeys), std::end(WarpKeys), [&key](const auto &entry) { return entry.first == key; });
+		if (warp == std::end(WarpKeys))
+			DisplayFatalErrorAndExit("Loading Town Data Failed", StrCat(Filename, ": unknown key \"", key, "\""));
+		tristram.warpLabels[warp->second] = value;
+	}
+}
+
+} // namespace
+
 Point TownConfig::GetEntryPoint(lvl_entry entry, int warpFrom) const
 {
 	// For ENTRY_TWARPUP, match both entry type and warpFromLevel
@@ -134,6 +204,7 @@ void InitializeTristram()
 		{ { 80, 62 }, WM_DIABTOWNWARP, 17, DTYPE_NEST },
 		{ { 36, 24 }, WM_DIABTOWNWARP, 21, DTYPE_CRYPT },
 	};
+	ApplyTristramOverrides(tristram);
 	TownRegistry &registry = GetTownRegistry();
 	registry.RegisterTown(tristram);
 	const std::optional<uint8_t> current = registry.GetCurrentTown();

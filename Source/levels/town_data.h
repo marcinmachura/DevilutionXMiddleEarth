@@ -36,6 +36,11 @@ inline constexpr std::array<Point, NumTownPortalSlots> DefaultTristramPortalPosi
 Point GetPortalTownPosition(size_t portalIndex);
 
 /**
+ * @brief Hover label for the current town's warp to `type`, or nullptr to use the built-in one.
+ */
+const std::string *GetTownWarpLabel(dungeon_type type);
+
+/**
  * @brief Represents a town sector (map piece)
  */
 struct TownSector {
@@ -152,6 +157,8 @@ struct TownConfig {
 	/** When empty, the default towners.tsv NPCs are used. */
 	std::vector<TownNpc> npcs;
 	std::array<Point, NumTownPortalSlots> portalPositions = DefaultTristramPortalPositions;
+	/** @brief Optional hover labels for town warps, by destination dungeon type. */
+	std::unordered_map<dungeon_type, std::string> warpLabels;
 
 	/**
 	 * @brief Gets the spawn point for a given entry type and warp source
