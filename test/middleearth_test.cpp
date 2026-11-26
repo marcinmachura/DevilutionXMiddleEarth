@@ -19,6 +19,7 @@
 #include "monster.h"
 #include "tables/itemdat.h"
 #include "tables/monstdat.h"
+#include "tables/playerdat.hpp"
 #include "utils/str_cat.hpp"
 
 using namespace devilution;
@@ -34,6 +35,7 @@ protected:
 		LoadMonsterData();
 		LoadItemData();
 		LoadItemDropAnimations();
+		LoadPlayerDataFiles();
 	}
 
 	void TearDown() override
@@ -43,6 +45,7 @@ protected:
 		LoadMonsterData();
 		LoadItemData();
 		LoadItemDropAnimations();
+		LoadPlayerDataFiles();
 	}
 };
 
@@ -267,6 +270,23 @@ TEST_F(MiddleEarthTest, ItemCursorsExistInTheModCursorSheet)
 	FreeCursor();
 }
 
+TEST_F(MiddleEarthTest, ClassesUseMiddleEarthAttributes)
+{
+	const ClassAttributes &warrior = GetClassAttributes(HeroClass::Warrior);
+	EXPECT_EQ(warrior.baseStr, 30);
+	EXPECT_EQ(warrior.baseMag, 0);
+	EXPECT_EQ(warrior.baseVit, 30);
+	EXPECT_EQ(warrior.maxStr, 255);
+	EXPECT_EQ(warrior.maxVit, 120);
+	const ClassAttributes &rogue = GetClassAttributes(HeroClass::Rogue);
+	EXPECT_EQ(rogue.baseDex, 35);
+	EXPECT_EQ(rogue.maxDex, 255);
+	const ClassAttributes &sorcerer = GetClassAttributes(HeroClass::Sorcerer);
+	EXPECT_EQ(sorcerer.baseStr, 0);
+	EXPECT_EQ(sorcerer.baseMag, 40);
+	EXPECT_EQ(sorcerer.maxStr, 5);
+}
+
 TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 {
 	UnloadModArchives();
@@ -275,6 +295,9 @@ TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
 	LoadItemDropAnimations();
 
 	EXPECT_EQ(AllItemsList[IDI_WARRIOR].iName, "Short Sword");
+	LoadPlayerDataFiles();
+	EXPECT_EQ(GetClassAttributes(HeroClass::Warrior).baseMag, 10);
+	EXPECT_EQ(GetClassAttributes(HeroClass::Sorcerer).baseStr, 15);
 	for (const ItemData &item : AllItemsList) {
 		EXPECT_EQ(item.uniqueDropRate, -1) << item.iName;
 		EXPECT_FALSE(item.diabloAvailable.has_value()) << item.iName;

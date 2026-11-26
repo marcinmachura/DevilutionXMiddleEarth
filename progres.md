@@ -27,12 +27,14 @@ are listed at the end. Numbers identify checklist items in this version.
 10. [ ] **Foundation and restrictions:** Implement mod activation and isolate settings and saves. **After:** #3, #9.
 11. [ ] **Foundation and restrictions:** Determine supported modes from the migrated content and modern engine; enforce only necessary limitations, including loopback. **After:** #10.
 12. [ ] **Foundation and restrictions:** Integrate the mod's character classes using current character selection, restricting unsupported classes only if necessary. **After:** #10, #11.
+   - Class data done: Warrior/Rogue/Sorcerer `attributes.tsv` overrides (only base/max stats differ from vanilla; the fork's life/mana formulas are Diablo's and match the current parameters). Starting gear uses the same slots, which now hold Middle-earth items. Menu restrictions not addressed yet.
 13. [ ] **Foundation and restrictions:** Cover desktop, controller, and menu paths while preserving vanilla and Hellfire behavior. **After:** #11, #12.
 14. [ ] **Monsters and progression:** Map remaining monster resistance data to current-engine mechanics; retain current regeneration. **After:** #3.
 15. [x] **Items and combat:** Represent the mod's holiness item power using current mechanisms or minimal content-specific support. **After:** #14.
    - Done: `NoHealOnMonsters` item effect and `NOHEALMON` affix power (power 54, as in Diablo). Melee hits and real arrows flag the monster; regeneration, Scavenger eating, Fallen and Gargoyle healing then stop, as in the fork. Data tested; the combat paths have no unit test yet, and the flag is set only on the hitting client (as in the fork).
 16. [ ] **Monsters and progression:** Integrate monster information using current combat and experience mechanics.
 17. [ ] **Items and combat:** Validate mod item and character statistics under current hit, block, armor, and resistance calculations. **After:** #16.
+   - Open question for the owner: the fork lets Fast/Faster/Fastest Attack speed up bows (its crossbows carry those effects). Current DevilutionX applies only Fast Attack to bows, so those crossbow effects are partly ignored.
 18. [ ] **Items and combat:** Port inherent equipment effects and item graphics. **After:** #7.
    - Item graphics done (see #7). The fork's `ItemPanelList` (extra description lines such as \"Grants Haste & Harmony\" for some base items) is not ported yet.
 19. [x] **Items and combat:** Port base, unique, and affix data and powers. **After:** #15, #18.
@@ -101,7 +103,7 @@ after it is redone and committed.
 ## Previously completed, files lost; subject to audit #3
 
 61. [ ] (lost) **Items and combat:** Audit the gold-stack override and restore current-engine limits.
-62. [ ] (lost) **Content and assets:** Compare class attributes and life/mana progression; use current-engine class calculations.
+62. [x] **Content and assets:** Compare class attributes and life/mana progression; use current-engine class calculations.
 63. [x] **Baseline and inventory:** Record the target, fork, and common-ancestor revisions.
 64. [ ] (lost) **Baseline and inventory:** Create the isolated `migration/middleearth` worktree and build directory.
 65. [x] **Baseline and inventory:** Choose the existing mod system, Linux priority, and a new save namespace without automatic import.
@@ -109,8 +111,9 @@ after it is redone and committed.
 67. [x] **Baseline and inventory:** Identify the upstream squash, merge-resolution history, and known reverted or superseded changes.
 68. [ ] (lost) **Baseline and inventory:** Build and run the pinned fork as a reference (headless main-menu startup; gameplay comparison remains open).
 69. [ ] (lost) **Baseline and inventory:** Build and run a clean current-engine baseline and record toolchain, options, and failures (headless main-menu smoke and focused tests).
-70. [ ] (lost) **Content and assets:** Stage and verify starting and maximum attributes for the three Diablo classes.
-71. [ ] (lost) **Content and assets:** Test initial class life/mana and one level of progression in the staged class data.
+70. [x] **Content and assets:** Stage and verify starting and maximum attributes for the three Diablo classes.
+   - Redone as mod `attributes.tsv` overrides; tested in `middleearth_test`.
+71. [x] **Content and assets:** Test initial class life/mana and one level of progression in the staged class data.
 72. [ ] (lost) **Content and assets:** Translate and compare Huge Spider and base Skeleton King as isolated monster fixtures.
 73. [x] **Content and assets:** Translate and compare the unique Skeleton King as an isolated fixture.
 74. [x] **Content and assets:** Stage translated tables containing all 138 fork base monsters and 97 fork-order unique monsters; parse both in focused tests.
