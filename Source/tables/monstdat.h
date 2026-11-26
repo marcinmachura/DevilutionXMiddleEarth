@@ -77,6 +77,8 @@ enum monster_resistance : uint8_t {
 	IMMUNE_MAGIC     = 1 << 3,
 	IMMUNE_FIRE      = 1 << 4,
 	IMMUNE_LIGHTNING = 1 << 5,
+	/** Cannot be targeted by Stone Curse (opt-in from monster data). */
+	IMMUNE_STONECURSE = 1 << 6,
 	IMMUNE_ACID      = 1 << 7,
 	// clang-format on
 };

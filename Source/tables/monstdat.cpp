@@ -266,6 +266,7 @@ std::expected<monster_flag, std::string> ParseMonsterFlag(std::string_view value
 	if (value == "NO_ENEMY") return MFLAG_NO_ENEMY;
 	if (value == "BERSERK") return MFLAG_BERSERK;
 	if (value == "NOLIFESTEAL") return MFLAG_NOLIFESTEAL;
+	if (value == "LIFESTEAL") return MFLAG_LIFESTEAL;
 	return std::unexpected("Unknown enum value");
 }
 

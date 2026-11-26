@@ -2378,6 +2378,9 @@ void AddStoneCurse(Missile &missile, AddMissileParameter &parameter)
 		    if (IsAnyOf(monster.type().type, MT_GOLEM, MT_DIABLO, MT_NAKRUL)) {
 			    return false;
 		    }
+		    if ((monster.resistance & IMMUNE_STONECURSE) != 0) {
+			    return false;
+		    }
 		    if (IsAnyOf(monster.mode, MonsterMode::FadeIn, MonsterMode::FadeOut, MonsterMode::Charge)) {
 			    return false;
 		    }

@@ -51,7 +51,8 @@ add_trim_target(hellfire_trim_assets
 
 set(middleearth_mod
   manifest.ini
-  lua/mods/middleearth/init.lua)
+  lua/mods/middleearth/init.lua
+  txtdata/monsters/monstdat.tsv)
 
 copy_files(
   FILES ${middleearth_mod}

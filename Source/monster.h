@@ -53,6 +53,8 @@ enum monster_flag : uint16_t {
 	MFLAG_NO_ENEMY        = 1 << 10,
 	MFLAG_BERSERK         = 1 << 11,
 	MFLAG_NOLIFESTEAL     = 1 << 12,
+	/** Melee hits heal the monster by the damage dealt (opt-in from monster data). */
+	MFLAG_LIFESTEAL       = 1 << 13,
 	// clang-format on
 };
 
