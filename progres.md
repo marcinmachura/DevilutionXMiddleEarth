@@ -71,59 +71,68 @@ are listed at the end. Numbers identify checklist items in this version.
 59. [ ] **Verification and release:** Update installation, supported modes, compatibility, credits, asset prerequisites, save policy, and release notes. **After:** #40, #54, #56, #57, #58.
 60. [ ] **Verification and release:** Reconcile the ledger, test results, and remaining differences before release. **After:** #3, #50, #51, #52, #53, #56, #57, #58, #59.
 
-## Completed under earlier assumptions; subject to audit #3
+## Lost work (2026-11-26) — must be redone
 
-61. [x] **Items and combat:** Audit the gold-stack override and restore current-engine limits.
-62. [x] **Content and assets:** Compare class attributes and life/mana progression; use current-engine class calculations.
+The port worktree `devilutionx-middleearth-port`, its build directory, and the
+Copilot session snapshots no longer exist, and that work was never committed.
+Everything below was completed once but **its files are gone**; the items are
+kept as a record of what was learned and must be redone on branch
+`middleearth` in this repository. Re-check an item (and move it up) only
+after it is redone and committed.
+
+## Previously completed, files lost; subject to audit #3
+
+61. [ ] (lost) **Items and combat:** Audit the gold-stack override and restore current-engine limits.
+62. [ ] (lost) **Content and assets:** Compare class attributes and life/mana progression; use current-engine class calculations.
 63. [x] **Baseline and inventory:** Record the target, fork, and common-ancestor revisions.
-64. [x] **Baseline and inventory:** Create the isolated `migration/middleearth` worktree and build directory.
+64. [ ] (lost) **Baseline and inventory:** Create the isolated `migration/middleearth` worktree and build directory.
 65. [x] **Baseline and inventory:** Choose the existing mod system, Linux priority, and a new save namespace without automatic import.
-66. [x] **Baseline and inventory:** Classify local source/build outputs and record the tracked-fork input assumption and unresolved archive provenance.
+66. [ ] (lost) **Baseline and inventory:** Classify local source/build outputs and record the tracked-fork input assumption and unresolved archive provenance.
 67. [x] **Baseline and inventory:** Identify the upstream squash, merge-resolution history, and known reverted or superseded changes.
-68. [x] **Baseline and inventory:** Build and run the pinned fork as a reference (headless main-menu startup; gameplay comparison remains open).
-69. [x] **Baseline and inventory:** Build and run a clean current-engine baseline and record toolchain, options, and failures (headless main-menu smoke and focused tests).
-70. [x] **Content and assets:** Stage and verify starting and maximum attributes for the three Diablo classes.
-71. [x] **Content and assets:** Test initial class life/mana and one level of progression in the staged class data.
-72. [x] **Content and assets:** Translate and compare Huge Spider and base Skeleton King as isolated monster fixtures.
-73. [x] **Content and assets:** Translate and compare the unique Skeleton King as an isolated fixture.
-74. [x] **Content and assets:** Stage translated tables containing all 138 fork base monsters and 97 fork-order unique monsters; parse both in focused tests.
-75. [x] **Content and assets:** Independently compare all 138 staged base-monster records with the fork and current engine slots using a reproducible verifier.
-76. [x] **Content and assets:** Stage and test a 100-row unique table with modern special slots and all 97 fork rows in their mapped order.
-77. [x] **Content and assets:** Independently compare all 97 unique-monster fields and three reserved slots with the pinned fork and engine.
-78. [x] **Content and assets:** Extract and check all 156 legacy base-item records in their original order as a reference table.
-79. [x] **Content and assets:** Translate 156 base-item records to a reproducible fork-order candidate; independently compare converted fields and test two items.
-80. [x] **Content and assets:** Stage all 156 base items in modern Diablo serialization slots and test every ID round trip.
-81. [x] **Content and assets:** Add and test optional per-item Diablo availability overrides, preserving vanilla, Hellfire, and spawn behavior.
-82. [x] **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
-83. [x] **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
-84. [x] **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
-85. [x] **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
-86. [x] **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
-87. [x] **Content and assets:** Compare the historical asset ZIP with the 51 tracked resources byte-for-byte.
-88. [x] **Content and assets:** Load the five staged Huge Spider and five Biclops CL2 animations and check frames in the MPQ-enabled build.
-89. [x] **Content and assets:** Reconcile the replacement item cursor widths and load all 267 frames in the MPQ-enabled build.
-90. [x] **Content and assets:** Stage and test the 256-entry cursor-to-drop-animation mapping as an optional override; verify the 35 referenced CEL resources exist.
-91. [x] **Content and assets:** Compare the 35 fork drop-animation frame counts; retain and test the current engine's working pedestal animation.
-92. [x] **Content and assets:** Stage and test the fork's three differing item sound paths; check their WAV headers in the supplied archive.
-93. [x] **Content and assets:** Validate WAV headers and nonempty sample metadata for 31 staged audio files.
-94. [x] **Monsters and progression:** Add and audit configurable monster melee life steal using current Skeleton King calculations; test vanilla compatibility.
-95. [x] **Monsters and progression:** Add and test explicit data-driven Stone Curse immunity and fallback targeting.
-96. [x] **Monsters and progression:** Remove fork-specific AI-based Stone Curse exclusions while retaining explicit immunity data.
-97. [x] **Monsters and progression:** Add and test opt-in difficulty-specific unique-monster levels, preserving vanilla calculations.
-98. [x] **Monsters and progression:** Remove the fork-specific health-scaling override and use current-engine calculations for staged monster HP.
-99. [x] **Items and combat:** Remove fork-specific weighted unique-monster drops and book rules; retain the weights in reference data.
-100. [x] **Items and combat:** Add and test the infravision item power and equipment activation.
-101. [x] **Items and combat:** Stage an opt-in Diablo stack limit and test inventory splitting, validation, and packed-item round trips; retain vanilla and Hellfire defaults. (Subsequently removed after audit #61.)
-102. [x] **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
-103. [x] **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.
-104. [x] **Spells, world, and presentation:** Audit Escape resource consumption and restore current-engine casting rules; test successful and blocked teleports.
-105. [x] **Spells, world, and presentation:** Retain Thunder spellbook presentation and restore current-engine resource consumption; test mana, scrolls, and staff charges.
-106. [x] **Verification and release:** Configure an isolated network-enabled `BUILD_TESTING=ON` build.
-107. [x] **Verification and release:** Run focused monster, missile, and player regression tests for the changes so far.
+68. [ ] (lost) **Baseline and inventory:** Build and run the pinned fork as a reference (headless main-menu startup; gameplay comparison remains open).
+69. [ ] (lost) **Baseline and inventory:** Build and run a clean current-engine baseline and record toolchain, options, and failures (headless main-menu smoke and focused tests).
+70. [ ] (lost) **Content and assets:** Stage and verify starting and maximum attributes for the three Diablo classes.
+71. [ ] (lost) **Content and assets:** Test initial class life/mana and one level of progression in the staged class data.
+72. [ ] (lost) **Content and assets:** Translate and compare Huge Spider and base Skeleton King as isolated monster fixtures.
+73. [ ] (lost) **Content and assets:** Translate and compare the unique Skeleton King as an isolated fixture.
+74. [ ] (lost) **Content and assets:** Stage translated tables containing all 138 fork base monsters and 97 fork-order unique monsters; parse both in focused tests.
+75. [ ] (lost) **Content and assets:** Independently compare all 138 staged base-monster records with the fork and current engine slots using a reproducible verifier.
+76. [ ] (lost) **Content and assets:** Stage and test a 100-row unique table with modern special slots and all 97 fork rows in their mapped order.
+77. [ ] (lost) **Content and assets:** Independently compare all 97 unique-monster fields and three reserved slots with the pinned fork and engine.
+78. [ ] (lost) **Content and assets:** Extract and check all 156 legacy base-item records in their original order as a reference table.
+79. [ ] (lost) **Content and assets:** Translate 156 base-item records to a reproducible fork-order candidate; independently compare converted fields and test two items.
+80. [ ] (lost) **Content and assets:** Stage all 156 base items in modern Diablo serialization slots and test every ID round trip.
+81. [ ] (lost) **Content and assets:** Add and test optional per-item Diablo availability overrides, preserving vanilla, Hellfire, and spawn behavior.
+82. [ ] (lost) **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
+83. [ ] (lost) **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
+84. [ ] (lost) **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
+85. [ ] (lost) **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
+86. [ ] (lost) **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
+87. [ ] (lost) **Content and assets:** Compare the historical asset ZIP with the 51 tracked resources byte-for-byte.
+88. [ ] (lost) **Content and assets:** Load the five staged Huge Spider and five Biclops CL2 animations and check frames in the MPQ-enabled build.
+89. [ ] (lost) **Content and assets:** Reconcile the replacement item cursor widths and load all 267 frames in the MPQ-enabled build.
+90. [ ] (lost) **Content and assets:** Stage and test the 256-entry cursor-to-drop-animation mapping as an optional override; verify the 35 referenced CEL resources exist.
+91. [ ] (lost) **Content and assets:** Compare the 35 fork drop-animation frame counts; retain and test the current engine's working pedestal animation.
+92. [ ] (lost) **Content and assets:** Stage and test the fork's three differing item sound paths; check their WAV headers in the supplied archive.
+93. [ ] (lost) **Content and assets:** Validate WAV headers and nonempty sample metadata for 31 staged audio files.
+94. [ ] (lost) **Monsters and progression:** Add and audit configurable monster melee life steal using current Skeleton King calculations; test vanilla compatibility.
+95. [ ] (lost) **Monsters and progression:** Add and test explicit data-driven Stone Curse immunity and fallback targeting.
+96. [ ] (lost) **Monsters and progression:** Remove fork-specific AI-based Stone Curse exclusions while retaining explicit immunity data.
+97. [ ] (lost) **Monsters and progression:** Add and test opt-in difficulty-specific unique-monster levels, preserving vanilla calculations.
+98. [ ] (lost) **Monsters and progression:** Remove the fork-specific health-scaling override and use current-engine calculations for staged monster HP.
+99. [ ] (lost) **Items and combat:** Remove fork-specific weighted unique-monster drops and book rules; retain the weights in reference data.
+100. [ ] (lost) **Items and combat:** Add and test the infravision item power and equipment activation.
+101. [ ] (lost) **Items and combat:** Stage an opt-in Diablo stack limit and test inventory splitting, validation, and packed-item round trips; retain vanilla and Hellfire defaults. (Subsequently removed after audit #61.)
+102. [ ] (lost) **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
+103. [ ] (lost) **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.
+104. [ ] (lost) **Spells, world, and presentation:** Audit Escape resource consumption and restore current-engine casting rules; test successful and blocked teleports.
+105. [ ] (lost) **Spells, world, and presentation:** Retain Thunder spellbook presentation and restore current-engine resource consumption; test mana, scrolls, and staff charges.
+106. [ ] (lost) **Verification and release:** Configure an isolated network-enabled `BUILD_TESTING=ON` build.
+107. [ ] (lost) **Verification and release:** Run focused monster, missile, and player regression tests for the changes so far.
 108. [x] **Content and assets:** Compare all 50 character experience thresholds with the fork; retain the identical current-engine data.
-109. [x] **Content and assets:** Stage 13 changed fork speeches and 22 voice/effect mappings; check referenced WAV metadata, representative entries, and vanilla restoration.
-110. [x] **Content and assets:** Stage nine object graphic substitutions and urn labels; check table and urn CEL loading, frame headers, and vanilla restoration.
-111. [x] **Content and assets:** Stage and test the three relocated town NPC positions, preserving vanilla data when disabled.
-112. [x] **Content and assets:** Stage four Tristram portal positions and test current town-registry loading, invalid input, and vanilla restoration.
-113. [x] **Multiplayer and saves:** Stage a required distinct save extension; test conflicting mod rejection, loose and packed manifest loading, hero reads/deletion, and hero and stash write/reload with current-engine data.
+109. [ ] (lost) **Content and assets:** Stage 13 changed fork speeches and 22 voice/effect mappings; check referenced WAV metadata, representative entries, and vanilla restoration.
+110. [ ] (lost) **Content and assets:** Stage nine object graphic substitutions and urn labels; check table and urn CEL loading, frame headers, and vanilla restoration.
+111. [ ] (lost) **Content and assets:** Stage and test the three relocated town NPC positions, preserving vanilla data when disabled.
+112. [ ] (lost) **Content and assets:** Stage four Tristram portal positions and test current town-registry loading, invalid input, and vanilla restoration.
+113. [ ] (lost) **Multiplayer and saves:** Stage a required distinct save extension; test conflicting mod rejection, loose and packed manifest loading, hero reads/deletion, and hero and stash write/reload with current-engine data.
 114. [x] **Content and assets:** Compare all 24 fork quest records with the current quest table; no data override is needed.

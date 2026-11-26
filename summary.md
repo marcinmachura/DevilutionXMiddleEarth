@@ -1,6 +1,14 @@
 # Middle-earth migration handoff
 
-Status as of 2026-11-25: **the mod is not playable or ready to activate**.
+Status as of 2026-11-26: **the port worktree was lost.** The directories
+`devilutionx-middleearth-port` and `devilutionx-middleearth-build` and the
+Copilot session snapshots referenced below no longer exist, and the work in them
+was never committed. Work now continues on branch `middleearth` in
+`/home/mmachura/src/devilutionx`, with an out-of-tree build in
+`/home/mmachura/src/build-middleearth`. Commit after every checklist item.
+Sections below describe the lost state and are kept for its findings.
+
+Previous status (2026-11-25): **the mod is not playable or ready to activate**.
 This handoff records where the work is and how to resume it. See
 [migration.md](migration.md) for the plan and detailed ledger, and
 [progres.md](progres.md) for the dependency-ordered checklist. Keep the
