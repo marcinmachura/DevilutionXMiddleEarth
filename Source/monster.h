@@ -57,6 +57,8 @@ enum monster_flag : uint16_t {
 	MFLAG_NOLIFESTEAL     = 1 << 12,
 	/** Melee hits heal the monster by the damage dealt (opt-in from monster data). */
 	MFLAG_LIFESTEAL       = 1 << 13,
+	/** Killing this Diablo-type boss only plays its death sound: no level clear, camera pan or ending. */
+	MFLAG_NO_GAME_END     = 1 << 14,
 	// clang-format on
 };
 

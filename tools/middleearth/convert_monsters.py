@@ -97,6 +97,9 @@ def convert(raw_path, reference_path, out_path):
         assets = gfx.lower()
         sound = strip_path(snd, '%c%i.wav')
         flag_names = bits(flags, FLAGS, 'flag', idx)
+        if ids[idx] == 'MT_DIABLO':
+            # The fork's final boss (Morgoth) does not end the game: DiabloDeath only plays a sound.
+            flag_names = ','.join(filter(None, [flag_names, 'NO_GAME_END']))
         if ids[idx] == 'MT_SKING' and 'LIFESTEAL' not in flag_names:
             # The fork replaced Skeleton King's hardcoded multiplayer life steal with the flag.
             flag_names = ','.join(filter(None, [flag_names, 'NOLIFESTEAL']))

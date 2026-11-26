@@ -93,6 +93,13 @@ TEST_F(MiddleEarthTest, LoadsAllBaseMonsterSlots)
 		EXPECT_EQ(rate, 1);
 }
 
+TEST_F(MiddleEarthTest, MorgothDoesNotEndTheGame)
+{
+	const MonsterData &morgoth = MonstersData[MT_DIABLO];
+	EXPECT_EQ(morgoth.name, "Morgoth Bauglir");
+	EXPECT_NE(morgoth.abilityFlags & MFLAG_NO_GAME_END, 0);
+}
+
 TEST_F(MiddleEarthTest, SkeletonKingDoesNotDrainLife)
 {
 	const MonsterData &king = MonstersData[MT_SKING];
@@ -456,6 +463,7 @@ TEST(MiddleEarthInactive, VanillaMonsterDataIsUnchanged)
 	for (const MonsterData &monster : MonstersData) {
 		EXPECT_EQ(monster.abilityFlags & MFLAG_LIFESTEAL, 0) << monster.name;
 		EXPECT_EQ(monster.resistance & IMMUNE_STONECURSE, 0) << monster.name;
+		EXPECT_EQ(monster.abilityFlags & MFLAG_NO_GAME_END, 0) << monster.name;
 	}
 	EXPECT_TRUE(GetActiveModSaveExtension().empty());
 }

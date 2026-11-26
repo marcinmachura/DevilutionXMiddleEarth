@@ -875,6 +875,8 @@ void StartEating(Monster &monster)
 void DiabloDeath(Monster &diablo, bool sendmsg)
 {
 	PlaySFX(SfxID::DiabloDeath);
+	if ((diablo.flags & MFLAG_NO_GAME_END) != 0)
+		return; // the game continues; the boss dies like any other monster
 	auto &quest = Quests[Q_DIABLO];
 	quest._qactive = QUEST_DONE;
 	if (sendmsg)
@@ -1507,7 +1509,7 @@ void ShrinkLeaderPacksize(const Monster &monster)
 void MonsterDeath(Monster &monster)
 {
 	monster.var1++;
-	if (monster.type().type == MT_DIABLO) {
+	if (monster.type().type == MT_DIABLO && (monster.flags & MFLAG_NO_GAME_END) == 0) {
 		if (monster.position.tile.x < ViewPosition.x) {
 			ViewPosition.x--;
 		} else if (monster.position.tile.x > ViewPosition.x) {
