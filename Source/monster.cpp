@@ -1414,6 +1414,12 @@ bool MonsterFadeout(Monster &monster)
  */
 void MonsterHeal(Monster &monster)
 {
+	if ((monster.flags & MFLAG_NOHEAL) != 0) {
+		monster.flags &= ~MFLAG_ALLOW_SPECIAL;
+		monster.mode = MonsterMode::SpecialMeleeAttack;
+		return;
+	}
+
 	if (monster.animInfo.currentFrame == 0) {
 		monster.flags &= ~MFLAG_LOCK_ANIMATION;
 		monster.flags |= MFLAG_ALLOW_SPECIAL;
@@ -2220,7 +2226,9 @@ void ScavengerAi(Monster &monster)
 		monster.goalVar3--;
 		if (dCorpse[monster.position.tile.x][monster.position.tile.y] != 0) {
 			StartEating(monster);
-			if (gbIsHellfire) {
+			if ((monster.flags & MFLAG_NOHEAL) != 0) {
+				// Eating no longer heals a monster hit by a no-heal weapon.
+			} else if (gbIsHellfire) {
 				const Fixed26_6 mMaxHP = monster.maxHitPoints;
 				monster.hitPoints += mMaxHP / 8;
 				monster.hitPoints = std::min(monster.hitPoints, monster.maxHitPoints);
@@ -2340,7 +2348,9 @@ void FallenAi(Monster &monster)
 			return;
 		}
 		StartSpecialStand(monster, monster.direction);
-		if (monster.maxHitPoints - Fixed26_6::fromRaw(2 * monster.intelligence + 2) >= monster.hitPoints)
+		if ((monster.flags & MFLAG_NOHEAL) != 0) {
+			// No healing after a hit from a no-heal weapon.
+		} else if (monster.maxHitPoints - Fixed26_6::fromRaw(2 * monster.intelligence + 2) >= monster.hitPoints)
 			monster.hitPoints += Fixed26_6::fromRaw(2 * monster.intelligence + 2);
 		else
 			monster.hitPoints = monster.maxHitPoints;
@@ -2498,7 +2508,7 @@ void GargoyleAi(Monster &monster)
 		return;
 	}
 
-	if (monster.hitPoints < (monster.maxHitPoints / 2))
+	if (monster.hitPoints < (monster.maxHitPoints / 2) && (monster.flags & MFLAG_NOHEAL) == 0)
 		monster.goal = MonsterGoal::Retreat;
 	if (monster.goal == MonsterGoal::Retreat) {
 		if (distanceToEnemy >= monster.intelligence + 2U) {
@@ -4276,7 +4286,7 @@ void ProcessMonsters()
 			SetRndSeed(monster.aiSeed);
 			monster.aiSeed = AdvanceRndSeed();
 		}
-		if (monster.hitPoints < monster.maxHitPoints && !monster.hasNoLife()) {
+		if (monster.hitPoints < monster.maxHitPoints && !monster.hasNoLife() && (monster.flags & MFLAG_NOHEAL) == 0) {
 			if (monster.level(sgGameInitInfo.nDifficulty) > 1) {
 				monster.hitPoints += Fixed26_6::fromRaw(monster.level(sgGameInitInfo.nDifficulty) / 2);
 			} else {

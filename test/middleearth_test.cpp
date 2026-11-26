@@ -9,9 +9,14 @@
 #include <string>
 #include <string_view>
 
+#include "cursor.h"
 #include "engine/assets.hpp"
+#include "cursor_defs.hpp"
+#include "game_mode.hpp"
+#include "items.h"
 #include "mods/mod_identity.h"
 #include "monster.h"
+#include "tables/itemdat.h"
 #include "tables/monstdat.h"
 #include "utils/str_cat.hpp"
 
@@ -26,6 +31,8 @@ protected:
 		const std::string_view mods[] = { "middleearth" };
 		LoadModArchives(mods);
 		LoadMonsterData();
+		LoadItemData();
+		LoadItemDropAnimations();
 	}
 
 	void TearDown() override
@@ -33,6 +40,8 @@ protected:
 		UnloadModArchives();
 		ClearModIdentifiers();
 		LoadMonsterData();
+		LoadItemData();
+		LoadItemDropAnimations();
 	}
 };
 
@@ -145,6 +154,99 @@ TEST_F(MiddleEarthTest, SpawnableMonstersHaveAllAssets)
 		const std::string path = StrCat("monsters\\monsters\\", unique.mTrnName, ".trn");
 		EXPECT_TRUE(FindAsset(path).ok()) << unique.mName << ": " << path;
 	}
+}
+
+TEST_F(MiddleEarthTest, LoadsBaseItemsIntoEngineSlots)
+{
+	ASSERT_EQ(AllItemsList.size(), 168u);
+	EXPECT_EQ(AllItemsList[IDI_WARRIOR].iName, "Long Knife");
+	EXPECT_EQ(AllItemsList[IDI_SORCERER_DIABLO].iName, "Short Staff of Charged Bolt"); // Diablo index 5
+	EXPECT_EQ(AllItemsList[IDI_LAZSTAFF].iName, "+Moria Plate+");                    // Lazarus quest item slot
+	EXPECT_EQ(AllItemsList[IDI_BOOK1].iMiscId, IMISC_BOOK);                            // Diablo index 109
+	// Slots the fork does not use keep their vanilla rows.
+	EXPECT_EQ(AllItemsList[IDI_SORCERER].iName, "Short Staff of Mana");
+}
+
+TEST_F(MiddleEarthTest, ReusedHellfireSlotsAreAvailableInDiablo)
+{
+	const bool wasHellfire = gbIsHellfire;
+	const bool wasSpawn = gbIsSpawn;
+	gbIsHellfire = false;
+	gbIsSpawn = false;
+	EXPECT_TRUE(IsItemAvailable(IDI_LGTFORGE)); // War Helm
+	EXPECT_TRUE(IsItemAvailable(IDI_OIL));      // Dwarven Shield
+	EXPECT_TRUE(IsItemAvailable(IDI_AURIC));    // Elven Bow
+	EXPECT_FALSE(IsItemAvailable(83));          // Blacksmith Oil is still Hellfire-only
+	EXPECT_FALSE(IsItemAvailable(IDI_SORCERER));
+	gbIsHellfire = wasHellfire;
+	gbIsSpawn = wasSpawn;
+}
+
+TEST_F(MiddleEarthTest, SpecialItemsDropOnlyFromUniqueMonsters)
+{
+	const ItemData &moriaPlate = AllItemsList[IDI_LAZSTAFF];
+	EXPECT_EQ(moriaPlate.dropRate, 0);
+	EXPECT_EQ(moriaPlate.uniqueDropRate, 1);
+	// Every Middle-earth row sets the unique rate explicitly; no row inherits the vanilla rule.
+	EXPECT_EQ(AllItemsList[IDI_GOLD].uniqueDropRate, 1);
+	EXPECT_EQ(AllItemsList[IDI_SORCERER].uniqueDropRate, -1); // unused vanilla slot
+}
+
+TEST_F(MiddleEarthTest, NoHealWeaponsCarryTheirPower)
+{
+	int noHeal = 0;
+	for (const ItemData &item : AllItemsList) {
+		if (HasAnyOf(item.iFlags, ItemSpecialEffect::NoHealOnMonsters))
+			++noHeal;
+	}
+	EXPECT_EQ(noHeal, 2); // +Morgul Knife+ and Elven Blade
+}
+
+TEST_F(MiddleEarthTest, DropAnimationsAreOverridden)
+{
+	EXPECT_EQ(ItemCAnimTbl[22], 0); // armor2 in the fork, a potion animation in vanilla
+	EXPECT_EQ(ItemCAnimTbl[254], 14); // larmor; the vanilla table ends at 228
+}
+
+TEST_F(MiddleEarthTest, ItemCursorsExistInTheModCursorSheet)
+{
+	LoadCoreArchives();
+	LoadGameArchives();
+	if (!HaveMainData())
+		GTEST_SKIP() << "MPQ assets (spawn.mpq or DIABDAT.MPQ) not found";
+	const std::string_view mods[] = { "middleearth" };
+	LoadModArchives(mods);
+
+	InitCursor();
+	for (const ItemData &item : AllItemsList) {
+		if (item.iCurs == ICURS_DEFAULT)
+			continue;
+		const ClxSprite sprite = GetInvItemSprite(item.iCurs + CURSOR_FIRSTITEM);
+		EXPECT_GT(sprite.width(), 0) << item.iName;
+		EXPECT_GT(sprite.height(), 0) << item.iName;
+	}
+	EXPECT_EQ(GetInvItemSprite(238 + 1).width(), 56); // frames the fork listed with width 0
+	FreeCursor();
+}
+
+TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)
+{
+	UnloadModArchives();
+	ClearModIdentifiers();
+	LoadItemData();
+	LoadItemDropAnimations();
+
+	EXPECT_EQ(AllItemsList[IDI_WARRIOR].iName, "Short Sword");
+	for (const ItemData &item : AllItemsList) {
+		EXPECT_EQ(item.uniqueDropRate, -1) << item.iName;
+		EXPECT_FALSE(item.diabloAvailable.has_value()) << item.iName;
+		EXPECT_FALSE(HasAnyOf(item.iFlags, ItemSpecialEffect::NoHealOnMonsters)) << item.iName;
+	}
+	const bool wasHellfire = gbIsHellfire;
+	gbIsHellfire = false;
+	EXPECT_FALSE(IsItemAvailable(IDI_LGTFORGE));
+	gbIsHellfire = wasHellfire;
+	EXPECT_EQ(ItemCAnimTbl[22], 38);
 }
 
 TEST(MiddleEarthInactive, VanillaUniqueLevelsAreDerived)

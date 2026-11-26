@@ -324,6 +324,11 @@ bool MonsterMHit(const Player &player, Monster &monster, int mindam, int maxdam,
 	if (&player == MyPlayer)
 		ApplyMonsterDamage(damageType, monster, Fixed26_6::fromRaw(dam));
 
+	// Only actual arrows carry the bow's no-heal power.
+	if (HasAnyOf(player._pIFlags, ItemSpecialEffect::NoHealOnMonsters)
+	    && IsAnyOf(t, MissileID::Arrow, MissileID::FireArrow, MissileID::LightningArrow))
+		monster.flags |= MFLAG_NOHEAL;
+
 	if (monster.hasNoLife()) {
 		M_StartKill(monster, player);
 	} else if (resist) {

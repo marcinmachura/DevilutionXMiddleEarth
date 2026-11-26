@@ -387,6 +387,7 @@ std::expected<ItemSpecialEffect, std::string> ParseItemSpecialEffect(std::string
 	if (value == "DrainLife") return ItemSpecialEffect::DrainLife;
 	if (value == "MultipleArrows") return ItemSpecialEffect::MultipleArrows;
 	if (value == "Knockback") return ItemSpecialEffect::Knockback;
+	if (value == "NoHealOnMonsters") return ItemSpecialEffect::NoHealOnMonsters;
 	if (value == "StealMana3") return ItemSpecialEffect::StealMana3;
 	if (value == "StealMana5") return ItemSpecialEffect::StealMana5;
 	if (value == "StealLife3") return ItemSpecialEffect::StealLife3;
@@ -506,6 +507,7 @@ std::expected<item_effect_type, std::string> ParseItemEffectType(std::string_vie
 	if (value == "FIREBALL") return IPL_FIREBALL;
 	if (value == "ABSHALFTRAP") return IPL_ABSHALFTRAP;
 	if (value == "KNOCKBACK") return IPL_KNOCKBACK;
+	if (value == "NOHEALMON") return IPL_NOHEALMON;
 	if (value == "STEALMANA") return IPL_STEALMANA;
 	if (value == "STEALLIFE") return IPL_STEALLIFE;
 	if (value == "TARGAC") return IPL_TARGAC;
@@ -597,6 +599,8 @@ void LoadItemDatFromFile(DataFile &dataFile, std::string_view filename, int32_t 
 		reader.read("spell", item.iSpell, ParseSpellId);
 		reader.readBool("usable", item.iUsable);
 		reader.readInt("value", item.iValue);
+		reader.readOptionalInt("uniqueDropRate", item.uniqueDropRate);
+		reader.readOptionalBool("diabloAvailable", item.diabloAvailable);
 
 		item.iMappingId = currentMappingId;
 		const auto [it, inserted] = ItemMappingIdsToIndices.emplace(item.iMappingId, static_cast<int16_t>(AllItemsList.size()) - 1);

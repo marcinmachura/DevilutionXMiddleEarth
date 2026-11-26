@@ -26,15 +26,19 @@
 #endif
 
 #include "DiabloUI/ui_flags.hpp"
+#include "appfat.h"
 #include "control/control.hpp"
 #include "controls/control_mode.hpp"
 #include "controls/controller_buttons.h"
 #include "cursor.h"
 #include "cursor_defs.hpp"
+#include "data/file.hpp"
+#include "data/record_reader.hpp"
 #include "diablo.h"
 #include "doom.h"
 #include "effects.h"
 #include "engine/animationinfo.h"
+#include "engine/assets.hpp"
 #include "engine/backbuffer_state.hpp"
 #include "engine/clx_sprite.hpp"
 #include "engine/load_cel.hpp"
@@ -84,6 +88,8 @@
 #include "utils/is_of.hpp"
 #include "utils/language.h"
 #include "utils/log.hpp"
+#include "utils/str_case.hpp"
+#include "utils/str_cat.hpp"
 #include "utils/math.h"
 #include "utils/sdl_geometry.h"
 #include "utils/static_vector.hpp"
@@ -103,8 +109,8 @@ CornerStoneStruct CornerStone;
 bool UniqueItemFlags[128];
 int MaxGold = GOLD_MAX_LIMIT;
 
-/** Maps from item_cursor_graphic to in-memory item type. */
-int8_t ItemCAnimTbl[] = {
+/** Built-in mapping from item_cursor_graphic to in-memory item type. */
+constexpr int8_t DefaultItemCAnimTbl[] = {
 	20, 16, 16, 16, 4, 4, 4, 12, 12, 12,
 	12, 12, 12, 12, 12, 21, 21, 25, 12, 28,
 	28, 28, 38, 38, 38, 32, 38, 38, 38, 24,
@@ -899,6 +905,9 @@ int SaveItemPower(const Player &player, Item &item, ItemPower &power)
 	case IPL_KNOCKBACK:
 		item._iFlags |= ItemSpecialEffect::Knockback;
 		break;
+	case IPL_NOHEALMON:
+		item._iFlags |= ItemSpecialEffect::NoHealOnMonsters;
+		break;
 	case IPL_3XDAMVDEM:
 		item._iFlags |= ItemSpecialEffect::TripleDemonDamage;
 		break;
@@ -1350,7 +1359,7 @@ struct WeightedItemIndex {
 	unsigned cumulativeWeight;
 };
 
-_item_indexes GetItemIndexForDroppableItem(bool considerDropRate, tl::function_ref<bool(const ItemData &item)> isItemOkay)
+_item_indexes GetItemIndexForDroppableItem(bool considerDropRate, tl::function_ref<bool(const ItemData &item)> isItemOkay, bool useUniqueDropRate = false)
 {
 	static std::vector<WeightedItemIndex> ril;
 	ril.clear();
@@ -1360,13 +1369,18 @@ _item_indexes GetItemIndexForDroppableItem(bool considerDropRate, tl::function_r
 		if (!IsItemAvailable(static_cast<int>(i)))
 			continue;
 		const ItemData &item = AllItemsList[i];
-		if (item.dropRate == 0)
+		// Item data may give drops from unique monsters their own eligibility and weight.
+		const bool uniqueRate = useUniqueDropRate && item.uniqueDropRate >= 0;
+		if (uniqueRate ? item.uniqueDropRate == 0 : item.dropRate == 0)
 			continue;
 		if (IsAnyOf(item.iSpell, SpellID::Resurrect, SpellID::HealOther) && !gbIsMultiplayer)
 			continue;
 		if (!isItemOkay(item))
 			continue;
-		cumulativeWeight += considerDropRate ? item.dropRate : 1;
+		if (uniqueRate)
+			cumulativeWeight += static_cast<unsigned>(item.uniqueDropRate);
+		else
+			cumulativeWeight += considerDropRate ? item.dropRate : 1;
 		ril.push_back({ static_cast<_item_indexes>(i), cumulativeWeight });
 	}
 	const auto targetWeight = static_cast<unsigned>(RandomIntLessThan(static_cast<int>(cumulativeWeight)));
@@ -1386,7 +1400,8 @@ _item_indexes RndUItem(Monster *monster)
 		if (IsAnyOf(item.itype, ItemType::Gold, ItemType::Misc))
 			return false;
 		return true;
-	});
+	},
+	    /*useUniqueDropRate=*/true);
 }
 
 _item_indexes RndAllItems()
@@ -2385,6 +2400,10 @@ bool IsItemAvailable(int i)
 	if (gbIsHellfire)
 		return true;
 
+	// Item data may reuse a Hellfire-only slot (or retire a Diablo one) explicitly.
+	if (AllItemsList[i].diabloAvailable.has_value())
+		return *AllItemsList[i].diabloAvailable;
+
 	return (
 	           i != IDI_MAPOFDOOM                   // Cathedral Map
 	           && i != IDI_LGTFORGE                 // Bovine Plate
@@ -2419,9 +2438,41 @@ void ClearUniqueItemFlags()
 	memset(UniqueItemFlags, 0, sizeof(UniqueItemFlags));
 }
 
+std::array<int8_t, 256> ItemCAnimTbl = [] {
+	std::array<int8_t, 256> table {};
+	std::copy(std::begin(DefaultItemCAnimTbl), std::end(DefaultItemCAnimTbl), table.begin());
+	return table;
+}();
+
+void LoadItemDropAnimations()
+{
+	ItemCAnimTbl.fill(0);
+	std::copy(std::begin(DefaultItemCAnimTbl), std::end(DefaultItemCAnimTbl), ItemCAnimTbl.begin());
+
+	constexpr std::string_view Filename = "txtdata\\items\\cursor_drop_animations.tsv";
+	if (!FindAsset(Filename).ok())
+		return;
+	DataFile dataFile = DataFile::loadOrDie(Filename);
+	dataFile.skipHeaderOrDie(Filename);
+	for (DataFileRecord record : dataFile) {
+		RecordReader reader { record, Filename };
+		uint8_t cursor;
+		std::string animation;
+		reader.readInt("cursor", cursor);
+		reader.readString("animation", animation);
+		const auto *found = std::find_if(std::begin(ItemDropNames), std::end(ItemDropNames),
+		    [&animation](const char *name) { return AsciiStrToLower(std::string_view(name)) == AsciiStrToLower(std::string_view(animation)); });
+		if (found == std::end(ItemDropNames))
+			DisplayFatalErrorAndExit("Loading Item Data Failed", StrCat(Filename, ": unknown animation \"", animation, "\""));
+		ItemCAnimTbl[cursor] = static_cast<int8_t>(found - std::begin(ItemDropNames));
+	}
+}
+
 void InitItemGFX()
 {
 	char arglist[64];
+
+	LoadItemDropAnimations();
 
 	const int itemTypes = gbIsHellfire ? ITEMTYPES : 35;
 	for (int i = 0; i < itemTypes; i++) {
@@ -4008,6 +4059,8 @@ bool DoOil(Player &player, int cii)
 		return _("absorbs half of trap damage");
 	case IPL_KNOCKBACK:
 		return _("knocks target back");
+	case IPL_NOHEALMON:
+		return _("hit monster doesn't heal");
 	case IPL_3XDAMVDEM:
 		return _(/*xgettext:no-c-format*/ "+200% damage vs. demons");
 	case IPL_ALLRESZERO:

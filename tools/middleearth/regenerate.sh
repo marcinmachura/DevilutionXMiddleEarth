@@ -40,4 +40,11 @@ mkdir -p "$OUT"
 python3 "$HERE/convert_monsters.py" "$WORK/monsters.tsv" "$ROOT/mods/hf/txtdata/monsters/monstdat.tsv" "$OUT/monstdat.tsv"
 python3 "$HERE/convert_uniques.py" "$WORK/uniques.tsv" "$ROOT/mods/hf/txtdata/monsters/monstdat.tsv" \
   "$ROOT/assets/txtdata/monsters/unique_monstdat.tsv" "$ROOT/Source/tables/textdat.h" "$OUT/unique_monstdat.tsv"
-echo "Regenerated tables in $OUT"
+ITEM_FLAGS=$(echo "$FLAGS")  # same include paths and defines as monstdat.cpp
+eval "g++ $ITEM_FLAGS -w \"$HERE/dump_items.cpp\" \"$FORK/Source/itemdat.cpp\" -o \"$WORK/dump_items\""
+"$WORK/dump_items" > "$WORK/items.tsv"
+ITEMS="$ROOT/mods/middleearth/txtdata/items"
+mkdir -p "$ITEMS"
+python3 "$HERE/convert_items.py" "$WORK/items.tsv" "$FORK/Source" "$ROOT" "$ITEMS/itemdat.tsv"
+python3 "$HERE/convert_drop_animations.py" "$FORK/Source" "$ROOT" "$ITEMS/cursor_drop_animations.tsv"
+echo "Regenerated tables in $OUT and $ITEMS"

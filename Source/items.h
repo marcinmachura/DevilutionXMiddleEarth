@@ -5,6 +5,7 @@
  */
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <optional>
 
@@ -591,7 +592,16 @@ void UpdateHellfireFlag(Item &item, const char *identifiedItemName);
 
 extern int MaxGold;
 
-extern int8_t ItemCAnimTbl[];
+/**
+ * @brief Maps from item_cursor_graphic to in-memory item (drop animation) type.
+ *
+ * Built-in values, optionally overridden by txtdata\items\cursor_drop_animations.tsv; see
+ * LoadItemDropAnimations().
+ */
+extern std::array<int8_t, 256> ItemCAnimTbl;
+
+/** @brief Resets ItemCAnimTbl to the built-in values and applies any data override. */
+void LoadItemDropAnimations();
 extern SfxID ItemInvSnds[];
 
 } // namespace devilution

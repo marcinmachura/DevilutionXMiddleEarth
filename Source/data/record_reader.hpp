@@ -2,6 +2,7 @@
 
 #include <array>
 #include <expected>
+#include <optional>
 #include <string_view>
 #include <type_traits>
 
@@ -74,6 +75,16 @@ public:
 	{
 		DataFileField field = nextField();
 		failOnError(field.parseBool(out), name, field);
+	}
+
+	/** Reads a boolean field, leaving `out` empty when the field is empty. */
+	void readOptionalBool(std::string_view name, std::optional<bool> &out)
+	{
+		DataFileField field = nextField();
+		if (field.value().empty()) return;
+		bool value;
+		failOnError(field.parseBool(value), name, field);
+		out = value;
 	}
 
 	void readString(std::string_view name, std::string &out)

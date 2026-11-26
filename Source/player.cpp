@@ -559,6 +559,9 @@ bool PlrHitMonst(Player &player, Monster &monster, bool adjacentDamage = false)
 			return false;
 	}
 
+	if (HasAnyOf(player._pIFlags, ItemSpecialEffect::NoHealOnMonsters))
+		monster.flags |= MFLAG_NOHEAL;
+
 	if (gbIsHellfire && HasAllOf(player._pIFlags, ItemSpecialEffect::FireDamage | ItemSpecialEffect::LightningDamage)) {
 		// Fixed off by 1 error from Hellfire
 		const int midam = RandomIntBetween(player._pIFMinDam, player._pIFMaxDam);

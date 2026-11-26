@@ -394,6 +394,7 @@ enum class ItemSpecialEffect : uint32_t {
 	DrainLife              = 1 << 6,
 	MultipleArrows         = 1 << 9,
 	Knockback              = 1 << 11,
+	NoHealOnMonsters       = 1 << 12,
 	StealMana3             = 1 << 13,
 	StealMana5             = 1 << 14,
 	StealLife3             = 1 << 15,
@@ -514,6 +515,15 @@ struct ItemData {
 	bool iUsable;
 	uint16_t iValue;
 	int32_t iMappingId;
+	/**
+	 * @brief Optional weight for drops from unique monsters (and "good item" rolls).
+	 *
+	 * -1 (unset) keeps the default rule: any item with a non-zero dropRate, equal weight.
+	 * 0 excludes the item from those drops; a positive value is its relative weight.
+	 */
+	int16_t uniqueDropRate = -1;
+	/** @brief Overrides the built-in Diablo (non-Hellfire) availability of this item slot. */
+	std::optional<bool> diabloAvailable;
 };
 
 enum item_effect_type : int8_t {
@@ -562,6 +572,7 @@ enum item_effect_type : int8_t {
 	IPL_FIREBALL = 50, /* only used in hellfire */
 	IPL_ABSHALFTRAP = 52,
 	IPL_KNOCKBACK,
+	IPL_NOHEALMON,
 	IPL_STEALMANA = 55,
 	IPL_STEALLIFE,
 	IPL_TARGAC,
