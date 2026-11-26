@@ -18,6 +18,7 @@
 #include "game_mode.hpp"
 #include "items.h"
 #include "mods/mod_identity.h"
+#include "levels/dun_tile_data.hpp"
 #include "levels/town_data.h"
 #include "monster.h"
 #include "objects.h"
@@ -391,6 +392,26 @@ TEST_F(MiddleEarthTest, TristramUsesMiddleEarthLayout)
 	const std::string *hell = GetTownWarpLabel(DTYPE_HELL);
 	ASSERT_NE(hell, nullptr);
 	EXPECT_EQ(*hell, "To the Pits of Angband");
+}
+
+TEST_F(MiddleEarthTest, GaladrielIsInTown)
+{
+	LoadCoreArchives();
+	LoadGameArchives();
+	if (!HaveMainData())
+		GTEST_SKIP() << "MPQ assets (spawn.mpq or DIABDAT.MPQ) not found";
+	const std::string_view mods[] = { "middleearth" };
+	LoadModArchives(mods);
+	GetTownRegistry().SetCurrentTown(TristramTownId);
+
+	InitTowners();
+	const auto witch = std::find_if(Towners.begin(), Towners.end(),
+	    [](const Towner &towner) { return towner._ttype == TOWN_WITCH; });
+	ASSERT_NE(witch, Towners.end());
+	EXPECT_EQ(witch->position, Point(43, 66));
+	EXPECT_EQ(witch->name, "Galadriel");
+	EXPECT_EQ(dMonster[43][66], static_cast<int16_t>(witch - Towners.begin() + 1));
+	FreeTownerGFX();
 }
 
 TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)

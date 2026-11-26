@@ -28,9 +28,12 @@ How to work on it:
 - Regenerate all mod tables from the fork:
   `tools/middleearth/regenerate.sh ../DevilutionX-MiddleEarthMod`
   (reproducible; see `tools/middleearth/README.md`).
+- Quick build/run for the owner: `/home/mmachura/src/middleearth.sh build|run`
+  (outside the repo; refuses to run if devilutionx/ has in-source build files).
 - Build: `cmake --build /home/mmachura/src/build-middleearth --target middleearth_test devilutionx -j 4`
   (Debug + ASan; `diabdat.mpq` is symlinked into the build dir for tests).
-  The VM disk is nearly full (~1.4 GB free): build single targets only.
+  Never run cmake inside devilutionx/: an in-source build on 2026-11-26 deleted
+  tracked assets and had to be cleaned up.
 - Run with the mod in a separate test folder (does not touch real saves):
   `ASAN_OPTIONS=detect_leaks=0 ./devilutionx --diablo --save-dir /home/mmachura/src/me-testrun/save --config-dir /home/mmachura/src/me-testrun/config`
   from the build dir. `me-testrun/save/mods/middleearth` links to the built mod.

@@ -65,6 +65,7 @@ are listed at the end. Numbers identify checklist items in this version.
 31. [ ] **Spells, world, and presentation:** Port spell hotkeys and controller behavior. **After:** #28, #29, #30.
 32. [x] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
    - Done: Adria, Gillian and Wirt moved via mod `towners.tsv`; town portal positions and the three town warp labels (\"To the Paths of the Dead\", \"To the Bowels of the Earth\", \"To the Pits of Angband\") via new optional `txtdata/towners/tristram.tsv`. Walkability and NPC interaction not checked in-game.
+   - Galadriel (witch) stands at (43,66), west of the tavern, as in the fork; `GaladrielIsInTown` runs the real `InitTowners()` with the mod and checks she spawns there. Owner reported her missing in town: not reproduced in the test, still to confirm in-game.
    - NPC names done from the fork's towners.cpp (Celebrimbor of Eregion, Barliman Butterbur, Gandalf the Grey, Galadriel, Rosie Cotton, Gollum the Wicked, Herb-Master, Grima son of Galmod, Wounded Knight). Shop menu short names also use Middle-earth names (Celebrimbor, Barliman...), at the owner's request; the fork had kept the vanilla short names there.
 33. [x] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
    - Done: 9 object graphic swaps (book2->book1, bcase->bshelf, barrel->urn) and the \"Urn\" label via new optional objdat `name` column.
