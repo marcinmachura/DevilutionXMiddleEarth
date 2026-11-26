@@ -347,6 +347,13 @@ struct UniqueMonsterData {
 	uint8_t customToHit;
 	uint8_t customArmorClass;
 	_speech_id mtalkmsg;
+	/**
+	 * @brief Optional explicit monster level for Normal, Nightmare and Hell.
+	 *
+	 * 0 (the default) derives the level from `mlevel` as usual. A non-zero value is used as-is
+	 * for that difficulty; `mlevel` then only selects the dungeon level the monster spawns on.
+	 */
+	uint8_t difficultyLevels[3] = {};
 };
 
 extern std::vector<MonsterData> MonstersData;

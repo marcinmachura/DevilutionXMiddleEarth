@@ -450,6 +450,9 @@ void LoadUniqueMonstDatFromFile(DataFile &dataFile, std::string_view filename)
 		reader.readInt("customToHit", monster.customToHit);
 		reader.readInt("customArmorClass", monster.customArmorClass);
 		reader.read("talkMessage", monster.mtalkmsg, ParseSpeechId);
+		reader.readOptionalInt("levelNormal", monster.difficultyLevels[DIFF_NORMAL]);
+		reader.readOptionalInt("levelNightmare", monster.difficultyLevels[DIFF_NIGHTMARE]);
+		reader.readOptionalInt("levelHell", monster.difficultyLevels[DIFF_HELL]);
 	}
 }
 

@@ -1,12 +1,23 @@
-// Dumps the Middle-earth fork's monster tables as raw TSV (fork units, fork enum order).
+// Dumps the Middle-earth fork's monster tables (pass "unique" for unique monsters) as raw TSV (fork units, fork enum order).
 // Built against the fork's own sources so values are exact; see convert_monsters.py.
 #include <cstdio>
+#include <string_view>
 #include "monstdat.h"
 
 using namespace devilution;
 
-int main()
+int main(int argc, char **argv)
 {
+	if (argc > 1 && std::string_view(argv[1]) == "unique") {
+		for (int i = 0; UniqueMonstersData[i].mtype != MT_INVALID; i++) {
+			const UniqueMonsterData &u = UniqueMonstersData[i];
+			std::printf("%d\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%u\t%d\t%d\t%d\t%d\t%d\t%d\t%d\n", i, (int)u.mtype, u.mName,
+			    u.mTrnName ? u.mTrnName : "", u.mlevel, u.mmaxhp, (int)u.mAi, u.mint, u.mMinDamage, u.mMaxDamage,
+			    (unsigned)u.mMagicRes, (int)u.monsterPack, u.customToHit, u.customArmorClass, u.mlevelNorm, u.mlevelNM,
+			    u.mlevelHell, (int)u.mtalkmsg);
+		}
+		return 0;
+	}
 	for (int i = 0; i < NUM_MTYPES; i++) {
 		const MonsterData &m = MonstersData[i];
 		std::printf("%d\t%s\t%s\t%s\t%s\t%d\t%d\t%d\t%d\t%d", i, m.mName, m.GraphicType ? m.GraphicType : "", m.sndfile ? m.sndfile : "",

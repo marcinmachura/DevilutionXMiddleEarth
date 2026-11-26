@@ -73,6 +73,41 @@ TEST_F(MiddleEarthTest, StoneCurseImmunityIsLoaded)
 	EXPECT_GT(immune, 0);
 }
 
+TEST_F(MiddleEarthTest, LoadsUniqueMonstersIntoEngineSlots)
+{
+	ASSERT_EQ(UniqueMonstersData.size(), 100u);
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::Lazarus)].mName, "Sauron the Abhorred");
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::Butcher)].mName, "Bert");
+	// Hellfire's reserved special slots keep their own records.
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::HorkDemon)].mName, "Hork Demon");
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::NaKrul)].mName, "Na-Krul");
+	// The fork's first random unique follows them.
+	EXPECT_EQ(UniqueMonstersData[13].mName, "Skulleater");
+}
+
+TEST_F(MiddleEarthTest, UniqueMonstersUseExplicitDifficultyLevels)
+{
+	Monster king {};
+	king.uniqueType = UniqueMonsterType::SkeletonKing;
+	EXPECT_EQ(king.level(DIFF_NORMAL), 16u);
+	EXPECT_EQ(king.level(DIFF_NIGHTMARE), 31u);
+	EXPECT_EQ(king.level(DIFF_HELL), 46u);
+}
+
+TEST(MiddleEarthInactive, VanillaUniqueLevelsAreDerived)
+{
+	UnloadModArchives();
+	ClearModIdentifiers();
+	LoadMonsterData();
+
+	Monster gharbad {};
+	gharbad.uniqueType = UniqueMonsterType::Garbud;
+	ASSERT_EQ(UniqueMonstersData[0].mlevel, 4);
+	EXPECT_EQ(gharbad.level(DIFF_NORMAL), 8u);
+	EXPECT_EQ(gharbad.level(DIFF_NIGHTMARE), 23u);
+	EXPECT_EQ(gharbad.level(DIFF_HELL), 38u);
+}
+
 TEST(MiddleEarthInactive, VanillaMonsterDataIsUnchanged)
 {
 	UnloadModArchives();

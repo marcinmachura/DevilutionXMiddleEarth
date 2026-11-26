@@ -400,7 +400,10 @@ struct Monster { // note: missing field _mAFNum
 	{
 		unsigned int baseLevel = data().level;
 		if (isUnique()) {
-			baseLevel = UniqueMonstersData[static_cast<size_t>(uniqueType)].mlevel;
+			const UniqueMonsterData &unique = UniqueMonstersData[static_cast<size_t>(uniqueType)];
+			if (difficulty >= DIFF_NORMAL && difficulty <= DIFF_HELL && unique.difficultyLevels[difficulty] != 0)
+				return unique.difficultyLevels[difficulty];
+			baseLevel = unique.mlevel;
 			if (baseLevel != 0) {
 				baseLevel *= 2;
 			} else {
