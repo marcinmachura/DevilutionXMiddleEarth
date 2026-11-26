@@ -30,7 +30,7 @@ IDI_PORTAL	0	Misc	Unequippable	SCROLL_OF	Misc	NONE	Scroll of Town Portal		4	0	0	
 IDI_ARMOFVAL	0	Armor	Armor	ARKAINES_VALOR	MediumArmor	ARMOFVAL	Arkaine's Valor		0	40	0	0	0	0	0	0	0		UNIQUE	Null	false	0	0	true
 IDI_FULLHEAL	0	Misc	Unequippable	POTION_OF_FULL_HEALING	Misc	NONE	Potion of Full Healing		1	0	0	0	0	0	0	0	0		FULLHEAL	Null	true	150	0	true
 IDI_FULLMANA	0	Misc	Unequippable	POTION_OF_FULL_MANA	Misc	NONE	Potion of Full Mana		1	0	0	0	0	0	0	0	0		FULLMANA	Null	true	150	0	true
-IDI_GRISWOLD	0	Weapon	One-handed	BROAD_SWORD	Sword	GRISWOLD	Griswold's Edge		8	50	4	12	0	0	40	0	0		UNIQUE	Null	false	750	0	true
+IDI_GRISWOLD	0	Weapon	One-handed	BROAD_SWORD	Sword	GRISWOLD	Celebrimbor's Edge		8	50	4	12	0	0	40	0	0		UNIQUE	Null	false	750	0	true
 IDI_LGTFORGE	1	Armor	Helm	85	Helm	WARHELM	War Helm	Helm	31	80	0	0	16	18	110	0	80		NONE	Null	false	1250	1	true
 IDI_LAZSTAFF	0	Armor	Armor	GOTHIC_PLATE	HeavyArmor	NONE	+Moria Plate+	+Moria Plate+	59	175	0	0	76	80	110	0	110		NONE	Null	false	17500	1	true
 IDI_RESURRECT	0	Misc	Unequippable	SCROLL_OF	Misc	NONE	Scroll of Resurrect		1	0	0	0	0	0	0	0	0		SCROLLT	Resurrect	true	250	0	true

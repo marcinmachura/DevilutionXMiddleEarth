@@ -109,4 +109,6 @@ python3 "$HERE/convert_objects.py" "$ROOT/assets/txtdata/objects/objdat.tsv" "$M
 mkdir -p "$MOD/classes"
 python3 "$HERE/convert_town.py" "$ROOT/assets/txtdata/towners/towners.tsv" "$ROOT/assets/txtdata/classes/classdat.tsv" "$MOD"
 python3 "$HERE/convert_drop_animations.py" "$FORK/Source" "$ROOT" "$ITEMS/cursor_drop_animations.tsv"
+# Must run last: it rewrites the generated text and item tables.
+python3 "$HERE/rename_characters.py" "$MOD" "$ROOT/assets/txtdata/quests/questdat.tsv"
 echo "Regenerated tables in $OUT and $ITEMS"

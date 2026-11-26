@@ -369,6 +369,15 @@ TEST_F(MiddleEarthTest, CharactersUseMiddleEarthNames)
 	EXPECT_EQ(GetTownerShortName(TOWN_PEGBOY), "Gollum");
 }
 
+TEST_F(MiddleEarthTest, DialogueUsesMiddleEarthNpcNames)
+{
+	for (const Speech &speech : Speeches) {
+		for (const std::string_view name : { "Griswold", "Pepin", "Ogden", "Cain", "Farnham", "Adria", "Gillian", "Wirt" })
+			EXPECT_EQ(speech.txtstr.find(name), std::string::npos) << name << " in: " << speech.txtstr.substr(0, 60);
+	}
+	EXPECT_EQ(AllItemsList[IDI_GRISWOLD].iName, "Celebrimbor's Edge");
+}
+
 TEST_F(MiddleEarthTest, TristramUsesMiddleEarthLayout)
 {
 	const auto witch = std::find_if(TownersDataEntries.begin(), TownersDataEntries.end(),

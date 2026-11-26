@@ -72,6 +72,7 @@ are listed at the end. Numbers identify checklist items in this version.
    - Done: new opt-in `NO_GAME_END` monster flag on Morgoth (the `MT_DIABLO` slot). As in the fork (`6b80d909`), his death only plays the death sound: no level clear, camera pan, quest completion or ending. Not checked in-game; the flag behaviour itself has no unit test (DiabloDeath is internal).
 35. [x] **Spells, world, and presentation:** Port sounds, text, and mod-specific presentation. **After:** #6.
    - Done: 13 changed speeches (only rows the fork changed vs the ancestor; upstream text fixes kept) and 22 sound path changes. All sound files exist in the game data; playback not checked.
+   - At the owner's request (beyond the fork), dialogue, the quest log (\"Barliman's Sign\") and the \"Celebrimbor's Edge\" item use the Middle-earth NPC names (`tools/middleearth/rename_characters.py`). Boss names (Lazarus, Diablo, the Butcher) are unchanged because the surrounding lore is Diablo's. Voice audio still speaks the vanilla names.
 36. [ ] **Content and assets:** Translate spells, missiles, sounds, text, objects, and town data. **After:** #28, #29, #30, #32, #33, #35.
 37. [ ] **Content and assets:** Validate every translated field, difficulty rule, animation, and resource reference. **After:** #6, #20, #24, #25, #26, #27, #36.
 38. [ ] **Multiplayer and saves:** Use current multiplayer protocol and mod identity/integrity checks without weakening mismatch protection. **After:** #10.
