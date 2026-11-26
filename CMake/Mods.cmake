@@ -49,11 +49,9 @@ add_trim_target(hellfire_trim_assets
   ROOT_FOLDER "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/hf"
   CURRENT_FILES ${HELLFIRE_MPQ_FILES})
 
-set(middleearth_mod
-  manifest.ini
-  lua/mods/middleearth/init.lua
-  txtdata/monsters/monstdat.tsv
-  txtdata/monsters/unique_monstdat.tsv)
+# Every file under mods/middleearth/ belongs to the mod.
+file(GLOB_RECURSE middleearth_mod RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/mods/middleearth"
+  CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mods/middleearth/*")
 
 copy_files(
   FILES ${middleearth_mod}

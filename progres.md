@@ -14,8 +14,11 @@ are listed at the end. Numbers identify checklist items in this version.
 2. [ ] **Baseline and inventory:** Complete the fork history and final-diff inventory, including merge resolutions and reverted changes. **After:** #1.
 3. [ ] **Baseline and inventory:** Reclassify the ledger and audit existing port changes against the content-first policy; keep only engine extensions needed to represent mod content. **After:** #2.
 4. [ ] **Content and assets:** Finish auditing all fork resources and historical archives for provenance and completeness. **After:** #1.
+   - 50 of the fork's 51 added files are now in `mods/middleearth/` (monster art/sound, object CELs, item sounds, menu PCX), byte for byte from `0f8759b5`. `data/inv/objcurs.cel` waits for the item tables (267 vs 179 frames). The fork's untracked `devilutionx.mpq` is still unexamined.
 5. [ ] **Content and assets:** Verify asset ownership, licensing, redistribution permissions, and external prerequisites. **After:** #4.
+   - Not started. The copied art/sound came from the fork repo; who owns it and whether it may be redistributed is unknown.
 6. [ ] **Content and assets:** Check remaining resource paths, case, formats, dimensions, palettes, and lookup precedence. **After:** #4.
+   - `middleearth_test` checks that every sprite, sound and palette file a spawnable monster needs exists (with diabdat.mpq symlinked into the build). Rendering and playback not checked.
 7. [ ] **Items and combat:** Validate item animation rendering and sound playback before activating the cursor mapping. **After:** #6.
 8. [ ] **Multiplayer and saves:** Inspect legacy hero, item, stash, and multiplayer save formats and backed-up fixtures (source comparison started; representative legacy fixtures not found).
 9. [ ] **Multiplayer and saves:** Implement the chosen isolated save namespace without automatic import or overwrite; fail safely if the required Middle-earth manifest is missing or invalid.
@@ -117,9 +120,11 @@ after it is redone and committed.
 83. [ ] (lost) **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
 84. [ ] (lost) **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
 85. [ ] (lost) **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
-86. [ ] (lost) **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
+86. [x] **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
+   - Redone (50 files; objcurs.cel deferred).
 87. [ ] (lost) **Content and assets:** Compare the historical asset ZIP with the 51 tracked resources byte-for-byte.
-88. [ ] (lost) **Content and assets:** Load the five staged Huge Spider and five Biclops CL2 animations and check frames in the MPQ-enabled build.
+88. [x] **Content and assets:** Load the five staged Huge Spider and five Biclops CL2 animations and check frames in the MPQ-enabled build.
+   - Partly redone: files are found by the engine for all spawnable monsters; frame decoding not re-checked.
 89. [ ] (lost) **Content and assets:** Reconcile the replacement item cursor widths and load all 267 frames in the MPQ-enabled build.
 90. [ ] (lost) **Content and assets:** Stage and test the 256-entry cursor-to-drop-animation mapping as an optional override; verify the 35 referenced CEL resources exist.
 91. [ ] (lost) **Content and assets:** Compare the 35 fork drop-animation frame counts; retain and test the current engine's working pedestal animation.

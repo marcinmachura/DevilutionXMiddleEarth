@@ -6,12 +6,14 @@
  */
 #include <gtest/gtest.h>
 
+#include <string>
 #include <string_view>
 
 #include "engine/assets.hpp"
 #include "mods/mod_identity.h"
 #include "monster.h"
 #include "tables/monstdat.h"
+#include "utils/str_cat.hpp"
 
 using namespace devilution;
 
@@ -92,6 +94,57 @@ TEST_F(MiddleEarthTest, UniqueMonstersUseExplicitDifficultyLevels)
 	EXPECT_EQ(king.level(DIFF_NORMAL), 16u);
 	EXPECT_EQ(king.level(DIFF_NIGHTMARE), 31u);
 	EXPECT_EQ(king.level(DIFF_HELL), 46u);
+}
+
+// Every monster that can spawn in Diablo's 16 dungeon levels must have all of the sprite and
+// sound files the engine loads for it; a missing file is a fatal level-load error.
+TEST_F(MiddleEarthTest, SpawnableMonstersHaveAllAssets)
+{
+	LoadCoreArchives();
+	LoadGameArchives();
+	if (!HaveMainData())
+		GTEST_SKIP() << "MPQ assets (spawn.mpq or DIABDAT.MPQ) not found";
+	// Re-register the mod above the archives that were just loaded.
+	const std::string_view mods[] = { "middleearth" };
+	LoadModArchives(mods);
+
+	constexpr char AnimLetters[] = "nwahds";
+	constexpr const char *SoundPrefixes[] = { "a", "h", "d", "s" };
+	int checked = 0;
+	for (const MonsterData &monster : MonstersData) {
+		if (monster.availability == MonsterAvailability::Never || monster.minDunLvl > 16)
+			continue;
+		++checked;
+		const size_t numAnims = monster.hasSpecial ? 6 : 5; // as GetNumAnims() in monster.cpp
+		for (size_t i = 0; i < numAnims; ++i) {
+			if (!monster.hasAnim(i))
+				continue;
+			const std::string path = StrCat("monsters\\", monster.spritePath(), std::string_view(&AnimLetters[i], 1), ".cl2");
+			EXPECT_TRUE(FindAsset(path).ok()) << monster.name << ": " << path;
+		}
+		for (const char *prefix : SoundPrefixes) {
+			if (prefix[0] == 's' && !monster.hasSpecialSound)
+				continue;
+			for (int j = 1; j <= 2; ++j) {
+				const std::string path = StrCat("monsters\\", monster.soundPath(), prefix, j, ".wav");
+				EXPECT_TRUE(FindAsset(path).ok()) << monster.name << ": " << path;
+			}
+		}
+	}
+	EXPECT_GT(checked, 100);
+
+	for (const MonsterData &monster : MonstersData) {
+		if (monster.availability == MonsterAvailability::Never || monster.minDunLvl > 16 || monster.trnFile.empty())
+			continue;
+		const std::string path = StrCat("monsters\\", monster.trnFile, ".trn");
+		EXPECT_TRUE(FindAsset(path).ok()) << monster.name << ": " << path;
+	}
+	for (const UniqueMonsterData &unique : UniqueMonstersData) {
+		if (unique.mTrnName.empty())
+			continue;
+		const std::string path = StrCat("monsters\\monsters\\", unique.mTrnName, ".trn");
+		EXPECT_TRUE(FindAsset(path).ok()) << unique.mName << ": " << path;
+	}
 }
 
 TEST(MiddleEarthInactive, VanillaUniqueLevelsAreDerived)
