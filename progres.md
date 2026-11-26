@@ -1,0 +1,129 @@
+# Middle-earth migration progress
+
+This checklist tracks [migration.md](migration.md). The port is not yet a playable mod.
+DevilutionX is authoritative for implementation; Middle-earth supplies mod
+assets, story, data, characters, and statistics. Previously completed engine
+changes are historical work and must pass the content-first audit in #3.
+Unchecked items are in prerequisite order; `after` lists unfinished prerequisites.
+Items without a dependency can proceed independently, and completed prerequisites
+are listed at the end. Numbers identify checklist items in this version.
+
+## Remaining
+
+1. [ ] **Baseline and inventory:** Determine whether the fork's existing non-generated local changes are intended inputs.
+2. [ ] **Baseline and inventory:** Complete the fork history and final-diff inventory, including merge resolutions and reverted changes. **After:** #1.
+3. [ ] **Baseline and inventory:** Reclassify the ledger and audit existing port changes against the content-first policy; keep only engine extensions needed to represent mod content. **After:** #2.
+4. [ ] **Content and assets:** Finish auditing all fork resources and historical archives for provenance and completeness. **After:** #1.
+5. [ ] **Content and assets:** Verify asset ownership, licensing, redistribution permissions, and external prerequisites. **After:** #4.
+6. [ ] **Content and assets:** Check remaining resource paths, case, formats, dimensions, palettes, and lookup precedence. **After:** #4.
+7. [ ] **Items and combat:** Validate item animation rendering and sound playback before activating the cursor mapping. **After:** #6.
+8. [ ] **Multiplayer and saves:** Inspect legacy hero, item, stash, and multiplayer save formats and backed-up fixtures (source comparison started; representative legacy fixtures not found).
+9. [ ] **Multiplayer and saves:** Implement the chosen isolated save namespace without automatic import or overwrite; fail safely if the required Middle-earth manifest is missing or invalid.
+10. [ ] **Foundation and restrictions:** Implement mod activation and isolate settings and saves. **After:** #3, #9.
+11. [ ] **Foundation and restrictions:** Determine supported modes from the migrated content and modern engine; enforce only necessary limitations, including loopback. **After:** #10.
+12. [ ] **Foundation and restrictions:** Integrate the mod's character classes using current character selection, restricting unsupported classes only if necessary. **After:** #10, #11.
+13. [ ] **Foundation and restrictions:** Cover desktop, controller, and menu paths while preserving vanilla and Hellfire behavior. **After:** #11, #12.
+14. [ ] **Monsters and progression:** Map remaining monster resistance data to current-engine mechanics; retain current regeneration. **After:** #3.
+15. [ ] **Items and combat:** Represent the mod's holiness item power using current mechanisms or minimal content-specific support. **After:** #14.
+16. [ ] **Monsters and progression:** Integrate monster information using current combat and experience mechanics.
+17. [ ] **Items and combat:** Validate mod item and character statistics under current hit, block, armor, and resistance calculations. **After:** #16.
+18. [ ] **Items and combat:** Port inherent equipment effects and item graphics. **After:** #7.
+19. [ ] **Items and combat:** Port base, unique, and affix data and powers. **After:** #15, #18.
+20. [ ] **Content and assets:** Translate base items, prefixes, suffixes, and unique items. **After:** #19.
+21. [ ] **Items and combat:** Integrate mod item availability and drop data using current drop-generation rules. **After:** #20.
+22. [ ] **Items and combat:** Integrate mod items into current stores and inventory. **After:** #20.
+23. [ ] **Monsters and progression:** Integrate monster and unique-monster spawn data, including level 16 and boss content, with current spawning. **After:** #3.
+24. [ ] **Content and assets:** Validate unique-monster spawn behavior before activating the translated unique table. **After:** #23.
+25. [ ] **Monsters and progression:** Integrate mod-specific monster immunities through current data and validate them in gameplay. **After:** #10, #23.
+26. [ ] **Monsters and progression:** Integrate unique-monster level data and validate it under current difficulty rules. **After:** #10, #24.
+27. [ ] **Monsters and progression:** Integrate monster health data and validate current-engine difficulty scaling and multiplayer. **After:** #10, #23, #24.
+28. [ ] **Spells, world, and presentation:** Port Thunder and its spellbook behavior. **After:** #3.
+29. [ ] **Spells, world, and presentation:** Port Etherealize and its multiplayer synchronization. **After:** #3.
+30. [ ] **Spells, world, and presentation:** Integrate remaining spell data using current missile and spell implementations, including Firewall, Fireball, and Chain Lightning. **After:** #3.
+31. [ ] **Spells, world, and presentation:** Port spell hotkeys and controller behavior. **After:** #28, #29, #30.
+32. [ ] **Spells, world, and presentation:** Port town NPC and portal placement changes. **After:** #3.
+33. [ ] **Spells, world, and presentation:** Port object art and labels. **After:** #6.
+34. [ ] **Spells, world, and presentation:** Port boss death and end-game behavior. **After:** #23.
+35. [ ] **Spells, world, and presentation:** Port sounds, text, and mod-specific presentation. **After:** #6.
+36. [ ] **Content and assets:** Translate spells, missiles, sounds, text, objects, and town data. **After:** #28, #29, #30, #32, #33, #35.
+37. [ ] **Content and assets:** Validate every translated field, difficulty rule, animation, and resource reference. **After:** #6, #20, #24, #25, #26, #27, #36.
+38. [ ] **Multiplayer and saves:** Use current multiplayer protocol and mod identity/integrity checks without weakening mismatch protection. **After:** #10.
+39. [ ] **Multiplayer and saves:** Reject unsupported old-fork/new-port combinations and verify matching mod versions. **After:** #38.
+40. [ ] **Multiplayer and saves:** Document legacy saves as unsupported; do not import them under the selected policy. **After:** #8.
+41. [ ] **Multiplayer and saves:** Map legacy item IDs, powers, spells, classes, inventory, and stash; verify load and save/reload for analysis only, without importing under the selected policy. **After:** #8, #20, #36.
+42. [ ] **Monsters and progression:** Validate mod monster data across difficulty levels, boundaries, and multiplayer synchronization using current-engine rules. **After:** #23, #24, #25, #26, #27, #38.
+43. [ ] **Spells, world, and presentation:** Test migrated spell, world, and presentation content and vanilla regressions. **After:** #31, #34, #36.
+44. [ ] **Items and combat:** Verify shops, in-game drops, full save/reload and two-peer multiplayer with the active mod. **After:** #10, #21, #22, #38.
+45. [ ] **Items and combat:** Test mod item content and vanilla regressions with current-engine mechanics. **After:** #17, #19, #20, #21, #22, #44.
+46. [ ] **Multiplayer and saves:** Verify vanilla saves remain untouched and incompatible mod versions are rejected. **After:** #10, #39.
+47. [ ] **Multiplayer and saves:** Validate any declared save compatibility with actual save round trips. **After:** #41, #46.
+48. [ ] **Verification and release:** Run focused deterministic tests for each remaining feature and mod-disabled regressions. **After:** #13, #42, #43, #45.
+49. [ ] **Verification and release:** Add integrity checks for every ported row, ID, and resource reference. **After:** #37.
+50. [ ] **Verification and release:** Compare mod content and presentation with the reference; accept current-engine algorithm differences. **After:** #42, #43, #45, #48, #49.
+51. [ ] **Verification and release:** Exercise character creation, loopback, levels 1 and 16, towns, difficulty transitions, inventories, stash, sound, art, and input. **After:** #11, #12, #13, #36, #44, #50.
+52. [ ] **Verification and release:** Test two-peer TCP synchronization, save/rejoin, and mismatched-mod rejection; test ZeroTier where available. **After:** #39, #42, #44, #47, #50.
+53. [ ] **Verification and release:** Confirm disabling the mod preserves normal Diablo and Hellfire behavior. **After:** #13, #43, #45, #48.
+54. [ ] **Content and assets:** Create and test the mod manifest, identity, attribution, and packaging. **After:** #5, #6, #9, #20, #36.
+55. [ ] **Content and assets:** Validate loose and packaged assets, including unpacked builds and sounds. **After:** #54.
+56. [ ] **Verification and release:** Build and smoke-test the packed distribution, discovery, precedence, and missing-asset errors on Linux. **After:** #55.
+57. [ ] **Verification and release:** Validate Android and other supported release targets or explicitly report unavailable platforms. **After:** #56.
+58. [ ] **Verification and release:** Run the full applicable test suite and distinguish baseline failures. **After:** #48, #49, #52, #53.
+59. [ ] **Verification and release:** Update installation, supported modes, compatibility, credits, asset prerequisites, save policy, and release notes. **After:** #40, #54, #56, #57, #58.
+60. [ ] **Verification and release:** Reconcile the ledger, test results, and remaining differences before release. **After:** #3, #50, #51, #52, #53, #56, #57, #58, #59.
+
+## Completed under earlier assumptions; subject to audit #3
+
+61. [x] **Items and combat:** Audit the gold-stack override and restore current-engine limits.
+62. [x] **Content and assets:** Compare class attributes and life/mana progression; use current-engine class calculations.
+63. [x] **Baseline and inventory:** Record the target, fork, and common-ancestor revisions.
+64. [x] **Baseline and inventory:** Create the isolated `migration/middleearth` worktree and build directory.
+65. [x] **Baseline and inventory:** Choose the existing mod system, Linux priority, and a new save namespace without automatic import.
+66. [x] **Baseline and inventory:** Classify local source/build outputs and record the tracked-fork input assumption and unresolved archive provenance.
+67. [x] **Baseline and inventory:** Identify the upstream squash, merge-resolution history, and known reverted or superseded changes.
+68. [x] **Baseline and inventory:** Build and run the pinned fork as a reference (headless main-menu startup; gameplay comparison remains open).
+69. [x] **Baseline and inventory:** Build and run a clean current-engine baseline and record toolchain, options, and failures (headless main-menu smoke and focused tests).
+70. [x] **Content and assets:** Stage and verify starting and maximum attributes for the three Diablo classes.
+71. [x] **Content and assets:** Test initial class life/mana and one level of progression in the staged class data.
+72. [x] **Content and assets:** Translate and compare Huge Spider and base Skeleton King as isolated monster fixtures.
+73. [x] **Content and assets:** Translate and compare the unique Skeleton King as an isolated fixture.
+74. [x] **Content and assets:** Stage translated tables containing all 138 fork base monsters and 97 fork-order unique monsters; parse both in focused tests.
+75. [x] **Content and assets:** Independently compare all 138 staged base-monster records with the fork and current engine slots using a reproducible verifier.
+76. [x] **Content and assets:** Stage and test a 100-row unique table with modern special slots and all 97 fork rows in their mapped order.
+77. [x] **Content and assets:** Independently compare all 97 unique-monster fields and three reserved slots with the pinned fork and engine.
+78. [x] **Content and assets:** Extract and check all 156 legacy base-item records in their original order as a reference table.
+79. [x] **Content and assets:** Translate 156 base-item records to a reproducible fork-order candidate; independently compare converted fields and test two items.
+80. [x] **Content and assets:** Stage all 156 base items in modern Diablo serialization slots and test every ID round trip.
+81. [x] **Content and assets:** Add and test optional per-item Diablo availability overrides, preserving vanilla, Hellfire, and spawn behavior.
+82. [x] **Content and assets:** Stage 83 converted prefixes and reference tables for all 95 suffixes and 89 unique items.
+83. [x] **Content and assets:** Convert all 89 fork-order unique records to a candidate table, mapping 22 cursor powers to the engine's cursor field; test one item.
+84. [x] **Content and assets:** Extract and check all 37 fork spell records and their three missile slots as a reference table.
+85. [x] **Content and assets:** Stage and load a 36-row translated spell table; compare scalar fields against the reference.
+86. [x] **Content and assets:** Stage and byte-verify 51 fork-added art and audio files outside the discoverable mods directory.
+87. [x] **Content and assets:** Compare the historical asset ZIP with the 51 tracked resources byte-for-byte.
+88. [x] **Content and assets:** Load the five staged Huge Spider and five Biclops CL2 animations and check frames in the MPQ-enabled build.
+89. [x] **Content and assets:** Reconcile the replacement item cursor widths and load all 267 frames in the MPQ-enabled build.
+90. [x] **Content and assets:** Stage and test the 256-entry cursor-to-drop-animation mapping as an optional override; verify the 35 referenced CEL resources exist.
+91. [x] **Content and assets:** Compare the 35 fork drop-animation frame counts; retain and test the current engine's working pedestal animation.
+92. [x] **Content and assets:** Stage and test the fork's three differing item sound paths; check their WAV headers in the supplied archive.
+93. [x] **Content and assets:** Validate WAV headers and nonempty sample metadata for 31 staged audio files.
+94. [x] **Monsters and progression:** Add and audit configurable monster melee life steal using current Skeleton King calculations; test vanilla compatibility.
+95. [x] **Monsters and progression:** Add and test explicit data-driven Stone Curse immunity and fallback targeting.
+96. [x] **Monsters and progression:** Remove fork-specific AI-based Stone Curse exclusions while retaining explicit immunity data.
+97. [x] **Monsters and progression:** Add and test opt-in difficulty-specific unique-monster levels, preserving vanilla calculations.
+98. [x] **Monsters and progression:** Remove the fork-specific health-scaling override and use current-engine calculations for staged monster HP.
+99. [x] **Items and combat:** Remove fork-specific weighted unique-monster drops and book rules; retain the weights in reference data.
+100. [x] **Items and combat:** Add and test the infravision item power and equipment activation.
+101. [x] **Items and combat:** Stage an opt-in Diablo stack limit and test inventory splitting, validation, and packed-item round trips; retain vanilla and Hellfire defaults. (Subsequently removed after audit #61.)
+102. [x] **Spells, world, and presentation:** Support and test three missiles in spell data without changing existing two-missile tables.
+103. [x] **Spells, world, and presentation:** Support Escape's cast sound and staff cost in data; test sound lookup for Diablo and Hellfire.
+104. [x] **Spells, world, and presentation:** Audit Escape resource consumption and restore current-engine casting rules; test successful and blocked teleports.
+105. [x] **Spells, world, and presentation:** Retain Thunder spellbook presentation and restore current-engine resource consumption; test mana, scrolls, and staff charges.
+106. [x] **Verification and release:** Configure an isolated network-enabled `BUILD_TESTING=ON` build.
+107. [x] **Verification and release:** Run focused monster, missile, and player regression tests for the changes so far.
+108. [x] **Content and assets:** Compare all 50 character experience thresholds with the fork; retain the identical current-engine data.
+109. [x] **Content and assets:** Stage 13 changed fork speeches and 22 voice/effect mappings; check referenced WAV metadata, representative entries, and vanilla restoration.
+110. [x] **Content and assets:** Stage nine object graphic substitutions and urn labels; check table and urn CEL loading, frame headers, and vanilla restoration.
+111. [x] **Content and assets:** Stage and test the three relocated town NPC positions, preserving vanilla data when disabled.
+112. [x] **Content and assets:** Stage four Tristram portal positions and test current town-registry loading, invalid input, and vanilla restoration.
+113. [x] **Multiplayer and saves:** Stage a required distinct save extension; test conflicting mod rejection, loose and packed manifest loading, hero reads/deletion, and hero and stash write/reload with current-engine data.
+114. [x] **Content and assets:** Compare all 24 fork quest records with the current quest table; no data override is needed.
