@@ -8,6 +8,14 @@ was never committed. Work now continues on branch `middleearth` in
 `/home/mmachura/src/build-middleearth`. Commit after every checklist item.
 Sections below describe the lost state and are kept for its findings.
 
+Rebuilt so far on `middleearth`: loose-directory mods get their own save
+namespace (`1218dae1f`), and a `mods/middleearth/` skeleton (manifest with
+`saveExtension=mesv`, empty Lua entry point, CMake copy step) exists. Side
+effect to keep in mind: builds without `smpq` ship Hellfire as a loose
+`mods/hf/` folder, which used to save as `.sv`; it now uses `.hsv` like
+release builds. The VM disk is nearly full (about 1.4 GB free); build single
+targets, e.g. `cmake --build ../build-middleearth --target assets_test`.
+
 Previous status (2026-11-25): **the mod is not playable or ready to activate**.
 This handoff records where the work is and how to resume it. See
 [migration.md](migration.md) for the plan and detailed ledger, and

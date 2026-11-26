@@ -19,6 +19,7 @@ are listed at the end. Numbers identify checklist items in this version.
 7. [ ] **Items and combat:** Validate item animation rendering and sound playback before activating the cursor mapping. **After:** #6.
 8. [ ] **Multiplayer and saves:** Inspect legacy hero, item, stash, and multiplayer save formats and backed-up fixtures (source comparison started; representative legacy fixtures not found).
 9. [ ] **Multiplayer and saves:** Implement the chosen isolated save namespace without automatic import or overwrite; fail safely if the required Middle-earth manifest is missing or invalid.
+   - Done in `1218dae1f` for normal (packed-asset) builds: loose mods always get at least `msv`, never `sv`; a missing, empty or malformed manifest is tested. `mods/middleearth/manifest.ini` declares `saveExtension=mesv`. Still open: `UNPACKED_MPQS` builds register no mods, and an active-mod hero save/reload round trip.
 10. [ ] **Foundation and restrictions:** Implement mod activation and isolate settings and saves. **After:** #3, #9.
 11. [ ] **Foundation and restrictions:** Determine supported modes from the migrated content and modern engine; enforce only necessary limitations, including loopback. **After:** #10.
 12. [ ] **Foundation and restrictions:** Integrate the mod's character classes using current character selection, restricting unsupported classes only if necessary. **After:** #10, #11.
@@ -48,6 +49,7 @@ are listed at the end. Numbers identify checklist items in this version.
 36. [ ] **Content and assets:** Translate spells, missiles, sounds, text, objects, and town data. **After:** #28, #29, #30, #32, #33, #35.
 37. [ ] **Content and assets:** Validate every translated field, difficulty rule, animation, and resource reference. **After:** #6, #20, #24, #25, #26, #27, #36.
 38. [ ] **Multiplayer and saves:** Use current multiplayer protocol and mod identity/integrity checks without weakening mismatch protection. **After:** #10.
+   - Known gap: `GetGameId()` only looks at packed mods, so a loose Middle-earth mod still advertises vanilla `DRTL` in the game list.
 39. [ ] **Multiplayer and saves:** Reject unsupported old-fork/new-port combinations and verify matching mod versions. **After:** #38.
 40. [ ] **Multiplayer and saves:** Document legacy saves as unsupported; do not import them under the selected policy. **After:** #8.
 41. [ ] **Multiplayer and saves:** Map legacy item IDs, powers, spells, classes, inventory, and stash; verify load and save/reload for analysis only, without importing under the selected policy. **After:** #8, #20, #36.

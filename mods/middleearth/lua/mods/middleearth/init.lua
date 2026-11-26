@@ -1,0 +1,3 @@
+-- Middle-earth mod entry point.
+-- Content is supplied as data overrides (txtdata/, art and sound) in this mod's directory;
+-- engine behavior comes from current DevilutionX.

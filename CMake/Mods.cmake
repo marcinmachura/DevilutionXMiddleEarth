@@ -49,6 +49,22 @@ add_trim_target(hellfire_trim_assets
   ROOT_FOLDER "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/hf"
   CURRENT_FILES ${HELLFIRE_MPQ_FILES})
 
+set(middleearth_mod
+  manifest.ini
+  lua/mods/middleearth/init.lua)
+
+copy_files(
+  FILES ${middleearth_mod}
+  SRC_PREFIX "mods/middleearth/"
+  OUTPUT_DIR "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth"
+  OUTPUT_VARIABLE MIDDLEEARTH_OUTPUT_FILES)
+add_trim_target(middleearth_trim_assets
+  ROOT_FOLDER "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth"
+  CURRENT_FILES ${middleearth_mod})
+add_custom_target(middleearth_copied_assets DEPENDS ${MIDDLEEARTH_OUTPUT_FILES})
+add_dependencies(middleearth_copied_assets middleearth_trim_assets)
+add_dependencies(libdevilutionx middleearth_copied_assets)
+
 if(BUILD_MOD_MPQS)
   set(HELLFIRE_MPQ "${DEVILUTIONX_MODS_MPQ_DIRECTORY}/hf.mpq")
   add_custom_command(
