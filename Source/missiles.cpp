@@ -2570,6 +2570,26 @@ void AddInfravision(Missile &missile, AddMissileParameter & /*parameter*/)
 	missile.duration = ScaleSpellEffect(1584, missile._mispllvl);
 }
 
+void AddEtherealize(Missile &missile, AddMissileParameter & /*parameter*/)
+{
+	// Duration as in the Middle-earth fork: 8 ticks per character level, +1/8 per spell level.
+	Player &player = Players[missile._misource];
+	int duration = 8 * player.getCharacterLevel();
+	for (int i = missile._mispllvl; i > 0; i--)
+		duration += duration / 8;
+
+	// Recasting renews the running effect instead of stacking a second one.
+	for (Missile &other : Missiles) {
+		if (&other != &missile && other._mitype == MissileID::Etherealize && other._misource == missile._misource && !other._miDelFlag) {
+			other.duration = std::max(other.duration, duration);
+			missile._miDelFlag = true;
+			return;
+		}
+	}
+	missile.duration = duration;
+	player._pSpellFlags |= SpellFlag::Etherealize;
+}
+
 void AddFlameWaveControl(Missile &missile, AddMissileParameter &parameter)
 {
 	missile.var1 = parameter.dst.x;
@@ -3859,6 +3879,19 @@ void ProcessInfravision(Missile &missile)
 		missile._miDelFlag = true;
 		CalcPlrItemVals(player, true);
 	}
+}
+
+void ProcessEtherealize(Missile &missile)
+{
+	// Runs on every client, so all of them see the same immunity without a network message.
+	Player &player = Players[missile._misource];
+	missile.duration--;
+	if (missile.duration <= 0 || player.hasNoLife()) {
+		player._pSpellFlags &= ~SpellFlag::Etherealize;
+		missile._miDelFlag = true;
+		return;
+	}
+	player._pSpellFlags |= SpellFlag::Etherealize;
 }
 
 void ProcessApocalypse(Missile &missile)

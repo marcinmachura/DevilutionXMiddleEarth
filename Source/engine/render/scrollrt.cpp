@@ -445,6 +445,8 @@ void DrawPlayerIcons(const Surface &out, const Player &player, Point position, b
 		DrawPlayerIconHelper(out, MissileGraphicID::ManaShield, position, player, infraVision, lightTableIndex);
 	if (player.wReflections > 0)
 		DrawPlayerIconHelper(out, MissileGraphicID::Reflect, position + Displacement { 0, 16 }, player, infraVision, lightTableIndex);
+	if (HasAnyOf(player._pSpellFlags, SpellFlag::Etherealize) && GetMissileSpriteData(MissileGraphicID::Etherealize).sprites)
+		DrawPlayerIconHelper(out, MissileGraphicID::Etherealize, position, player, infraVision, lightTableIndex);
 }
 
 uint8_t GetPlayerOutlineColor(int id)

@@ -237,6 +237,7 @@ std::expected<MissileData::AddFn, std::string> ParseMissileAddFn(std::string_vie
 	if (value == "AddIdentify") return AddIdentify;
 	if (value == "AddWallControl") return AddWallControl;
 	if (value == "AddInfravision") return AddInfravision;
+	if (value == "AddEtherealize") return AddEtherealize;
 	if (value == "AddFlameWaveControl") return AddFlameWaveControl;
 	if (value == "AddNova") return AddNova;
 	if (value == "AddRage") return AddRage;
@@ -294,6 +295,7 @@ std::expected<MissileData::ProcessFn, std::string> ParseMissileProcessFn(std::st
 	if (value == "ProcessRhino") return ProcessRhino;
 	if (value == "ProcessWallControl") return ProcessWallControl;
 	if (value == "ProcessInfravision") return ProcessInfravision;
+	if (value == "ProcessEtherealize") return ProcessEtherealize;
 	if (value == "ProcessApocalypse") return ProcessApocalypse;
 	if (value == "ProcessFlameWaveControl") return ProcessFlameWaveControl;
 	if (value == "ProcessNova") return ProcessNova;

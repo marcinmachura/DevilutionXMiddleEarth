@@ -14,7 +14,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 1. Setup and tooling | done |
 | 2. Content in the mod | done |
 | 3. Engine support for the content | done |
-| 4. Still to port | 5 of 7 |
+| 4. Still to port | 6 of 7 |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -96,8 +96,11 @@ vanilla behavior is checked in `middleearth_test`.
 - [x] Thunder damage text (see section 2).
 - [x] Escape cast sound: `cast3.wav` as in the fork, added to the sound table
   as `CastMagic` (the file is in diabdat.mpq; vanilla dropped the entry).
-- [ ] Etherealize: the fork made it give timed physical immunity synced to other
-  players. Compare with current DevilutionX's Etherealize before porting.
+- [x] Etherealize: timed immunity to melee and arrows with the fork's duration
+  and shield icon (Scroll of Etherealize). Current DevilutionX already had the
+  immunity checks but nothing that switched them on. It is a timed missile, so
+  every client applies it without a network message; a player joining the
+  level mid-effect does not see it (matters only for player-vs-player).
 - [ ] Spell hotkeys and controller spell slots from the fork.
 - [x] Game modes: multiplayer only (Single Player hidden; solo play over
   loopback) and Diablo only (Hellfire is never loaded with the mod and the
@@ -118,7 +121,7 @@ Each item: play it with the mod on and note anything wrong.
 - [ ] Items: shop stock, drops, item graphics on floor and in inventory, sounds.
 - [ ] Holiness weapon stops monster healing; life steal monsters; Stone Curse
   immunity.
-- [ ] Spells: Thunder, Escape, Teleport in town; spellbook layout.
+- [ ] Spells: Thunder, Escape, Teleport in town, Etherealize scroll; spellbook layout.
 - [ ] Kill Morgoth: game continues.
 - [ ] Save, quit, load: hero, inventory and stash come back intact.
 - [ ] Nightmare and Hell difficulty.

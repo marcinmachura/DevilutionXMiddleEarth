@@ -451,6 +451,35 @@ TEST_F(MiddleEarthTest, GaladrielIsInTown)
 	FreeTownerGFX();
 }
 
+TEST_F(MiddleEarthTest, EtherealizeMakesThePlayerImmuneForATime)
+{
+	LoadMissileData();
+	Players.resize(1);
+	MyPlayerId = 0;
+	MyPlayer = &Players[MyPlayerId];
+	*MyPlayer = {};
+	MyPlayer->setCharacterLevel(10);
+	Missiles.clear();
+
+	Missile *missile = AddMissile({ 10, 10 }, { 10, 10 }, Direction::South, MissileID::Etherealize, TARGET_MONSTERS, *MyPlayer, 0, 2);
+	ASSERT_NE(missile, nullptr);
+	EXPECT_EQ(missile->duration, 101); // 80, +1/8 per spell level (as in the fork)
+	EXPECT_TRUE(HasAnyOf(MyPlayer->_pSpellFlags, SpellFlag::Etherealize));
+
+	// Recasting renews the running effect.
+	missile->duration = 5;
+	AddMissile({ 10, 10 }, { 10, 10 }, Direction::South, MissileID::Etherealize, TARGET_MONSTERS, *MyPlayer, 0, 2);
+	EXPECT_EQ(missile->duration, 101);
+
+	missile->duration = 2;
+	ProcessEtherealize(*missile);
+	EXPECT_TRUE(HasAnyOf(MyPlayer->_pSpellFlags, SpellFlag::Etherealize));
+	ProcessEtherealize(*missile);
+	EXPECT_FALSE(HasAnyOf(MyPlayer->_pSpellFlags, SpellFlag::Etherealize));
+	EXPECT_TRUE(missile->_miDelFlag);
+	Missiles.clear();
+}
+
 TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
 {
 	LoadCoreArchives();
@@ -460,7 +489,7 @@ TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
 	const std::string_view mods[] = { "middleearth" };
 	LoadModArchives(mods);
 
-	for (const char *file : { "objects\\book1.cel", "objects\\bshelf.cel", "objects\\urn.cel", "objects\\barrelex.cel" })
+	for (const char *file : { "objects\\book1.cel", "objects\\bshelf.cel", "objects\\urn.cel", "objects\\barrelex.cel", "missiles\\ethrshld.cl2" })
 		EXPECT_TRUE(FindAsset(file).ok()) << file;
 
 	constexpr std::string_view Filename = "txtdata\\sound\\effects.tsv";

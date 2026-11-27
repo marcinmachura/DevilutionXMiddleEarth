@@ -88,3 +88,14 @@ normal description (hover in inventory, shops, floor).
 To try: hover a Heavy Crossbow, a War Axe or a Short Staff.
 
 **Owner:**
+
+## Etherealize
+
+Scroll of Etherealize (from the fork) now works: for 8 game ticks per
+character level (plus 1/8 per spell level) monster melee attacks and arrows
+miss you, and a shield icon shows on your hero. It ends early on death and
+when you change level. Recasting renews it.
+
+To try: buy or find a Scroll of Etherealize, read it in a fight.
+
+**Owner:**
