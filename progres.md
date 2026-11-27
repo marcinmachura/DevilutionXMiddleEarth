@@ -131,14 +131,20 @@ Each item: play it with the mod on and note anything wrong.
 
 ## 6. Multiplayer
 
-- [ ] Game list identity: a loose (unpacked) mod still advertises vanilla
-  `DRTL`; Middle-earth games must not be joinable from vanilla or vice versa.
-- [ ] Reject players with a different mod version.
+- [ ] Joining must check mods: today the join check compares only game version
+  and shareware, so a vanilla player could join a Middle-earth game (upstream
+  has the same TODO in `selgame.cpp`). The game list id (`DRTL`) is cosmetic.
+- [ ] Reject players with a different mod version (packed mods carry a hash
+  that can be compared).
+- [ ] Note: non-debug builds refuse Multi Player with a loose mod that
+  overrides `.tsv`/`.lua` files, which Middle-earth does. Debug builds (what
+  `middleearth.sh` makes) allow it; a shareable build needs the packed mod
+  (section 7).
 - [ ] Two-player test over TCP (loopback first): monsters, drops, spells, saves.
 
 ## 7. Release
 
-- [ ] Asset rights and credits (owner decision).
+- [ ] Asset rights and credits: deferred by the owner until a public release.
 - [ ] `UNPACKED_MPQS` builds do not register mods yet.
 - [ ] Package the mod (packed archive) and test it on Linux.
 - [ ] Install notes: requirements (`diabdat.mpq`), supported modes, save policy,

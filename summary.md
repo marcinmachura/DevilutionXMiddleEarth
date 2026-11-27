@@ -8,6 +8,17 @@ was never committed. Work now continues on branch `middleearth` in
 `/home/mmachura/src/build-middleearth`. Commit after every checklist item.
 Sections below describe the lost state and are kept for its findings.
 
+### 2026-11-27 — porting done, next is playing it
+
+All of "still to port" in progres.md is done: mod rules file
+(`txtdata/mod_rules.tsv`: multiplayer only, Diablo only, full bow speed),
+the fork's boss names in text, item description lines, Thunder damage text,
+Escape's cast3 sound, and a working Etherealize. Owner decisions are recorded
+in progres.md; features the owner judges by playing are in
+[field-tests.md](field-tests.md). Open next: in-game checks (progres.md
+section 5), a mod-aware multiplayer join check, and packing the mod (needed
+for multiplayer outside debug builds).
+
 ### Paused 2026-11-26 — where to resume
 
 The mod content is ported and loads; it has only been smoke-tested to the
@@ -19,7 +30,7 @@ under each item in [progres.md](progres.md)):
   and floor graphics, class stats, spells (Thunder, Escape), dialogue and
   sound changes, object graphics, Tristram layout, Morgoth not ending the game.
 - Middle-earth NPC and class names, also in dialogue/quest/item text (owner's
-  request, beyond the fork). Boss names in lore text are unchanged.
+  request, beyond the fork). Boss names: see the 2026-11-27 note above.
 - Engine additions are all optional data columns/files/flags, empty or unused
   in vanilla tables; vanilla behavior is checked in `middleearth_test`.
 
