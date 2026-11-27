@@ -5,7 +5,7 @@ Porting the 2021-23 Middle-earth fork onto current DevilutionX as a mod
 supplies content: monsters, items, spells, text, art, sounds, names.
 Plan and background: [migration.md](migration.md). Handoff notes: [summary.md](summary.md).
 
-Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
+Build and play: `./middleearth.sh build`, then `./middleearth.sh run` (repository root).
 
 ## Where we are
 
@@ -38,8 +38,11 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
 
 - [x] Branch `middleearth`, out-of-tree build in `build-middleearth/`, test
   folder `me-testrun/` (does not touch real saves).
-- [x] `middleearth.sh build|run`; refuses to build if `devilutionx/` has
-  in-source build files.
+- [x] `middleearth.sh build|run|release` in the repository root (under git
+  since 2026-11-27); builds go next to the repository, and it refuses to
+  build if the repository has in-source build files.
+- [x] Code on GitHub: the owner's fork github.com/marcinmachura/DevilutionXMiddleEarth,
+  branch `middleearth`, checked out in `/home/mmachura/src/DevilutionXMiddleEarth`.
 - [x] `tools/middleearth/regenerate.sh` rebuilds every mod table from the fork
   reproducibly (see `tools/middleearth/README.md`).
 - [x] `middleearth_test`: checks the mod's data loads through the engine, assets

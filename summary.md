@@ -1,5 +1,10 @@
 # Middle-earth migration handoff
 
+**Since 2026-11-27 the work lives in `/home/mmachura/src/DevilutionXMiddleEarth`**,
+the owner's fork on GitHub (github.com/marcinmachura/DevilutionXMiddleEarth),
+branch `middleearth`. The older `/home/mmachura/src/devilutionx` checkout is
+no longer used. Builds stay next to the repository in `/home/mmachura/src`.
+
 Status as of 2026-11-26: **the port worktree was lost.** The directories
 `devilutionx-middleearth-port` and `devilutionx-middleearth-build` and the
 Copilot session snapshots referenced below no longer exist, and the work in them
@@ -40,13 +45,15 @@ How to work on it:
   `tools/middleearth/regenerate.sh ../DevilutionX-MiddleEarthMod`
   (reproducible; see `tools/middleearth/README.md`).
 - `smpq` (system package) packs the mod into `mods/middleearth.mpq`.
-- `/home/mmachura/src/middleearth.sh release` builds `middleearth.tar.gz`, a
-  copy-and-play package for another Linux PC (see progres.md section 7).
-- Quick build/run for the owner: `/home/mmachura/src/middleearth.sh build|run`
-  (outside the repo; refuses to run if devilutionx/ has in-source build files).
+- `./middleearth.sh release` (repository root) builds `../middleearth.tar.gz`,
+  a copy-and-play package for another Linux PC (see progres.md section 7).
+- Quick build/run for the owner: `./middleearth.sh build|run` (repository
+  root; builds go to `../build-middleearth*`; refuses to run if the repository
+  has in-source build files). `diabdat.mpq` sits in the repository root,
+  ignored by git.
 - Build: `cmake --build /home/mmachura/src/build-middleearth --target middleearth_test devilutionx -j 4`
   (Debug + ASan; `diabdat.mpq` is symlinked into the build dir for tests).
-  Never run cmake inside devilutionx/: an in-source build on 2026-11-26 deleted
+  Never run cmake inside the repository: an in-source build on 2026-11-26 deleted
   tracked assets and had to be cleaned up.
 - Run with the mod in a separate test folder (does not touch real saves):
   `ASAN_OPTIONS=detect_leaks=0 ./devilutionx --diablo --save-dir /home/mmachura/src/me-testrun/save --config-dir /home/mmachura/src/me-testrun/config`

@@ -4,6 +4,30 @@
 
 ---
 
+> **DevilutionX Middle-earth**
+>
+> This repository merges two projects:
+>
+> - [DevilutionX](https://github.com/diasurgical/devilutionX), the engine this
+>   fork follows; and
+> - [DevilutionX-MiddleEarthMod](https://github.com/DakkJaniels/DevilutionX-MiddleEarthMod),
+>   which is built from the original Middle-earth mod by V&K and serves as the
+>   reference for the content: monsters, items, spells, characters, story, art
+>   and sound.
+>
+> The Middle-earth content is a mod in [`mods/middleearth/`](mods/middleearth),
+> running on current DevilutionX; engine additions are optional data that leave
+> plain Diablo and Hellfire unchanged. It is played in multiplayer (Loopback
+> for solo play) with the Diablo game data.
+>
+> Build and play on Linux with `./middleearth.sh build` and
+> `./middleearth.sh run`; `./middleearth.sh release` packs a copy-and-play
+> `middleearth.tar.gz`. Progress: [progres.md](progres.md), things to judge
+> by playing: [field-tests.md](field-tests.md).
+>
+> Like DevilutionX, this repository contains no Diablo game data: you need your
+> own `DIABDAT.MPQ`.
+
 [![Discord Channel](https://img.shields.io/discord/518540764754608128?color=%237289DA&logo=discord&logoColor=%23FFFFFF)](https://discord.gg/devilutionx-518540764754608128)
 [![Downloads](https://img.shields.io/github/downloads/diasurgical/devilutionX/total.svg)](https://github.com/diasurgical/devilutionX/releases/latest)
 [![Codecov](https://codecov.io/gh/diasurgical/devilutionX/branch/master/graph/badge.svg)](https://codecov.io/gh/diasurgical/devilutionX)

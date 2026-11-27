@@ -4,7 +4,7 @@ Features where the code works but only playing can tell whether it feels
 right. For each: play it, then write your verdict under **Owner:** (keep,
 change how, or revert). Bugs go to the in-game checks in [progres.md](progres.md).
 
-Start the game with `/home/mmachura/src/middleearth.sh run`.
+Start the game with `./middleearth.sh run` in the repository root.
 
 ## Bow and crossbow speed
 
