@@ -205,6 +205,16 @@ TEST_F(MiddleEarthTest, LoadsBaseItemsIntoEngineSlots)
 	EXPECT_EQ(AllItemsList[IDI_SORCERER].iName, "Short Staff of Mana");
 }
 
+TEST_F(MiddleEarthTest, BaseItemsDescribeTheirBuiltInEffects)
+{
+	const auto described = std::count_if(AllItemsList.begin(), AllItemsList.end(),
+	    [](const ItemData &item) { return !item.description.empty(); });
+	EXPECT_EQ(described, 34);
+	EXPECT_EQ(AllItemsList[IDI_BARDSWORD].iName, "Heavy Crossbow");
+	EXPECT_EQ(AllItemsList[IDI_BARDSWORD].description, "Grants Haste & Harmony");
+	EXPECT_EQ(AllItemsList[IDI_GOLD].description, "");
+}
+
 TEST_F(MiddleEarthTest, ReusedHellfireSlotsAreAvailableInDiablo)
 {
 	const bool wasHellfire = gbIsHellfire;
@@ -455,6 +465,13 @@ TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
 		++checked;
 	}
 	EXPECT_GT(checked, 800);
+}
+
+TEST(MiddleEarthInactive, VanillaItemsHaveNoDescriptions)
+{
+	LoadItemData();
+	for (const ItemData &item : AllItemsList)
+		EXPECT_EQ(item.description, "") << item.iName;
 }
 
 TEST(MiddleEarthInactive, VanillaHasNoModRules)

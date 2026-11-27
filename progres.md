@@ -12,9 +12,9 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | Area | Status |
 | --- | --- |
 | 1. Setup and tooling | done |
-| 2. Content in the mod | done (2 small gaps) |
+| 2. Content in the mod | done (1 small gap) |
 | 3. Engine support for the content | done |
-| 4. Still to port | 2 of 7 |
+| 4. Still to port | 3 of 7 |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -67,8 +67,9 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
 - [x] **Objects:** urns instead of barrels, book and bookshelf graphics.
 - [x] **Morgoth:** killing him does not end the game (as in the fork).
 - [x] **Saves:** own `.mesv` save files, never mixed with vanilla saves.
-- [ ] **Gap:** the fork's extra item description lines (`ItemPanelList`, e.g.
-  "Grants Haste & Harmony") are not shown yet.
+- [x] **Item description lines:** the fork's `ItemPanelList` (34 base items,
+  e.g. "Grants Haste & Harmony") via a new optional itemdat `description`
+  column, shown in the item's description.
 - [ ] **Gap:** Thunder shows no damage text in the spellbook (the fork shows
   6 to (2 + level) x 3).
 
@@ -91,7 +92,7 @@ vanilla behavior is checked in `middleearth_test`.
 
 ## 4. Still to port
 
-- [ ] Item description lines (see gap in section 2).
+- [x] Item description lines (see section 2).
 - [ ] Thunder damage text (see gap in section 2).
 - [ ] Escape cast sound: the fork used `cast3.wav`, which the current sound
   table no longer has; Escape uses the Phasing sound for now.

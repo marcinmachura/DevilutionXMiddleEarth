@@ -76,3 +76,15 @@ want changed (or "keep"):
 Voice acting still says the vanilla names; only text changes.
 
 **Owner:**
+
+## Item description lines
+
+34 base items show the fork's extra line about their built-in effects, e.g.
+Heavy Crossbow "Grants Haste & Harmony" (Haste = fastest attack, Speed =
+faster, Swiftness = fast; Harmony = fastest hit recovery). The fork showed the
+line only while the item was held on the cursor; here it is in the item's
+normal description (hover in inventory, shops, floor).
+
+To try: hover a Heavy Crossbow, a War Axe or a Short Staff.
+
+**Owner:**

@@ -30,7 +30,7 @@ HEADER = [
     'id', 'dropRate', 'class', 'equipType', 'cursorGraphic', 'itemType', 'uniqueBaseItem', 'name',
     'shortName', 'minMonsterLevel', 'durability', 'minDamage', 'maxDamage', 'minArmor', 'maxArmor',
     'minStrength', 'minMagic', 'minDexterity', 'specialEffects', 'miscId', 'spell', 'usable', 'value',
-    'uniqueDropRate', 'diabloAvailable',
+    'uniqueDropRate', 'diabloAvailable', 'description',
 ]
 
 
@@ -69,8 +69,19 @@ def remap_from_diablo(i):
     return i
 
 
+def panel_texts(fork_items_cpp):
+    """The fork's ItemPanelList: {fork item index: extra description line}."""
+    body = re.search(r'ItemPanelData ItemPanelList\[\]\s*\{(.*?)\};', fork_items_cpp, re.S).group(1)
+    texts = {}
+    for idx, text in re.findall(r'\{\s*(\d+)\s*,\s*"([^"]*)"\s*\}', body):
+        if int(idx) != 0:
+            texts[int(idx)] = text[:1].upper() + text[1:]  # a few start in lower case
+    return texts
+
+
 def convert(raw_path, fork_src, root, out_path):
     fork_items_h = read(f'{fork_src}/itemdat.h')
+    descriptions = panel_texts(read(f'{fork_src}/itemdat.cpp'))
     fork_spells_h = read(f'{fork_src}/spelldat.h')
     cur_items_cpp = read(f'{root}/Source/tables/itemdat.cpp')
     cur_spells_h = read(f'{root}/Source/tables/spelldat.h')
@@ -126,7 +137,7 @@ def convert(raw_path, fork_src, root, out_path):
             ITEM_TYPES[itype] if itype >= 0 else 'None', uniq_base[uid][len('UITYPE_'):], name,
             short, min_lvl, dur, min_dam, max_dam, min_ac, max_ac, min_str, min_mag, min_dex,
             effects(flags, i), misc[misc_id][len('IMISC_'):], spell(spell_id), str(bool(usable)).lower(),
-            value, udrop, 'true',
+            value, udrop, 'true', descriptions.get(i, ''),
         ]
 
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:

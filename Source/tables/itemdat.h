@@ -525,6 +525,8 @@ struct ItemData {
 	int16_t uniqueDropRate = -1;
 	/** @brief Overrides the built-in Diablo (non-Hellfire) availability of this item slot. */
 	std::optional<bool> diabloAvailable;
+	/** @brief Optional extra line shown in the item's description, e.g. its built-in effects. */
+	std::string description;
 };
 
 enum item_effect_type : int8_t {

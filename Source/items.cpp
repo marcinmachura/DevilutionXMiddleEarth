@@ -1869,6 +1869,11 @@ void PrintItemMisc(const Item &item)
 void PrintItemInfo(const Item &item)
 {
 	PrintItemMisc(item);
+	if (item.IDidx >= 0 && static_cast<size_t>(item.IDidx) < AllItemsList.size()) {
+		const std::string &description = AllItemsList[item.IDidx].description;
+		if (!description.empty())
+			AddItemInfoBoxString(_(description));
+	}
 	uint8_t str = item._iMinStr;
 	uint8_t dex = item._iMinDex;
 	uint8_t mag = item._iMinMag;

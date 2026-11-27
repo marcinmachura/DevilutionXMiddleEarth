@@ -603,6 +603,7 @@ void LoadItemDatFromFile(DataFile &dataFile, std::string_view filename, int32_t 
 		reader.readInt("value", item.iValue);
 		reader.readOptionalInt("uniqueDropRate", item.uniqueDropRate);
 		reader.readOptionalBool("diabloAvailable", item.diabloAvailable);
+		reader.readString("description", item.description);
 
 		item.iMappingId = currentMappingId;
 		const auto [it, inserted] = ItemMappingIdsToIndices.emplace(item.iMappingId, static_cast<int16_t>(AllItemsList.size()) - 1);
