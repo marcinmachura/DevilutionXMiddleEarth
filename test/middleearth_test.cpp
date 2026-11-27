@@ -21,6 +21,7 @@
 #include "mods/mod_rules.h"
 #include "levels/dun_tile_data.hpp"
 #include "levels/town_data.h"
+#include "missiles.h"
 #include "monster.h"
 #include "objects.h"
 #include "towners.h"
@@ -347,6 +348,21 @@ TEST_F(MiddleEarthTest, ThunderAndEscapeSpells)
 	EXPECT_EQ(escape.staffCost(), 3000); // needs more than 8 bits of tens
 	EXPECT_EQ(escape.sMissiles[0], MissileID::TownPortal);
 	EXPECT_EQ(escape.sMissiles[1], MissileID::Teleport);
+}
+
+TEST_F(MiddleEarthTest, ThunderShowsTheDamageOfItsThreeBolts)
+{
+	Players.resize(1);
+	MyPlayerId = 0;
+	MyPlayer = &Players[MyPlayerId];
+	*MyPlayer = {};
+	MyPlayer->setCharacterLevel(10);
+	const DamageRange thunder = GetDamageAmt(SpellID::Rage, 1);
+	EXPECT_EQ(thunder.min, 6);
+	EXPECT_EQ(thunder.max, 36);
+	const DamageRange lightning = GetDamageAmt(SpellID::Lightning, 1);
+	EXPECT_EQ(lightning.min, 2);
+	EXPECT_EQ(lightning.max, 12);
 }
 
 TEST_F(MiddleEarthTest, DialogueUsesMiddleEarthNames)

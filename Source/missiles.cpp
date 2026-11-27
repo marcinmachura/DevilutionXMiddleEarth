@@ -882,6 +882,12 @@ DamageRange GetDamageAmt(SpellID spell, int spellLevel)
 
 	const Player &myPlayer = *MyPlayer;
 
+	// A spell made of several Lightning missiles (Middle-earth's Thunder) shows their total damage.
+	const auto &missiles = GetSpellData(spell).sMissiles;
+	const auto lightnings = static_cast<int>(std::count(std::begin(missiles), std::end(missiles), MissileID::LightningControl));
+	if (lightnings > 1)
+		return { 2 * lightnings, (2 + myPlayer.getCharacterLevel()) * lightnings };
+
 	switch (spell) {
 	case SpellID::Firebolt: {
 		const int min = (myPlayer._pMagic / 8) + spellLevel + 1;

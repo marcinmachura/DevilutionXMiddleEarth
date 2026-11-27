@@ -12,9 +12,9 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | Area | Status |
 | --- | --- |
 | 1. Setup and tooling | done |
-| 2. Content in the mod | done (1 small gap) |
+| 2. Content in the mod | done |
 | 3. Engine support for the content | done |
-| 4. Still to port | 3 of 7 |
+| 4. Still to port | 4 of 7 |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -70,8 +70,8 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
 - [x] **Item description lines:** the fork's `ItemPanelList` (34 base items,
   e.g. "Grants Haste & Harmony") via a new optional itemdat `description`
   column, shown in the item's description.
-- [ ] **Gap:** Thunder shows no damage text in the spellbook (the fork shows
-  6 to (2 + level) x 3).
+- [x] **Thunder damage text:** the spellbook shows 6 to (2 + level) x 3, as in
+  the fork (any spell made of several Lightning missiles shows their total).
 
 ## 3. Engine support for the content
 
@@ -93,7 +93,7 @@ vanilla behavior is checked in `middleearth_test`.
 ## 4. Still to port
 
 - [x] Item description lines (see section 2).
-- [ ] Thunder damage text (see gap in section 2).
+- [x] Thunder damage text (see section 2).
 - [ ] Escape cast sound: the fork used `cast3.wav`, which the current sound
   table no longer has; Escape uses the Phasing sound for now.
 - [ ] Etherealize: the fork made it give timed physical immunity synced to other
