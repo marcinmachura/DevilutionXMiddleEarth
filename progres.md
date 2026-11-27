@@ -16,7 +16,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 3. Engine support for the content | done |
 | 4. Still to port | done |
 | 5. In-game testing | 1 of 12 |
-| 6. Multiplayer | 3 of 4 (two-player test open) |
+| 6. Multiplayer | done |
 | 7. Release | 2 of 6 |
 
 The mod loads and starts, and Galadriel was confirmed in town by the owner
@@ -117,7 +117,8 @@ Each item: play it with the mod on and note anything wrong.
 
 - [x] Town: all NPCs present (Galadriel confirmed by the owner).
 - [ ] Town: talk to every NPC, open each shop, check names and dialogue.
-- [ ] New hero of each class: names, stats, starting gear.
+- [ ] New hero of each class: names, stats, starting gear. (All three classes
+  were played in the 3-player test; names, stats and gear not checked yet.)
 - [ ] Dungeon levels 1-4: monsters look and sound right, urns break, books read.
 - [ ] Deeper levels and level 16: monster spawns, uniques and their drops.
 - [ ] Items: shop stock, drops, item graphics on floor and in inventory, sounds.
@@ -144,7 +145,8 @@ Each item: play it with the mod on and note anything wrong.
   (section 7), and `middleearth.sh run` uses the MPQ; `PackedModAllowsMultiplayer`
   checks no loose data files are active. (Non-debug builds refuse Multi Player
   with loose `.tsv`/`.lua` overrides.)
-- [ ] Two-player test over TCP (loopback first): monsters, drops, spells, saves.
+- [x] Multiplayer test: the owner played with 3 connected players, one hero of
+  each class, using the release package; it works (2026-11-27).
 
 ## 7. Release
 
