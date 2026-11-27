@@ -39,8 +39,9 @@ How to work on it:
 - Regenerate all mod tables from the fork:
   `tools/middleearth/regenerate.sh ../DevilutionX-MiddleEarthMod`
   (reproducible; see `tools/middleearth/README.md`).
-- `smpq` (needed to pack the mod into `mods/middleearth.mpq`) is unpacked
-  without root in `~/.local/opt/smpq`, launcher `~/.local/bin/smpq`.
+- `smpq` (system package) packs the mod into `mods/middleearth.mpq`.
+- `/home/mmachura/src/middleearth.sh release` builds `middleearth.tar.gz`, a
+  copy-and-play package for another Linux PC (see progres.md section 7).
 - Quick build/run for the owner: `/home/mmachura/src/middleearth.sh build|run`
   (outside the repo; refuses to run if devilutionx/ has in-source build files).
 - Build: `cmake --build /home/mmachura/src/build-middleearth --target middleearth_test devilutionx -j 4`

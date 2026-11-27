@@ -17,7 +17,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 4. Still to port | done |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 3 of 4 (two-player test open) |
-| 7. Release | 1 of 5 |
+| 7. Release | 2 of 6 |
 
 The mod loads and starts, and Galadriel was confirmed in town by the owner
 (2026-11-26). Next step: play through the checks in section 5.
@@ -153,10 +153,19 @@ Each item: play it with the mod on and note anything wrong.
 - [x] Package the mod: the build packs `mods/middleearth.mpq` (3.8 MB) when
   `smpq` is found, with the loose copy staged outside `mods/`;
   `middleearth.sh run` uses it, and the game starts with it (2026-11-27).
-  `smpq` is unpacked without root in `~/.local/opt/smpq` with a launcher in
-  `~/.local/bin/smpq`. Hellfire and the base assets are now packed as well.
-- [ ] Install notes: requirements (`diabdat.mpq`), supported modes, save policy,
-  credits.
+  Needs `smpq` (installed by the owner). Hellfire and the base assets are now
+  packed as well.
+- [x] Copy-and-play package for another Linux PC: `middleearth.sh release`
+  makes an optimized build in `build-middleearth-release/` and
+  `middleearth.tar.gz` (~510 MB, mostly `diabdat.mpq`): the game,
+  `devilutionx.mpq`, `diabdat.mpq`, the packed mod (enabled), 13 bundled
+  libraries (SDL2, SDL2_image and its image libraries, libsodium,
+  libsamplerate; system, graphics and sound libraries are left to the PC),
+  `play.sh` (saves and settings stay in the folder) and `README.txt`.
+  Unpacked and started from a scratch folder on this PC (2026-11-27); not yet
+  tried on a second PC. Contains `diabdat.mpq`: private testing only.
+- [ ] Install notes for a public release: the package's `README.txt` covers
+  starting, multiplayer-only and saves; credits and the asset question remain.
 - [ ] Optional: Android and other platforms.
 
 ## Dropped from the earlier checklist
