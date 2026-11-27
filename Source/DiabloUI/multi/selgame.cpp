@@ -1,5 +1,7 @@
 #include "DiabloUI/multi/selgame.h"
 
+#include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -29,6 +31,7 @@
 #include "engine/render/text_render.hpp"
 #include "levels/gendung.h"
 #include "menu.h"
+#include "mods/mod_identity.h"
 #include "multi.h"
 #include "options.h"
 #include "storm/storm_net.hpp"
@@ -88,17 +91,27 @@ void selgame_Free()
 	selgame_FreeVectors();
 }
 
+static bool HasSameMods(const GameData &data)
+{
+	const std::array<uint8_t, 3> own = GetActiveModsFingerprint();
+	return std::equal(own.begin(), own.end(), data.modsFingerprint);
+}
+
 bool IsGameCompatible(const GameData &data)
 {
-	// TODO GetGameId is now only used cosmetic (gamelist icon), we need to check the enabled mods in addition to the below check
+	// GetGameId is only cosmetic (gamelist icon); the mods are compared by fingerprint.
 	return data.versionMajor == PROJECT_VERSION_MAJOR
 	    && data.versionMinor == PROJECT_VERSION_MINOR
 	    && data.versionPatch == PROJECT_VERSION_PATCH
-	    && data.isSpawn == (gbIsSpawn ? 1 : 0);
+	    && data.isSpawn == (gbIsSpawn ? 1 : 0)
+	    && HasSameMods(data);
 }
 
 static std::string GetErrorMessageIncompatibility(const GameData &data)
 {
+	if (!HasSameMods(data)) {
+		return std::string(_("The host is running different mods or mod versions."));
+	}
 	if (data.isSpawn != (gbIsSpawn ? 1 : 0)) {
 		if (data.isSpawn)
 			return std::string(_("The host is running the shareware edition."));

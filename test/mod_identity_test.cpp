@@ -297,6 +297,43 @@ TEST(ModIdentity, LooseModsNeverUseVanillaSaveNamespace)
 	EXPECT_TRUE(GetActiveModSaveExtension().empty());
 }
 
+TEST(ModIdentity, ModsFingerprintIgnoresBuiltinsAndTellsModsApart)
+{
+	constexpr std::array<uint8_t, 3> None {};
+	ClearModIdentifiers();
+	EXPECT_EQ(GetActiveModsFingerprint(), None);
+
+	// Built-in mods (no MPQ, no loose folder) keep games compatible with plain builds.
+	RegisterBuiltinModIdentifier("clock");
+	RegisterBuiltinModIdentifier("hf");
+	EXPECT_EQ(GetActiveModsFingerprint(), None);
+
+	// A loose mod is identified by name.
+	RegisterLooseMod("middleearth", "mesv");
+	const std::array<uint8_t, 3> loose = GetActiveModsFingerprint();
+	EXPECT_NE(loose, None);
+	ClearModIdentifiers();
+	RegisterLooseMod("othermod", "");
+	EXPECT_NE(GetActiveModsFingerprint(), loose);
+
+	// A packed mod is identified by name and content: another version differs.
+	ClearModIdentifiers();
+	ModIdentifier packed;
+	packed.name = "middleearth";
+	packed.hash.fill(0x11);
+	packed.whitelisted = false;
+	ActiveModIdentifiers.push_back(packed);
+	const std::array<uint8_t, 3> v1 = GetActiveModsFingerprint();
+	EXPECT_NE(v1, None);
+	EXPECT_NE(v1, loose);
+	ActiveModIdentifiers.back().hash[0] = 0x12;
+	EXPECT_NE(GetActiveModsFingerprint(), v1);
+	ActiveModIdentifiers.back().hash[0] = 0x11;
+	EXPECT_EQ(GetActiveModsFingerprint(), v1);
+
+	ClearModIdentifiers();
+}
+
 TEST(ModIdentity, OrderModsDependenciesFirst)
 {
 	const std::vector<ModDependency> mods = {

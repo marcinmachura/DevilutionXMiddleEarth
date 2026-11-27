@@ -208,6 +208,36 @@ std::string_view GetActiveModSaveExtension()
 	return result;
 }
 
+std::array<uint8_t, 3> GetActiveModsFingerprint()
+{
+	std::vector<uint8_t> input;
+	const auto append = [&input](std::string_view text) {
+		input.insert(input.end(), text.begin(), text.end());
+		input.push_back(0);
+	};
+	for (const ModIdentifier &mod : ActiveModIdentifiers) {
+		const bool builtin = mod.whitelisted && std::all_of(mod.hash.begin(), mod.hash.end(), [](uint8_t b) { return b == 0; });
+		if (builtin)
+			continue;
+		append(mod.name);
+		input.insert(input.end(), mod.hash.begin(), mod.hash.end());
+	}
+	for (const LooseModSaveNamespace &mod : ActiveLooseMods) {
+		append("loose");
+		append(mod.name);
+	}
+
+	std::array<uint8_t, 3> fingerprint {};
+	if (input.empty())
+		return fingerprint;
+	std::array<uint8_t, 32> hash;
+	picosha2::hash256(input.begin(), input.end(), hash.begin(), hash.end());
+	std::copy_n(hash.begin(), fingerprint.size(), fingerprint.begin());
+	if (fingerprint == std::array<uint8_t, 3> {})
+		fingerprint[2] = 1; // zero means "no mods"
+	return fingerprint;
+}
+
 std::vector<std::string> OrderModsByDependencies(const std::vector<ModDependency> &mods)
 {
 	std::vector<std::string> ordered;

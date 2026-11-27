@@ -14,7 +14,12 @@ struct GameData {
 	 * (edition + version + mod config), unlike `programid` which is now cosmetic branding.
 	 */
 	uint8_t isSpawn;
-	uint8_t reserved[3];
+	/**
+	 * Fingerprint of the host's active packed and loose mods (see GetActiveModsFingerprint()),
+	 * part of the join-compatibility identity. All zero without such mods, as in builds that
+	 * still call these bytes reserved.
+	 */
+	uint8_t modsFingerprint[3];
 	/** Branding id (e.g. "DRTL"/"HRTL"/"DXMD") for display only. A mod may change it via its manifest. */
 	uint32_t programid;
 	uint8_t versionMajor;

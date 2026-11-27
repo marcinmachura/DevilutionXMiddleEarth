@@ -5,6 +5,8 @@
  */
 #include "multi.h"
 
+#include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -29,6 +31,7 @@
 #include "engine/world_tile.hpp"
 #include "game_mode.hpp"
 #include "menu.h"
+#include "mods/mod_identity.h"
 #include "monster.h"
 #include "msg.h"
 #include "nthread.h"
@@ -601,6 +604,8 @@ void InitGameInfo()
 
 	sgGameInitInfo.size = sizeof(sgGameInitInfo);
 	sgGameInitInfo.isSpawn = gbIsSpawn ? 1 : 0;
+	const std::array<uint8_t, 3> modsFingerprint = GetActiveModsFingerprint();
+	std::copy(modsFingerprint.begin(), modsFingerprint.end(), sgGameInitInfo.modsFingerprint);
 	sgGameInitInfo.programid = GetGameId();
 	sgGameInitInfo.versionMajor = PROJECT_VERSION_MAJOR;
 	sgGameInitInfo.versionMinor = PROJECT_VERSION_MINOR;

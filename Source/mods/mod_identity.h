@@ -170,6 +170,15 @@ void RegisterBuiltinModIdentifier(std::string_view name);
  */
 [[nodiscard]] std::string_view GetActiveModSaveExtension();
 
+/**
+ * @brief Short fingerprint of the active mods, compared when joining a multiplayer game.
+ *
+ * Covers every packed mod (name and MPQ hash, in load order) and every loose-directory mod
+ * (name). Built-in mods, which resolve purely from core archives, are left out, so the
+ * fingerprint is all zero when no other mod is active.
+ */
+[[nodiscard]] DVL_API_FOR_TEST std::array<uint8_t, 3> GetActiveModsFingerprint();
+
 /** @brief A mod name paired with the names of the mods it declares as required. */
 struct ModDependency {
 	std::string name;
