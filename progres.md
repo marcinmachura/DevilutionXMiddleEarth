@@ -61,6 +61,9 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
 - [x] **Text and sound:** 13 changed speeches, 22 sound changes; NPC names also
   used in dialogue, quest log and item names (owner's request, beyond the fork).
   Voice audio still says the vanilla names.
+- [x] **Bosses:** Morgoth, Sauron (Lazarus) and Bert (the Butcher) named as in
+  the fork also in dialogue and quest log; names the fork kept are listed in
+  field-tests.md for the owner.
 - [x] **Objects:** urns instead of barrels, book and bookshelf graphics.
 - [x] **Morgoth:** killing him does not end the game (as in the fork).
 - [x] **Saves:** own `.mesv` save files, never mixed with vanilla saves.

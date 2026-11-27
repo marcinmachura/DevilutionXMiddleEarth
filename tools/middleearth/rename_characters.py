@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Use the Middle-earth NPC names in dialogue, quest names and item names.
+"""Use the Middle-earth NPC and boss names in dialogue, quest names and item names.
 
-The fork renamed the Tristram NPCs (Source/towners.cpp) but left the dialogue mentioning the
-vanilla names. At the owner's request the port also renames them in text. Boss names (Lazarus,
-Diablo, the Butcher) are left alone: the surrounding lore is Diablo's own and does not survive
-a plain substitution.
+The fork renamed the Tristram NPCs (Source/towners.cpp) and some bosses (its monster tables:
+Diablo is Morgoth, Lazarus is Sauron the Abhorred, the Butcher is Bert) but left the dialogue
+mentioning the vanilla names. At the owner's request the port also renames them in text.
+Bosses the fork did not rename (Leoric, Zhar, Gharbad...) are listed in field-tests.md for the
+owner to decide.
 
 Usage: rename_characters.py <mod-txtdata-dir> <current questdat.tsv>
   Rewrites <mod>/text/textdat.tsv and <mod>/items/itemdat.tsv in place and writes
@@ -30,6 +31,11 @@ PHRASES = [
     ('Gillian the Barmaid', 'Rosie Cotton'),
     ('Wirt the Peg-legged boy', 'Gollum the Wicked'),
     ('Farnham the Drunk', 'Grima son of Galmod'),
+    # Bosses, as named in the fork's monster tables.
+    ('Arch-Bishop Lazarus', 'Sauron the Abhorred'),
+    ('Archbishop Lazarus', 'Sauron the Abhorred'),
+    ('The Butcher', 'Bert'),
+    ('the Butcher', 'Bert'),
 ]
 NAMES = {
     'Griswold': 'Celebrimbor',
@@ -40,6 +46,9 @@ NAMES = {
     'Adria': 'Galadriel',
     'Gillian': 'Rosie',
     'Wirt': 'Gollum',
+    'Lazarus': 'Sauron',
+    'Butcher': 'Bert',
+    'Diablo': 'Morgoth',
 }
 # "the Herb-Master" must be capitalised where a sentence or line starts.
 SENTENCE_START = re.compile(r'(^|[.!?]\s+|\x00\s*|"\s*|-\s+)the Herb-Master')

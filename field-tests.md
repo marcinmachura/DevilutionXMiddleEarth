@@ -41,3 +41,38 @@ To try: in Settings -> Mods, enable Hellfire too, restart; the game should
 still be plain Diablo with Middle-earth content.
 
 **Owner:**
+
+## Boss names
+
+Renamed as in the fork (its monster tables), now also in dialogue and the
+quest log:
+
+| Vanilla | Middle-earth |
+| --- | --- |
+| Diablo | Morgoth (Morgoth Bauglir as a monster) |
+| Arch-Bishop Lazarus | Sauron the Abhorred (Sauron in dialogue) |
+| The Butcher | Bert |
+| Red Vex | The Mouth of Sauron (no dialogue) |
+| Black Jade | Khamul (no dialogue) |
+
+The fork kept these Diablo names. Write a Middle-earth name next to any you
+want changed (or "keep"):
+
+| Name | Where it appears | Owner |
+| --- | --- | --- |
+| Skeleton King / King Leoric | boss, quest "The Curse of King Leoric", 14 lines of dialogue | |
+| Prince Albrecht | 3 lines of dialogue | |
+| Zhar the Mad | boss, quest, dialogue | |
+| Gharbad the Weak | boss, quest, dialogue | |
+| Snotspill | boss, dialogue | |
+| Lachdanan | boss, quest, dialogue | |
+| Warlord of Blood | boss, quest, dialogue | |
+| Mephisto, Baal (Prime Evils) | lore dialogue | |
+| Horadrim | lore dialogue (11 lines) | |
+| "Lord of Terror" (Morgoth's title) | 12 lines | |
+| Soulstone | lore dialogue | |
+| Tristram (the village) | dialogue (14 lines); town warps already Middle-earth | |
+
+Voice acting still says the vanilla names; only text changes.
+
+**Owner:**

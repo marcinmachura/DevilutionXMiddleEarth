@@ -376,7 +376,7 @@ TEST_F(MiddleEarthTest, CharactersUseMiddleEarthNames)
 TEST_F(MiddleEarthTest, DialogueUsesMiddleEarthNpcNames)
 {
 	for (const Speech &speech : Speeches) {
-		for (const std::string_view name : { "Griswold", "Pepin", "Ogden", "Cain", "Farnham", "Adria", "Gillian", "Wirt" })
+		for (const std::string_view name : { "Griswold", "Pepin", "Ogden", "Cain", "Farnham", "Adria", "Gillian", "Wirt", "Lazarus", "Diablo", "Butcher" })
 			EXPECT_EQ(speech.txtstr.find(name), std::string::npos) << name << " in: " << speech.txtstr.substr(0, 60);
 	}
 	EXPECT_EQ(AllItemsList[IDI_GRISWOLD].iName, "Celebrimbor's Edge");
