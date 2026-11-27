@@ -16,8 +16,8 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 3. Engine support for the content | done |
 | 4. Still to port | done |
 | 5. In-game testing | 1 of 12 |
-| 6. Multiplayer | 0 of 3 |
-| 7. Release | 0 of 5 |
+| 6. Multiplayer | 2 of 3 (two-player test open) |
+| 7. Release | 0 of 5 (packing written, untested) |
 
 The mod loads and starts, and Galadriel was confirmed in town by the owner
 (2026-11-26). Next step: play through the checks in section 5.
@@ -131,22 +131,28 @@ Each item: play it with the mod on and note anything wrong.
 
 ## 6. Multiplayer
 
-- [ ] Joining must check mods: today the join check compares only game version
-  and shareware, so a vanilla player could join a Middle-earth game (upstream
-  has the same TODO in `selgame.cpp`). The game list id (`DRTL`) is cosmetic.
-- [ ] Reject players with a different mod version (packed mods carry a hash
-  that can be compared).
+- [x] Joining checks mods: the host's game data carries a fingerprint of its
+  packed mods (name + MPQ hash) and loose mods (name) in three formerly
+  reserved bytes; a joiner with different mods gets "The host is running
+  different mods or mod versions." Built-in mods (Hellfire, clock...) are left
+  out, so vanilla games stay compatible with upstream. Limitation: the joiner
+  checks, so an upstream client of the same version could still join.
+  Games show as `MERT` in the game list (cosmetic).
+- [x] Different mod versions are rejected: a packed mod's fingerprint includes
+  its MPQ hash. (Loose mods are compared by name only.)
 - [ ] Note: non-debug builds refuse Multi Player with a loose mod that
   overrides `.tsv`/`.lua` files, which Middle-earth does. Debug builds (what
-  `middleearth.sh` makes) allow it; a shareable build needs the packed mod
-  (section 7).
+  `middleearth.sh` makes) allow it; the packed mod (section 7) fixes this.
 - [ ] Two-player test over TCP (loopback first): monsters, drops, spells, saves.
 
 ## 7. Release
 
 - [ ] Asset rights and credits: deferred by the owner until a public release.
 - [ ] `UNPACKED_MPQS` builds do not register mods yet.
-- [ ] Package the mod (packed archive) and test it on Linux.
+- [ ] Package the mod: the build packs `mods/middleearth.mpq` when `smpq` is
+  installed (loose copy staged outside `mods/`), and `middleearth.sh run`
+  uses it. Waiting for the owner to install `smpq` (`sudo apt install smpq`)
+  to try it.
 - [ ] Install notes: requirements (`diabdat.mpq`), supported modes, save policy,
   credits.
 - [ ] Optional: Android and other platforms.
