@@ -14,7 +14,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 1. Setup and tooling | done |
 | 2. Content in the mod | done |
 | 3. Engine support for the content | done |
-| 4. Still to port | 6 of 7 |
+| 4. Still to port | done |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -101,7 +101,9 @@ vanilla behavior is checked in `middleearth_test`.
   immunity checks but nothing that switched them on. It is a timed missile, so
   every client applies it without a network message; a player joining the
   level mid-effect does not see it (matters only for player-vs-player).
-- [ ] Spell hotkeys and controller spell slots from the fork.
+- [x] Spell hotkeys and controller spell slots: the fork's only change
+  (`e7d73ddb`) fixed a loop over 8 instead of 4 controller spell slots;
+  current DevilutionX already loops over 4. Nothing to port.
 - [x] Game modes: multiplayer only (Single Player hidden; solo play over
   loopback) and Diablo only (Hellfire is never loaded with the mod and the
   startup Diablo/Hellfire choice is skipped). Hellfire's extra classes are
