@@ -56,6 +56,9 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
   item cursor sheet (267 frames) and 61 floor animation changes.
 - [x] **Classes:** Warrior/Rogue/Sorcerer stats; names Dunadan, Noldo, Istar.
   Starting gear uses the same slots, which now hold Middle-earth items.
+  Rebased onto the fork's master on 2026-11-27, which added a
+  `classAvailabilityFlags` row to class files; the mod's copies carry the
+  vanilla values.
 - [x] **Spells:** Thunder (in Flame Wave's spellbook place), Escape, Teleport in
   town, Resurrect, Blood Star and other value changes.
 - [x] **Town:** NPC names (Celebrimbor, Barliman, Gandalf, Galadriel, Rosie,
