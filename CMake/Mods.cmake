@@ -53,17 +53,43 @@ add_trim_target(hellfire_trim_assets
 file(GLOB_RECURSE middleearth_mod RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/mods/middleearth"
   CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mods/middleearth/*")
 
+# When packing, the loose copy is only a staging area outside mods/: a loose
+# mods/middleearth/ folder next to the game would override the MPQ, and loose
+# data files rule out multiplayer in non-debug builds.
+if(BUILD_MOD_MPQS)
+  set(MIDDLEEARTH_STAGING_DIR "${CMAKE_CURRENT_BINARY_DIR}/mod-staging/middleearth")
+  file(REMOVE_RECURSE "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth")
+else()
+  set(MIDDLEEARTH_STAGING_DIR "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth")
+endif()
+
 copy_files(
   FILES ${middleearth_mod}
   SRC_PREFIX "mods/middleearth/"
-  OUTPUT_DIR "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth"
+  OUTPUT_DIR "${MIDDLEEARTH_STAGING_DIR}"
   OUTPUT_VARIABLE MIDDLEEARTH_OUTPUT_FILES)
 add_trim_target(middleearth_trim_assets
-  ROOT_FOLDER "${DEVILUTIONX_MODS_OUTPUT_DIRECTORY}/middleearth"
+  ROOT_FOLDER "${MIDDLEEARTH_STAGING_DIR}"
   CURRENT_FILES ${middleearth_mod})
 add_custom_target(middleearth_copied_assets DEPENDS ${MIDDLEEARTH_OUTPUT_FILES})
 add_dependencies(middleearth_copied_assets middleearth_trim_assets)
 add_dependencies(libdevilutionx middleearth_copied_assets)
+
+if(BUILD_MOD_MPQS)
+  set(MIDDLEEARTH_MPQ "${DEVILUTIONX_MODS_MPQ_DIRECTORY}/middleearth.mpq")
+  add_custom_command(
+    COMMENT "Building middleearth.mpq"
+    OUTPUT "${MIDDLEEARTH_MPQ}"
+    COMMAND ${CMAKE_COMMAND} -E remove -f "${MIDDLEEARTH_MPQ}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${DEVILUTIONX_MODS_MPQ_DIRECTORY}"
+    COMMAND ${SMPQ} -A -M 1 -C BZIP2 -c "${MIDDLEEARTH_MPQ}" ${middleearth_mod}
+    WORKING_DIRECTORY "${MIDDLEEARTH_STAGING_DIR}"
+    DEPENDS ${MIDDLEEARTH_OUTPUT_FILES}
+    VERBATIM)
+  add_custom_target(middleearth_mpq DEPENDS "${MIDDLEEARTH_MPQ}")
+  add_dependencies(middleearth_mpq middleearth_copied_assets)
+  add_dependencies(libdevilutionx middleearth_mpq)
+endif()
 
 if(BUILD_MOD_MPQS)
   set(HELLFIRE_MPQ "${DEVILUTIONX_MODS_MPQ_DIRECTORY}/hf.mpq")
