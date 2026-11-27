@@ -23,6 +23,7 @@ set(libdevilutionx_SRCS
   minitext.cpp
   missiles.cpp
   movie.cpp
+  mods/mod_rules.cpp
   msg.cpp
   nthread.cpp
   pfile.cpp

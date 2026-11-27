@@ -26,6 +26,7 @@
 #include "control/control_text_prompt.hpp"
 #include "effects.h"
 #include "engine/assets.hpp"
+#include "mods/mod_rules.h"
 #include "lua/lua_event.hpp"
 #include "lua/modules/audio.hpp"
 #include "lua/modules/floatingnumbers.hpp"
@@ -255,6 +256,13 @@ void LuaReloadActiveMods()
 
 	std::vector<std::string_view> modnames = GetOptions().Mods.GetActiveModList();
 	LoadModArchives(modnames);
+	LoadModRules();
+	if (GetModRules().diabloOnly && std::erase(modnames, std::string_view("hf")) != 0) {
+		LogInfo("An active mod is Diablo-only, not loading Hellfire");
+		UnloadModArchives();
+		LoadModArchives(modnames);
+		LoadModRules();
+	}
 
 	for (const std::string_view modname : modnames) {
 		const std::string packageName = StrCat("mods.", modname, ".init");

@@ -18,6 +18,7 @@
 #include "engine/load_clx.hpp"
 #include "engine/point.hpp"
 #include "game_mode.hpp"
+#include "mods/mod_rules.h"
 #include "utils/language.h"
 #include "utils/ui_fwd.h"
 
@@ -50,7 +51,9 @@ void MainmenuEsc()
 
 void MainmenuLoad(const char *name)
 {
-	vecMenuItems.push_back(std::make_unique<UiListItem>(_("Single Player"), MAINMENU_SINGLE_PLAYER));
+	// Mods meant for multiplayer only (e.g. Middle-earth) are played solo over loopback.
+	if (!GetModRules().multiplayerOnly)
+		vecMenuItems.push_back(std::make_unique<UiListItem>(_("Single Player"), MAINMENU_SINGLE_PLAYER));
 	vecMenuItems.push_back(std::make_unique<UiListItem>(_("Multi Player"), MAINMENU_MULTIPLAYER));
 	vecMenuItems.push_back(std::make_unique<UiListItem>(_("Settings"), MAINMENU_SETTINGS));
 	vecMenuItems.push_back(std::make_unique<UiListItem>(_("Support"), MAINMENU_SHOW_SUPPORT));

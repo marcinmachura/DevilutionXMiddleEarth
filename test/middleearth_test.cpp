@@ -18,6 +18,7 @@
 #include "game_mode.hpp"
 #include "items.h"
 #include "mods/mod_identity.h"
+#include "mods/mod_rules.h"
 #include "levels/dun_tile_data.hpp"
 #include "levels/town_data.h"
 #include "monster.h"
@@ -54,6 +55,7 @@ protected:
 		LoadObjectData();
 		LoadTownerData();
 		InitializeTristram();
+		LoadModRules();
 	}
 
 	void TearDown() override
@@ -70,6 +72,7 @@ protected:
 		LoadObjectData();
 		LoadTownerData();
 		InitializeTristram();
+		LoadModRules();
 	}
 };
 
@@ -394,6 +397,14 @@ TEST_F(MiddleEarthTest, TristramUsesMiddleEarthLayout)
 	EXPECT_EQ(*hell, "To the Pits of Angband");
 }
 
+TEST_F(MiddleEarthTest, IsMultiplayerAndDiabloOnlyWithFastBows)
+{
+	const ModRules &rules = GetModRules();
+	EXPECT_TRUE(rules.multiplayerOnly);
+	EXPECT_TRUE(rules.diabloOnly);
+	EXPECT_TRUE(rules.rangedAttackSpeedFromAllFlags);
+}
+
 TEST_F(MiddleEarthTest, GaladrielIsInTown)
 {
 	LoadCoreArchives();
@@ -444,6 +455,15 @@ TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
 		++checked;
 	}
 	EXPECT_GT(checked, 800);
+}
+
+TEST(MiddleEarthInactive, VanillaHasNoModRules)
+{
+	LoadModRules();
+	const ModRules &rules = GetModRules();
+	EXPECT_FALSE(rules.multiplayerOnly);
+	EXPECT_FALSE(rules.diabloOnly);
+	EXPECT_FALSE(rules.rangedAttackSpeedFromAllFlags);
 }
 
 TEST(MiddleEarthInactive, VanillaItemDataIsUnchanged)

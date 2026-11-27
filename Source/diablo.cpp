@@ -83,6 +83,7 @@
 #include "minitext.h"
 #include "missiles.h"
 #include "mods/mod_identity.h"
+#include "mods/mod_rules.h"
 #include "movie.h"
 #include "multi.h"
 #include "nthread.h"
@@ -1283,15 +1284,17 @@ void DiabloInit()
 	if (forceSpawn || *GetOptions().GameMode.shareware)
 		gbIsSpawn = true;
 
+	// A Diablo-only mod (e.g. Middle-earth) behaves as if --diablo was given.
+	const bool diabloOnly = forceDiablo || GetModRules().diabloOnly;
 	bool wasHellfireDiscovered = false;
-	if (!forceDiablo && !forceHellfire)
+	if (!diabloOnly && !forceHellfire)
 		wasHellfireDiscovered = (HaveHellfire() && *GetOptions().GameMode.gameMode == StartUpGameMode::Ask);
-	bool enableHellfire = forceHellfire || wasHellfireDiscovered;
-	if (!forceDiablo && *GetOptions().GameMode.gameMode == StartUpGameMode::Hellfire) { // Migrate legacy options
+	bool enableHellfire = !diabloOnly && (forceHellfire || wasHellfireDiscovered);
+	if (!diabloOnly && *GetOptions().GameMode.gameMode == StartUpGameMode::Hellfire) { // Migrate legacy options
 		GetOptions().GameMode.gameMode.SetValue(StartUpGameMode::Diablo);
 		enableHellfire = true;
 	}
-	if (forceDiablo || enableHellfire) {
+	if (diabloOnly || enableHellfire) {
 		GetOptions().Mods.SetHellfireEnabled(enableHellfire);
 	}
 

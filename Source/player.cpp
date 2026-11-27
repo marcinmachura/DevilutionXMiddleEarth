@@ -43,6 +43,7 @@
 #include "lua/lua_event.hpp"
 #include "minitext.h"
 #include "missiles.h"
+#include "mods/mod_rules.h"
 #include "monster.h"
 #include "nthread.h"
 #include "objects.h"
@@ -172,6 +173,23 @@ void ClearStateVariables(Player &player)
 	player.queuedSpell.spellLevel = 0;
 }
 
+int8_t MeleeSkippedAnimationFrames(ItemSpecialEffect flags, bool includesFirstFrame)
+{
+	// If the first frame is not included in vanilla, the skip logic for the first frame will not be executed.
+	// This will result in a different and slower attack speed.
+	if (HasAnyOf(flags, ItemSpecialEffect::FastestAttack)) {
+		// If the fastest attack logic is trigger frames in vanilla two frames are skipped, so missing the first frame reduces the skip logic by two frames.
+		return includesFirstFrame ? 4 : 2;
+	}
+	if (HasAnyOf(flags, ItemSpecialEffect::FasterAttack))
+		return includesFirstFrame ? 3 : 2;
+	if (HasAnyOf(flags, ItemSpecialEffect::FastAttack))
+		return includesFirstFrame ? 2 : 1;
+	if (HasAnyOf(flags, ItemSpecialEffect::QuickAttack))
+		return includesFirstFrame ? 1 : 0;
+	return 0;
+}
+
 void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 {
 	if (player._pInvincible && player.hasNoLife() && &player == MyPlayer) {
@@ -179,21 +197,7 @@ void StartAttack(Player &player, Direction d, bool includesFirstFrame)
 		return;
 	}
 
-	int8_t skippedAnimationFrames = 0;
-	const auto flags = player._pIFlags;
-
-	// If the first frame is not included in vanilla, the skip logic for the first frame will not be executed.
-	// This will result in a different and slower attack speed.
-	if (HasAnyOf(flags, ItemSpecialEffect::FastestAttack)) {
-		// If the fastest attack logic is trigger frames in vanilla two frames are skipped, so missing the first frame reduces the skip logic by two frames.
-		skippedAnimationFrames = includesFirstFrame ? 4 : 2;
-	} else if (HasAnyOf(flags, ItemSpecialEffect::FasterAttack)) {
-		skippedAnimationFrames = includesFirstFrame ? 3 : 2;
-	} else if (HasAnyOf(flags, ItemSpecialEffect::FastAttack)) {
-		skippedAnimationFrames = includesFirstFrame ? 2 : 1;
-	} else if (HasAnyOf(flags, ItemSpecialEffect::QuickAttack)) {
-		skippedAnimationFrames = includesFirstFrame ? 1 : 0;
-	}
+	const int8_t skippedAnimationFrames = MeleeSkippedAnimationFrames(player._pIFlags, includesFirstFrame);
 
 	auto animationFlags = AnimationDistributionFlags::ProcessAnimationPending;
 	if (player._pmode == PM_ATTACK)
@@ -214,7 +218,10 @@ void StartRangeAttack(Player &player, Direction d, WorldTileCoord cx, WorldTileC
 	int8_t skippedAnimationFrames = 0;
 	const auto flags = player._pIFlags;
 
-	if (!gbIsHellfire) {
+	if (GetModRules().rangedAttackSpeedFromAllFlags) {
+		// Middle-earth: bows and crossbows get the full melee attack speed table.
+		skippedAnimationFrames = MeleeSkippedAnimationFrames(flags, includesFirstFrame);
+	} else if (!gbIsHellfire) {
 		if (includesFirstFrame && HasAnyOf(flags, ItemSpecialEffect::QuickAttack | ItemSpecialEffect::FastAttack)) {
 			skippedAnimationFrames += 1;
 		}

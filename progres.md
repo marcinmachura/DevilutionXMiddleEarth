@@ -14,7 +14,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 1. Setup and tooling | done |
 | 2. Content in the mod | done (2 small gaps) |
 | 3. Engine support for the content | done |
-| 4. Still to port | 0 of 6 |
+| 4. Still to port | 2 of 7 |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -22,16 +22,17 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 The mod loads and starts, and Galadriel was confirmed in town by the owner
 (2026-11-26). Next step: play through the checks in section 5.
 
-Owner decisions still open:
+Owner decisions (answered 2026-11-27; things to judge by playing are in
+[field-tests.md](field-tests.md)):
 
-- **Bow speed:** the fork lets Fast/Faster/Fastest Attack speed up bows (its
-  crossbows carry those effects); current DevilutionX applies only Fast Attack.
-  Keep current rules or follow the fork?
-- **Game modes:** the fork allowed only Diablo, multiplayer (including loopback
-  for solo play), and only some classes. Restrict the same way, or allow
-  single player and Hellfire?
-- **Asset rights:** who owns the fork's art and sounds, and may they be shipped?
-- **Boss and lore dialogue:** keep Diablo's (Lazarus, Diablo, the Butcher) or rewrite?
+- **Bow speed:** follow the fork: Fast, Faster and Fastest Attack all speed up
+  bows and crossbows. Done (`rangedAttackSpeedFromAllFlags`); to be judged in play.
+- **Game modes:** multiplayer only (solo play over loopback), Diablo only, as in
+  the fork. Done (`multiplayerOnly`, `diabloOnly`).
+- **Asset rights:** ignored for internal testing; the owner will consult the
+  original authors and lawyers before any public release.
+- **Bosses:** rename them as in the Middle-earth mod; names not known from the
+  fork go to field-tests.md for the owner to decide.
 
 ## 1. Setup and tooling
 
@@ -82,6 +83,8 @@ vanilla behavior is checked in `middleearth_test`.
   Hellfire item slots usable in Diablo.
 - [x] Spells with three missiles; spellbook layout file; object display names;
   Tristram override file.
+- [x] Mod rules file `txtdata/mod_rules.tsv`: `multiplayerOnly`, `diabloOnly`,
+  `rangedAttackSpeedFromAllFlags`.
 
 ## 4. Still to port
 
@@ -92,7 +95,12 @@ vanilla behavior is checked in `middleearth_test`.
 - [ ] Etherealize: the fork made it give timed physical immunity synced to other
   players. Compare with current DevilutionX's Etherealize before porting.
 - [ ] Spell hotkeys and controller spell slots from the fork.
-- [ ] Game mode and class restrictions, once decided (see owner decisions).
+- [x] Game modes: multiplayer only (Single Player hidden; solo play over
+  loopback) and Diablo only (Hellfire is never loaded with the mod and the
+  startup Diablo/Hellfire choice is skipped). Hellfire's extra classes are
+  therefore not offered.
+- [x] Bow speed: Fast, Faster and Fastest Attack speed up bows and crossbows
+  like melee weapons.
 
 ## 5. In-game testing
 
