@@ -16,8 +16,8 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 3. Engine support for the content | done |
 | 4. Still to port | done |
 | 5. In-game testing | 1 of 12 |
-| 6. Multiplayer | 2 of 3 (two-player test open) |
-| 7. Release | 0 of 5 (packing written, untested) |
+| 6. Multiplayer | 3 of 4 (two-player test open) |
+| 7. Release | 1 of 5 |
 
 The mod loads and starts, and Galadriel was confirmed in town by the owner
 (2026-11-26). Next step: play through the checks in section 5.
@@ -140,19 +140,21 @@ Each item: play it with the mod on and note anything wrong.
   Games show as `MERT` in the game list (cosmetic).
 - [x] Different mod versions are rejected: a packed mod's fingerprint includes
   its MPQ hash. (Loose mods are compared by name only.)
-- [ ] Note: non-debug builds refuse Multi Player with a loose mod that
-  overrides `.tsv`/`.lua` files, which Middle-earth does. Debug builds (what
-  `middleearth.sh` makes) allow it; the packed mod (section 7) fixes this.
+- [x] Loose mod files no longer block Multi Player: the build now packs the mod
+  (section 7), and `middleearth.sh run` uses the MPQ; `PackedModAllowsMultiplayer`
+  checks no loose data files are active. (Non-debug builds refuse Multi Player
+  with loose `.tsv`/`.lua` overrides.)
 - [ ] Two-player test over TCP (loopback first): monsters, drops, spells, saves.
 
 ## 7. Release
 
 - [ ] Asset rights and credits: deferred by the owner until a public release.
 - [ ] `UNPACKED_MPQS` builds do not register mods yet.
-- [ ] Package the mod: the build packs `mods/middleearth.mpq` when `smpq` is
-  installed (loose copy staged outside `mods/`), and `middleearth.sh run`
-  uses it. Waiting for the owner to install `smpq` (`sudo apt install smpq`)
-  to try it.
+- [x] Package the mod: the build packs `mods/middleearth.mpq` (3.8 MB) when
+  `smpq` is found, with the loose copy staged outside `mods/`;
+  `middleearth.sh run` uses it, and the game starts with it (2026-11-27).
+  `smpq` is unpacked without root in `~/.local/opt/smpq` with a launcher in
+  `~/.local/bin/smpq`. Hellfire and the base assets are now packed as well.
 - [ ] Install notes: requirements (`diabdat.mpq`), supported modes, save policy,
   credits.
 - [ ] Optional: Android and other platforms.

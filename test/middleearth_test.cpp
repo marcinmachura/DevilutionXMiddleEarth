@@ -480,6 +480,17 @@ TEST_F(MiddleEarthTest, EtherealizeMakesThePlayerImmuneForATime)
 	Missiles.clear();
 }
 
+TEST_F(MiddleEarthTest, PackedModAllowsMultiplayer)
+{
+	bool packed = false;
+	for (const ModIdentifier &mod : ActiveModIdentifiers)
+		packed = packed || mod.name == "middleearth";
+	if (!packed)
+		GTEST_SKIP() << "mods/middleearth.mpq not built (smpq missing); the loose folder is in use";
+	EXPECT_FALSE(HasLooseLogicAssets());
+	EXPECT_NE(GetActiveModsFingerprint(), (std::array<uint8_t, 3> {}));
+}
+
 TEST_F(MiddleEarthTest, ObjectAndSoundFilesExist)
 {
 	LoadCoreArchives();
