@@ -62,8 +62,11 @@ Owner decisions (answered 2026-11-27; things to judge by playing are in
   used in dialogue, quest log and item names (owner's request, beyond the fork).
   Voice audio still says the vanilla names.
 - [x] **Bosses:** Morgoth, Sauron (Lazarus) and Bert (the Butcher) named as in
-  the fork also in dialogue and quest log; names the fork kept are listed in
-  field-tests.md for the owner.
+  the fork, also in dialogue and quest log. The bosses the fork kept got
+  Middle-earth names at the owner's request (King of the Dead, Baldor,
+  Alatar, Grishnakh, Snaga, Black Serpent; table in field-tests.md). Non-boss
+  lore names (Albrecht, Horadrim, Tristram...) are listed there for the owner.
+  Also fixed the fork's "allen Istar" typo (Fallen Istar).
 - [x] **Objects:** urns instead of barrels, book and bookshelf graphics.
 - [x] **Morgoth:** killing him does not end the game (as in the fork).
 - [x] **Saves:** own `.mesv` save files, never mixed with vanilla saves.

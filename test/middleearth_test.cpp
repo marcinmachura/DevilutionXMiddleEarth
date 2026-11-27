@@ -128,6 +128,10 @@ TEST_F(MiddleEarthTest, LoadsUniqueMonstersIntoEngineSlots)
 	ASSERT_EQ(UniqueMonstersData.size(), 100u);
 	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::Lazarus)].mName, "Sauron the Abhorred");
 	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::Butcher)].mName, "Bert");
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::SkeletonKing)].mName, "King of the Dead");
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::Lachdan)].mName, "Baldor");
+	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::WarlordOfBlood)].mName, "Black Serpent");
+	EXPECT_EQ(MonstersData[MT_YFALLSP].name, "Fallen Istar"); // typo "allen Istar" in the fork
 	// Hellfire's reserved special slots keep their own records.
 	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::HorkDemon)].mName, "Hork Demon");
 	EXPECT_EQ(UniqueMonstersData[static_cast<size_t>(UniqueMonsterType::NaKrul)].mName, "Na-Krul");
@@ -402,7 +406,7 @@ TEST_F(MiddleEarthTest, CharactersUseMiddleEarthNames)
 TEST_F(MiddleEarthTest, DialogueUsesMiddleEarthNpcNames)
 {
 	for (const Speech &speech : Speeches) {
-		for (const std::string_view name : { "Griswold", "Pepin", "Ogden", "Cain", "Farnham", "Adria", "Gillian", "Wirt", "Lazarus", "Diablo", "Butcher" })
+		for (const std::string_view name : { "Griswold", "Pepin", "Ogden", "Cain", "Farnham", "Adria", "Gillian", "Wirt", "Lazarus", "Diablo", "Butcher", "Leoric", "Skeleton King", "Lachdanan", "Zhar", "Gharbad", "Snotspill", "Warlord" })
 			EXPECT_EQ(speech.txtstr.find(name), std::string::npos) << name << " in: " << speech.txtstr.substr(0, 60);
 	}
 	EXPECT_EQ(AllItemsList[IDI_GRISWOLD].iName, "Celebrimbor's Edge");

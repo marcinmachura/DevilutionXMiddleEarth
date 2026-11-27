@@ -55,23 +55,31 @@ quest log:
 | Red Vex | The Mouth of Sauron (no dialogue) |
 | Black Jade | Khamul (no dialogue) |
 
-The fork kept these Diablo names. Write a Middle-earth name next to any you
-want changed (or "keep"):
+Bosses the fork kept, named by the port from Tolkien's lore (owner's request,
+2026-11-27), also in dialogue, quest log and monster names. Change any you
+don't like:
+
+| Vanilla | Middle-earth | Why |
+| --- | --- | --- |
+| Skeleton King | King of the Dead | the catacombs are already "the Paths of the Dead" |
+| King Leoric | the King of the Mountains | the oath-breaking king who became the King of the Dead |
+| Lachdanan | Baldor | son of Brego, entered the Paths of the Dead and never returned |
+| Zhar the Mad | Alatar the Mad | the other Blue Wizard (the mod already has Pallando) |
+| Gharbad the Weak | Grishnakh the Weak | the sly, cringing orc |
+| Snotspill | Snaga | "slave": the lesser orcs |
+| Warlord of Blood | Black Serpent | chieftain of the Haradrim (the mod's monster here is Haradrim) |
+
+Still Diablo's, as they are lore rather than bosses. Write a name or "keep":
 
 | Name | Where it appears | Owner |
 | --- | --- | --- |
-| Skeleton King / King Leoric | boss, quest "The Curse of King Leoric", 14 lines of dialogue | |
-| Prince Albrecht | 3 lines of dialogue | |
-| Zhar the Mad | boss, quest, dialogue | |
-| Gharbad the Weak | boss, quest, dialogue | |
-| Snotspill | boss, dialogue | |
-| Lachdanan | boss, quest, dialogue | |
-| Warlord of Blood | boss, quest, dialogue | |
+| Prince Albrecht | 3 lines of dialogue (the King's kidnapped son) | |
 | Mephisto, Baal (Prime Evils) | lore dialogue | |
 | Horadrim | lore dialogue (11 lines) | |
 | "Lord of Terror" (Morgoth's title) | 12 lines | |
 | Soulstone | lore dialogue | |
 | Tristram (the village) | dialogue (14 lines); town warps already Middle-earth | |
+| "armories of Hell", "Hell" | lore dialogue, level names | |
 
 Voice acting still says the vanilla names; only text changes.
 

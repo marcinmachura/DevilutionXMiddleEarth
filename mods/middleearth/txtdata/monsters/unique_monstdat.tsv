@@ -1,13 +1,13 @@
 type	name	trn	level	maxHp	ai	intelligence	minDamage	maxDamage	reducePlayerStrength	reducePlayerMagic	reducePlayerDexterity	reducePlayerVitality	reducePlayerMaxHP	reducePlayerMaxMana	resistance	monsterPack	customToHit	customArmorClass	talkMessage	levelNormal	levelNightmare	levelHell
-MT_NGOATMC	Gharbad the Weak	bsdb	4	120	Gharbad	3	8	16	0	0	0	0	0	0	IMMUNE_LIGHTNING	None	0	0	TEXT_DOOM10	8	23	38
-MT_SKING	Skeleton King	genrl	0	350	SkeletonKing	3	8	18	0	0	0	0	0	0	RESIST_FIRE,RESIST_LIGHTNING,IMMUNE_MAGIC	Independent	0	0		16	31	46
-MT_COUNSLR	Zhar the Mad	general	8	360	Zhar	3	16	40	0	0	0	0	0	0	RESIST_FIRE,RESIST_LIGHTNING,IMMUNE_MAGIC	None	0	0	TEXT_GARBUD4	16	31	46
-MT_BFALLSP	Snotspill	bng	4	220	Snotspill	3	10	18	0	0	0	0	0	0	RESIST_LIGHTNING	None	0	0	TEXT_BANNER9	8	23	38
+MT_NGOATMC	Grishnakh the Weak	bsdb	4	120	Gharbad	3	8	16	0	0	0	0	0	0	IMMUNE_LIGHTNING	None	0	0	TEXT_DOOM10	8	23	38
+MT_SKING	King of the Dead	genrl	0	350	SkeletonKing	3	8	18	0	0	0	0	0	0	RESIST_FIRE,RESIST_LIGHTNING,IMMUNE_MAGIC	Independent	0	0		16	31	46
+MT_COUNSLR	Alatar the Mad	general	8	360	Zhar	3	16	40	0	0	0	0	0	0	RESIST_FIRE,RESIST_LIGHTNING,IMMUNE_MAGIC	None	0	0	TEXT_GARBUD4	16	31	46
+MT_BFALLSP	Snaga	bng	4	220	Snotspill	3	10	18	0	0	0	0	0	0	RESIST_LIGHTNING	None	0	0	TEXT_BANNER9	8	23	38
 MT_YFALLSP	Sauron the Abhorred	blkjd	0	2000	Lazarus	3	60	60	0	0	0	0	0	0	IMMUNE_MAGIC,IMMUNE_FIRE,IMMUNE_LIGHTNING	Leashed	0	0	TEXT_VILE13	30	45	60
 MT_RSNAKE	The Mouth of Sauron	bhka	0	1500	Warlord	3	40	60	0	0	0	0	0	0	RESIST_LIGHTNING,IMMUNE_MAGIC,IMMUNE_FIRE	Independent	0	0		30	45	60
 MT_RSNAKE	Khamul	general	0	1500	Warlord	3	40	60	0	0	0	0	0	0	RESIST_FIRE,IMMUNE_MAGIC,IMMUNE_LIGHTNING	Independent	0	0		30	45	60
-MT_RBLACK	Lachdanan	bhka	14	500	Lachdanan	3	0	0	0	0	0	0	0	0		None	0	0	TEXT_VEIL8	28	43	58
-MT_BTBLACK	Warlord of Blood	general	13	850	Warlord	3	35	50	0	0	0	0	0	0	IMMUNE_MAGIC,IMMUNE_FIRE,IMMUNE_LIGHTNING	None	0	0	TEXT_WARLRD8	26	41	56
+MT_RBLACK	Baldor	bhka	14	500	Lachdanan	3	0	0	0	0	0	0	0	0		None	0	0	TEXT_VEIL8	28	43	58
+MT_BTBLACK	Black Serpent	general	13	850	Warlord	3	35	50	0	0	0	0	0	0	IMMUNE_MAGIC,IMMUNE_FIRE,IMMUNE_LIGHTNING	None	0	0	TEXT_WARLRD8	26	41	56
 MT_CLEAVER	Bert	genrl	0	300	Butcher	3	8	15	0	0	0	0	0	0	RESIST_FIRE,RESIST_LIGHTNING	None	0	0		7	22	37
 MT_HORKDMN	Hork Demon	genrl	19	300	HorkDemon	3	20	35	0	0	0	0	0	0	RESIST_LIGHTNING	None	0	0				
 MT_DEFILER	The Defiler	genrl	20	480	SkeletonMelee	3	30	40	0	0	0	0	0	0	RESIST_MAGIC,RESIST_FIRE,IMMUNE_LIGHTNING	None	0	0				
