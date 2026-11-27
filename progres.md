@@ -14,7 +14,7 @@ Build and play: `/home/mmachura/src/middleearth.sh build`, then `... run`.
 | 1. Setup and tooling | done |
 | 2. Content in the mod | done |
 | 3. Engine support for the content | done |
-| 4. Still to port | 4 of 7 |
+| 4. Still to port | 5 of 7 |
 | 5. In-game testing | 1 of 12 |
 | 6. Multiplayer | 0 of 3 |
 | 7. Release | 0 of 5 |
@@ -94,8 +94,8 @@ vanilla behavior is checked in `middleearth_test`.
 
 - [x] Item description lines (see section 2).
 - [x] Thunder damage text (see section 2).
-- [ ] Escape cast sound: the fork used `cast3.wav`, which the current sound
-  table no longer has; Escape uses the Phasing sound for now.
+- [x] Escape cast sound: `cast3.wav` as in the fork, added to the sound table
+  as `CastMagic` (the file is in diabdat.mpq; vanilla dropped the entry).
 - [ ] Etherealize: the fork made it give timed physical immunity synced to other
   players. Compare with current DevilutionX's Etherealize before porting.
 - [ ] Spell hotkeys and controller spell slots from the fork.

@@ -1033,8 +1033,10 @@ enum class SfxID : int16_t {
 	AccessibilityStairs,
 	AccessibilityMonster,
 	AccessibilityInteract,
+	/** sfx\misc\cast3.wav: dropped by vanilla, used by Middle-earth's Escape. */
+	CastMagic,
 
-	LAST = AccessibilityInteract,
+	LAST = CastMagic,
 	None = -1,
 };
 

@@ -5,8 +5,8 @@ Input is `dump_spells` output (fork rows 0-36, Null to Bone Spirit, positional b
 Conversion rules:
 - Sounds and missiles map by name; the name pairs were derived from the common ancestor, whose
   spell table names them in both conventions.
-- The fork's Escape uses IS_CAST3 (sfx\\misc\\cast3.wav), which current DevilutionX no longer
-  lists; the row keeps the current table's sound instead (reported on stderr).
+- The fork's Escape uses IS_CAST3 (sfx\\misc\\cast3.wav), which current DevilutionX lists as
+  CastMagic at the end of its sound table.
 - bookCost10/staffCost10 are the fork's gold costs divided by 10.
 - iconFrame is written only where the fork's spelicon.cel frame differs from the current one.
 
@@ -18,7 +18,8 @@ import sys
 
 from convert_items import parse_enum, read
 
-SOUNDS = {'IS_CAST2': 'CastFire', 'IS_CAST4': 'CastLightning', 'IS_CAST6': 'CastSkill', 'IS_CAST8': 'CastHealing'}
+SOUNDS = {'IS_CAST2': 'CastFire', 'IS_CAST3': 'CastMagic', 'IS_CAST4': 'CastLightning', 'IS_CAST6': 'CastSkill',
+          'IS_CAST8': 'CastHealing'}
 MISSILES = {
     'MIS_FIREBOLT': 'Firebolt', 'MIS_HEAL': 'Healing', 'MIS_LIGHTCTRL': 'LightningControl',
     'MIS_FLASH': 'FlashBottom', 'MIS_FLASH2': 'FlashTop', 'MIS_IDENTIFY': 'Identify',

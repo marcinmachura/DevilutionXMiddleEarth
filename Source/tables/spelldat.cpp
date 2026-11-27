@@ -37,6 +37,7 @@ std::expected<SfxID, std::string> ParseSpellSoundId(std::string_view value)
 	if (value == "CastFire") return SfxID::CastFire;
 	if (value == "CastHealing") return SfxID::CastHealing;
 	if (value == "CastLightning") return SfxID::CastLightning;
+	if (value == "CastMagic") return SfxID::CastMagic;
 	if (value == "CastSkill") return SfxID::CastSkill;
 	return std::unexpected("Unknown enum value (only a few are supported for now)");
 }
